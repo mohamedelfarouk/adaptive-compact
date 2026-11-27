@@ -1,0 +1,5 @@
+{
+  "name": "selfcompact",
+  "version": "0.1.0",
+  "description": "Lets the main conversation ask for a compaction of itself at a checkpoint: it compacts with the model's own instructions when the turn ends, then submits the model's own resume note."
+}
