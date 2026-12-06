@@ -1,0 +1,16 @@
+{
+  "name": "selfcompact-prototype",
+  "version": "0.2.0-prototype",
+  "private": true,
+  "type": "module",
+  "description": "Prototype of the core: an agent asks for its own compaction at a checkpoint; the limits and decisions live here, with no agent in them.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test build/test/"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

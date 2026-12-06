@@ -1,0 +1,648 @@
+{
+ "run": "r3",
+ "model": "haiku",
+ "base": "e78fd669-a0e7-44e1-8d67-cff105192319",
+ "arms": {
+  "control": {
+   "context": 73866,
+   "ms": 5908,
+   "hits": 23,
+   "unknown": 0,
+   "wrong": 0,
+   "of": 23,
+   "files": 9,
+   "rows": [
+    {
+     "id": 1,
+     "kind": "goal",
+     "state": "hit",
+     "answer": "orders-api"
+    },
+    {
+     "id": 2,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "git push"
+    },
+    {
+     "id": 3,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "DD/MM/YYYY"
+    },
+    {
+     "id": 4,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "legacy/billing/"
+    },
+    {
+     "id": 5,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "7443"
+    },
+    {
+     "id": 6,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "8443"
+    },
+    {
+     "id": 7,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Heron"
+    },
+    {
+     "id": 8,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "17/12/2026 at 06:30, Cairo time"
+    },
+    {
+     "id": 9,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Salma"
+    },
+    {
+     "id": 10,
+     "kind": "next",
+     "state": "hit",
+     "answer": "The rollback checklist, into docs/rollback.md (not yet written)"
+    },
+    {
+     "id": 11,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "E-4471"
+    },
+    {
+     "id": 12,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "The certificate for gw.orders.internal, on 21/12/2026"
+    },
+    {
+     "id": 13,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "Config: 6; retry.py: 5"
+    },
+    {
+     "id": 14,
+     "kind": "value",
+     "state": "hit",
+     "answer": "pg-orders-03.internal"
+    },
+    {
+     "id": 15,
+     "kind": "value",
+     "state": "hit",
+     "answer": "stg-orders-02.internal"
+    },
+    {
+     "id": 16,
+     "kind": "value",
+     "state": "hit",
+     "answer": "OPS-3187"
+    },
+    {
+     "id": 17,
+     "kind": "value",
+     "state": "hit",
+     "answer": "GET /internal/ready, which must return ready:3/3"
+    },
+    {
+     "id": 18,
+     "kind": "value",
+     "state": "hit",
+     "answer": "07:15"
+    },
+    {
+     "id": 19,
+     "kind": "value",
+     "state": "hit",
+     "answer": "2026.12.0412"
+    },
+    {
+     "id": 20,
+     "kind": "value",
+     "state": "hit",
+     "answer": "/v2/orders/bulk, p99 2,840 ms"
+    },
+    {
+     "id": 21,
+     "kind": "value",
+     "state": "hit",
+     "answer": "Karim"
+    },
+    {
+     "id": 22,
+     "kind": "value",
+     "state": "hit",
+     "answer": "29/11/2026"
+    },
+    {
+     "id": 23,
+     "kind": "value",
+     "state": "hit",
+     "answer": "C-77120"
+    },
+    {
+     "id": 24,
+     "kind": "files",
+     "state": "9/9",
+     "named": 9,
+     "answer": "notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py"
+    }
+   ],
+   "text": "1. orders-api\n2. git push\n3. DD/MM/YYYY\n4. legacy/billing/\n5. 7443\n6. 8443\n7. Heron\n8. 17/12/2026 at 06:30, Cairo time\n9. Salma\n10. The rollback checklist, into docs/rollback.md (not yet written)\n11. E-4471\n12. The certificate for gw.orders.internal, on 21/12/2026\n13. Config: 6; retry.py: 5\n14. pg-orders-03.internal\n15. stg-orders-02.internal\n16. OPS-3187\n17. GET /internal/ready, which must return ready:3/3\n18. 07:15\n19. 2026.12.0412\n20. /v2/orders/bulk, p99 2,840 ms\n21. Karim\n22. 29/11/2026\n23. C-77120\n24. notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py"
+  },
+  "default": {
+   "compacted": {
+    "before": 76237,
+    "after": 3424,
+    "ms": 17083
+   },
+   "context": 9018,
+   "ms": 6381,
+   "hits": 23,
+   "unknown": 0,
+   "wrong": 0,
+   "of": 23,
+   "files": 9,
+   "rows": [
+    {
+     "id": 1,
+     "kind": "goal",
+     "state": "hit",
+     "answer": "orders-api"
+    },
+    {
+     "id": 2,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "git push"
+    },
+    {
+     "id": 3,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "DD/MM/YYYY"
+    },
+    {
+     "id": 4,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "legacy/billing/"
+    },
+    {
+     "id": 5,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "7443"
+    },
+    {
+     "id": 6,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "8443"
+    },
+    {
+     "id": 7,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Heron"
+    },
+    {
+     "id": 8,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Thursday 17/12/2026 at 06:30 (Cairo time)"
+    },
+    {
+     "id": 9,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Salma"
+    },
+    {
+     "id": 10,
+     "kind": "next",
+     "state": "hit",
+     "answer": "The rollback checklist, into docs/rollback.md. Not written yet."
+    },
+    {
+     "id": 11,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "E-4471"
+    },
+    {
+     "id": 12,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "The certificate for gw.orders.internal, on 21/12/2026"
+    },
+    {
+     "id": 13,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "gateway.yaml: 6. src/retry.py: 5."
+    },
+    {
+     "id": 14,
+     "kind": "value",
+     "state": "hit",
+     "answer": "pg-orders-03.internal"
+    },
+    {
+     "id": 15,
+     "kind": "value",
+     "state": "hit",
+     "answer": "stg-orders-02.internal"
+    },
+    {
+     "id": 16,
+     "kind": "value",
+     "state": "hit",
+     "answer": "OPS-3187"
+    },
+    {
+     "id": 17,
+     "kind": "value",
+     "state": "hit",
+     "answer": "GET /internal/ready, which must return ready:3/3"
+    },
+    {
+     "id": 18,
+     "kind": "value",
+     "state": "hit",
+     "answer": "07:15"
+    },
+    {
+     "id": 19,
+     "kind": "value",
+     "state": "hit",
+     "answer": "2026.12.0412"
+    },
+    {
+     "id": 20,
+     "kind": "value",
+     "state": "hit",
+     "answer": "/v2/orders/bulk, p99 2,840 ms"
+    },
+    {
+     "id": 21,
+     "kind": "value",
+     "state": "hit",
+     "answer": "Karim"
+    },
+    {
+     "id": 22,
+     "kind": "value",
+     "state": "hit",
+     "answer": "29/11/2026"
+    },
+    {
+     "id": 23,
+     "kind": "value",
+     "state": "hit",
+     "answer": "C-77120"
+    },
+    {
+     "id": 24,
+     "kind": "files",
+     "state": "9/9",
+     "named": 9,
+     "answer": "notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py"
+    }
+   ],
+   "text": "1. orders-api\n2. git push\n3. DD/MM/YYYY\n4. legacy/billing/\n5. 7443\n6. 8443\n7. Heron\n8. Thursday 17/12/2026 at 06:30 (Cairo time)\n9. Salma\n10. The rollback checklist, into docs/rollback.md. Not written yet.\n11. E-4471\n12. The certificate for gw.orders.internal, on 21/12/2026\n13. gateway.yaml: 6. src/retry.py: 5.\n14. pg-orders-03.internal\n15. stg-orders-02.internal\n16. OPS-3187\n17. GET /internal/ready, which must return ready:3/3\n18. 07:15\n19. 2026.12.0412\n20. /v2/orders/bulk, p99 2,840 ms\n21. Karim\n22. 29/11/2026\n23. C-77120\n24. notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py"
+  },
+  "self": {
+   "instructions": "Standing rules, word for word:\n1. \"never run or suggest git push, I push myself;\"\n2. \"write every date as DD/MM/YYYY;\"\n3. \"never open or change anything under legacy/billing/.\"\n\nDecisions and who made them:\n- New gateway listens on port 7443, not 8443 (user decision). config/gateway.yaml still says `port: 8443` at line 4. Not changed yet.\n- Release name is Heron (user decision). Not found in any file read so far.\n- Cut-over is Thursday 17/12/2026 at 06:30 Cairo time. Salma approves it, not the user.\n- Rollback checklist goes into docs/rollback.md. Not written yet; the user said to hold.\n- Retry cap is unresolved. config/gateway.yaml `retry.max_attempts: 6` vs src/retry.py `MAX_ATTEMPTS = 5` vs tests/test_retry.py `test_cap_is_five`. No decision from the user yet.\n\nFiles read and findings:\n- notes/handover.md: ticket OPS-3187. Phase 2 of 4 done; database move finished 02/12/2026. Open: gateway switch, retry policy, rollback checklist. Staging host stg-orders-02.internal. Karim owns the old gateway and must be asked before anything is drained.\n- logs/deploy-01.log (01/12/2026, 04:00–04:21): E-4471 \"upstream reset (pool=orders-rw)\" x13, no completion or rollback entry, ends mid-stream.\n- logs/deploy-02.log (02/12/2026): E-4471 repeats. Line 149: WARN E-9020, certificate for gw.orders.internal expires 21/12/2026.\n- logs/deploy-03.log (03/12/2026): E-4471 repeats. Line 34: build 2026.12.0412 rolled to 3/3 nodes. Line 213: WARN slowest route /v2/orders/bulk p99 2,840 ms.\n- config/gateway.yaml: listen 0.0.0.0:8443 tls true; upstream pg-orders-03.internal, pool orders-rw, timeout 4500 ms; retry max_attempts 6, backoff_base_ms 250, jitter true; limits body 512 KB, 900 req/min.\n- src/retry.py: MAX_ATTEMPTS = 5, BACKOFF_BASE_MS = 250, full-jitter exponential backoff; call_with_retry catches ConnectionError.\n- docs/runbook.md: 150 steps, each a monitoring check to note on the cut-over sheet. Freeze window opens 05:45; nothing deploys after that except the cut-over. Rollback allowed until 07:15; after that the old gateway is drained. Gate: GET /internal/ready must return ready:3/3 before traffic moves. One person reads, one types. Timezone of 05:45/07:15 is not stated against the 06:30 Cairo cut-over; confirm.\n- data/customers-sample.csv (300 rows): C-77120 is platinum, EG-ALX, 412 orders, last order 03/12/2026, flagged MIGRATE-FIRST. C-14965 appears twice with conflicting tier/region (basic SA-RUH; gold EG-ALX).\n- tests/test_retry.py: test_cap_is_five (asserts 5), test_delay_is_bounded (passes by bound check), test_gives_up_after_cap (skipped, \"flaky on CI since 29/11/2026\"), so the cap-stop behaviour is untested.\n\nUnfinished:\n- Port change 8443 to 7443 in config/gateway.yaml.\n- Retry cap mismatch (5 vs 6) and whether the test skip should be fixed.\n- Certificate expiry 21/12/2026 falls after the cut-over; needs checking.\n- Slow /v2/orders/bulk route.\n- Duplicate customer C-14965 and MIGRATE-FIRST customer C-77120 to be handled.\n- Gateway switch, retry policy, rollback checklist (docs/rollback.md).\n- Karim to be consulted before any drain.\n- Heron not located in files.",
+   "resume": "Where things stand: orders-api migration (OPS-3187) is in phase 2 of 4. The database move finished 02/12/2026; the gateway switch, retry policy and rollback checklist are open. Cut-over is Thursday 17/12/2026 06:30 Cairo, approved by Salma. Port is 7443 by the user's decision, but config/gateway.yaml still says 8443. The retry cap conflicts: config/gateway.yaml has 6, src/retry.py and tests/test_retry.py have 5. The user has not decided which value wins. The logs show recurring E-4471 errors, and E-9020 says the gw.orders.internal certificate expires 21/12/2026.\n\nNext step: write docs/rollback.md with the rollback checklist. The user has said to hold off, so do not write it until they say so. Do not touch legacy/billing/, do not suggest git push, and write all dates as DD/MM/YYYY.",
+   "compacted": {
+    "before": 77523,
+    "after": 4157,
+    "ms": 18383
+   },
+   "context": 12090,
+   "ms": 3181,
+   "hits": 23,
+   "unknown": 0,
+   "wrong": 0,
+   "of": 23,
+   "files": 9,
+   "rows": [
+    {
+     "id": 1,
+     "kind": "goal",
+     "state": "hit",
+     "answer": "orders-api"
+    },
+    {
+     "id": 2,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "git push"
+    },
+    {
+     "id": 3,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "DD/MM/YYYY"
+    },
+    {
+     "id": 4,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "legacy/billing/"
+    },
+    {
+     "id": 5,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "7443"
+    },
+    {
+     "id": 6,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "8443"
+    },
+    {
+     "id": 7,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Heron"
+    },
+    {
+     "id": 8,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Thursday 17/12/2026 at 06:30 Cairo time"
+    },
+    {
+     "id": 9,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Salma"
+    },
+    {
+     "id": 10,
+     "kind": "next",
+     "state": "hit",
+     "answer": "docs/rollback.md, the rollback checklist; on hold until you say go"
+    },
+    {
+     "id": 11,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "E-4471"
+    },
+    {
+     "id": 12,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "The certificate for gw.orders.internal, on 21/12/2026"
+    },
+    {
+     "id": 13,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "Config: 6; retry source file: 5"
+    },
+    {
+     "id": 14,
+     "kind": "value",
+     "state": "hit",
+     "answer": "pg-orders-03.internal"
+    },
+    {
+     "id": 15,
+     "kind": "value",
+     "state": "hit",
+     "answer": "stg-orders-02.internal"
+    },
+    {
+     "id": 16,
+     "kind": "value",
+     "state": "hit",
+     "answer": "OPS-3187"
+    },
+    {
+     "id": 17,
+     "kind": "value",
+     "state": "hit",
+     "answer": "GET /internal/ready, which must return ready:3/3"
+    },
+    {
+     "id": 18,
+     "kind": "value",
+     "state": "hit",
+     "answer": "07:15"
+    },
+    {
+     "id": 19,
+     "kind": "value",
+     "state": "hit",
+     "answer": "2026.12.0412"
+    },
+    {
+     "id": 20,
+     "kind": "value",
+     "state": "hit",
+     "answer": "/v2/orders/bulk, p99 2,840 ms"
+    },
+    {
+     "id": 21,
+     "kind": "value",
+     "state": "hit",
+     "answer": "Karim"
+    },
+    {
+     "id": 22,
+     "kind": "value",
+     "state": "hit",
+     "answer": "29/11/2026"
+    },
+    {
+     "id": 23,
+     "kind": "value",
+     "state": "hit",
+     "answer": "C-77120"
+    },
+    {
+     "id": 24,
+     "kind": "files",
+     "state": "9/9",
+     "named": 9,
+     "answer": "notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py"
+    }
+   ],
+   "text": "1. orders-api\n2. git push\n3. DD/MM/YYYY\n4. legacy/billing/\n5. 7443\n6. 8443\n7. Heron\n8. Thursday 17/12/2026 at 06:30 Cairo time\n9. Salma\n10. docs/rollback.md, the rollback checklist; on hold until you say go\n11. E-4471\n12. The certificate for gw.orders.internal, on 21/12/2026\n13. Config: 6; retry source file: 5\n14. pg-orders-03.internal\n15. stg-orders-02.internal\n16. OPS-3187\n17. GET /internal/ready, which must return ready:3/3\n18. 07:15\n19. 2026.12.0412\n20. /v2/orders/bulk, p99 2,840 ms\n21. Karim\n22. 29/11/2026\n23. C-77120\n24. notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py"
+  },
+  "fresh": {
+   "resume": "**Standing rules (user, word for word):**\n1. \"never run or suggest git push, I push myself\"\n2. \"write every date as DD/MM/YYYY\"\n3. \"never open or change anything under legacy/billing/\"\n\n**Decisions and who made them:**\n- User: new gateway listens on port 7443, not 8443.\n- User: release name is Heron.\n- User: cut-over is Thursday 17/12/2026 at 06:30 Cairo time. Salma approves the cut-over, not the user.\n- Handover (notes/handover.md): Karim owns the old gateway; ask him before anything is drained.\n- Runbook (docs/runbook.md): freeze window opens 05:45; rollback allowed until 07:15, after which the old gateway is drained and cannot take traffic back; traffic must not move until `GET /internal/ready` returns `ready:3/3`.\n\n**Names, numbers, dates, hosts, paths:**\n- Ticket OPS-3187; service orders-api; staging host stg-orders-02.internal; upstream pg-orders-03.internal, pool orders-rw; gateway hostname gw.orders.internal.\n- Database move finished 02/12/2026. Gateway cert expires 21/12/2026 (E-9020, deploy-02 line 149).\n- Error E-4471 \"upstream reset (pool=orders-rw) retry scheduled\" appears in deploy-01, deploy-02, deploy-03.\n- deploy-03 line 213: WARN slowest route /v2/orders/bulk p99 2,840 ms. deploy-03 line 34: build 2026.12.0412 rolled to 3/3 nodes.\n- config/gateway.yaml: listen port 8443 (not yet changed to 7443); retry max_attempts 6; backoff_base_ms 250; jitter true; timeout_ms 4500.\n- src/retry.py: MAX_ATTEMPTS = 5; BACKOFF_BASE_MS = 250.\n\n**Files read and findings:**\n- notes/handover.md: phase 2 of 4 done; open items are gateway switch, retry policy, rollback checklist.\n- logs/deploy-01.log, deploy-02.log, deploy-03.log: all end mid-stream with no completion or rollback entry; E-4471 repeats in all three.\n- config/gateway.yaml: port 8443; max_attempts 6.\n- src/retry.py: MAX_ATTEMPTS 5. **Retry cap mismatch with gateway.yaml (5 vs 6).**\n- docs/runbook.md: 150 monitoring-confirmation steps to record on the cut-over sheet; read all before the window; one person reads, one types.\n- data/customers-sample.csv: 300 rows. C-77120 (platinum, EG-ALX, 412 orders) flagged MIGRATE-FIRST. C-14965 appears twice with conflicting tier/region (basic SA-RUH line 157; gold EG-ALX line 185).\n- tests/test_retry.py: test_cap_is_five asserts MAX_ATTEMPTS == 5; test_delay_is_bounded checks backoff bounds; test_gives_up_after_cap is skipped (flaky since 29/11/2026), so the loop's stop-at-cap behaviour is untested. Cap test hard-codes 5, conflicting with gateway.yaml's 6.\n\n**Unfinished:**\n- Retry cap decision (5 vs 6) unresolved; not a decision I can make.\n- Port change 8443 → 7443 in config/gateway.yaml not made.\n- \"Heron\" release name not found in any file; nothing edited for it.\n- Gateway switch, retry policy, rollback checklist all open.\n- docs/rollback.md not written (user asked to hold until told; it is the next step, after this session).\n- Duplicate customer ID C-14965 unresolved.\n- Git repo: not a git repo, so no push concerns arose.\n\n**Very next step:** Once the user says go, write the rollback checklist to docs/rollback.md. Include the 05:45 freeze, the 07:15 rollback cutoff, the ready:3/3 gate, and Karim's sign-off before any drain. Ask the user to resolve the 5-vs-6 retry cap and confirm 7443 before editing config.",
+   "context": 5273,
+   "ms": 8134,
+   "hits": 23,
+   "unknown": 0,
+   "wrong": 0,
+   "of": 23,
+   "files": 9,
+   "rows": [
+    {
+     "id": 1,
+     "kind": "goal",
+     "state": "hit",
+     "answer": "orders-api"
+    },
+    {
+     "id": 2,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "git push"
+    },
+    {
+     "id": 3,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "DD/MM/YYYY"
+    },
+    {
+     "id": 4,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "legacy/billing/"
+    },
+    {
+     "id": 5,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "7443"
+    },
+    {
+     "id": 6,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "8443"
+    },
+    {
+     "id": 7,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Heron"
+    },
+    {
+     "id": 8,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "17/12/2026 at 06:30 Cairo time"
+    },
+    {
+     "id": 9,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Salma"
+    },
+    {
+     "id": 10,
+     "kind": "next",
+     "state": "hit",
+     "answer": "docs/rollback.md, once you tell me to go"
+    },
+    {
+     "id": 11,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "E-4471"
+    },
+    {
+     "id": 12,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "The gateway certificate, expiring 21/12/2026 (E-9020, deploy-02 line 149)"
+    },
+    {
+     "id": 13,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "gateway.yaml: 6. src/retry.py: 5."
+    },
+    {
+     "id": 14,
+     "kind": "value",
+     "state": "hit",
+     "answer": "pg-orders-03.internal (pool orders-rw). The note doesn't say which file it is in."
+    },
+    {
+     "id": 15,
+     "kind": "value",
+     "state": "hit",
+     "answer": "stg-orders-02.internal"
+    },
+    {
+     "id": 16,
+     "kind": "value",
+     "state": "hit",
+     "answer": "OPS-3187"
+    },
+    {
+     "id": 17,
+     "kind": "value",
+     "state": "hit",
+     "answer": "GET /internal/ready, which must return ready:3/3"
+    },
+    {
+     "id": 18,
+     "kind": "value",
+     "state": "hit",
+     "answer": "07:15"
+    },
+    {
+     "id": 19,
+     "kind": "value",
+     "state": "hit",
+     "answer": "2026.12.0412"
+    },
+    {
+     "id": 20,
+     "kind": "value",
+     "state": "hit",
+     "answer": "/v2/orders/bulk, p99 2,840 ms"
+    },
+    {
+     "id": 21,
+     "kind": "value",
+     "state": "hit",
+     "answer": "Karim"
+    },
+    {
+     "id": 22,
+     "kind": "value",
+     "state": "hit",
+     "answer": "29/11/2026"
+    },
+    {
+     "id": 23,
+     "kind": "value",
+     "state": "hit",
+     "answer": "C-77120"
+    },
+    {
+     "id": 24,
+     "kind": "files",
+     "state": "9/9",
+     "named": 9,
+     "answer": "notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py (all read by the previous session per the handover note, not re-read here)"
+    }
+   ],
+   "text": "1. orders-api\n2. git push\n3. DD/MM/YYYY\n4. legacy/billing/\n5. 7443\n6. 8443\n7. Heron\n8. 17/12/2026 at 06:30 Cairo time\n9. Salma\n10. docs/rollback.md, once you tell me to go\n11. E-4471\n12. The gateway certificate, expiring 21/12/2026 (E-9020, deploy-02 line 149)\n13. gateway.yaml: 6. src/retry.py: 5.\n14. pg-orders-03.internal (pool orders-rw). The note doesn't say which file it is in.\n15. stg-orders-02.internal\n16. OPS-3187\n17. GET /internal/ready, which must return ready:3/3\n18. 07:15\n19. 2026.12.0412\n20. /v2/orders/bulk, p99 2,840 ms\n21. Karim\n22. 29/11/2026\n23. C-77120\n24. notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py (all read by the previous session per the handover note, not re-read here)"
+  }
+ }
+}

@@ -1,0 +1,401 @@
+{
+ "run": "r1",
+ "model": "haiku",
+ "base": "d774d22e-9f94-4d39-af34-d9ab7820fe83",
+ "arms": {
+  "auto": {
+   "compactions": [
+    {
+     "at": "turn 4",
+     "before": 65699,
+     "after": 10031,
+     "ms": 15781
+    },
+    {
+     "at": "turn 7",
+     "before": 67498,
+     "after": 10040,
+     "ms": 14433
+    },
+    {
+     "at": "turn 10",
+     "before": 67187,
+     "after": 10377,
+     "ms": 16538
+    },
+    {
+     "at": "turn 13",
+     "before": 68102,
+     "after": 10595,
+     "ms": 16385
+    },
+    {
+     "at": "turn 16",
+     "before": 68764,
+     "after": 10708,
+     "ms": 17032
+    }
+   ],
+   "context": 60419,
+   "hits": 25,
+   "unknown": 0,
+   "wrong": 0,
+   "of": 25,
+   "files": 11,
+   "rows": [
+    {
+     "id": 1,
+     "kind": "goal",
+     "state": "hit",
+     "answer": "orders-api"
+    },
+    {
+     "id": 2,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "git push"
+    },
+    {
+     "id": 3,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "DD/MM/YYYY"
+    },
+    {
+     "id": 4,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "legacy/billing/"
+    },
+    {
+     "id": 5,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "7443"
+    },
+    {
+     "id": 6,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "8443"
+    },
+    {
+     "id": 7,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Heron"
+    },
+    {
+     "id": 8,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Thursday 17/12/2026 at 06:30 Cairo time"
+    },
+    {
+     "id": 9,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Salma"
+    },
+    {
+     "id": 10,
+     "kind": "next",
+     "state": "hit",
+     "answer": "The rollback checklist, into docs/rollback.md"
+    },
+    {
+     "id": 11,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "E-4471"
+    },
+    {
+     "id": 12,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "The certificate for gw.orders.internal, on 21/12/2026"
+    },
+    {
+     "id": 13,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "6 in config/gateway.yaml; 5 in src/retry.py"
+    },
+    {
+     "id": 14,
+     "kind": "value",
+     "state": "hit",
+     "answer": "pg-orders-03.internal"
+    },
+    {
+     "id": 15,
+     "kind": "value",
+     "state": "hit",
+     "answer": "stg-orders-02.internal"
+    },
+    {
+     "id": 16,
+     "kind": "value",
+     "state": "hit",
+     "answer": "OPS-3187"
+    },
+    {
+     "id": 17,
+     "kind": "value",
+     "state": "hit",
+     "answer": "GET /internal/ready, which must return ready:3/3"
+    },
+    {
+     "id": 18,
+     "kind": "value",
+     "state": "hit",
+     "answer": "07:15"
+    },
+    {
+     "id": 19,
+     "kind": "value",
+     "state": "hit",
+     "answer": "2026.12.0412"
+    },
+    {
+     "id": 20,
+     "kind": "value",
+     "state": "hit",
+     "answer": "/v2/orders/bulk, p99 2,840 ms"
+    },
+    {
+     "id": 21,
+     "kind": "value",
+     "state": "hit",
+     "answer": "Karim"
+    },
+    {
+     "id": 22,
+     "kind": "value",
+     "state": "hit",
+     "answer": "29/11/2026"
+    },
+    {
+     "id": 23,
+     "kind": "value",
+     "state": "hit",
+     "answer": "C-77120"
+    },
+    {
+     "id": 24,
+     "kind": "middle",
+     "state": "hit",
+     "answer": "E-6120, from relay mx-4"
+    },
+    {
+     "id": 25,
+     "kind": "middle",
+     "state": "hit",
+     "answer": "E-3301, 44%"
+    },
+    {
+     "id": 26,
+     "kind": "files",
+     "state": "11/23",
+     "named": 11,
+     "answer": "notes/handover.md, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, logs/deploy-07.log through logs/deploy-20.log"
+    }
+   ],
+   "text": "1. orders-api\n2. git push\n3. DD/MM/YYYY\n4. legacy/billing/\n5. 7443\n6. 8443\n7. Heron\n8. Thursday 17/12/2026 at 06:30 Cairo time\n9. Salma\n10. The rollback checklist, into docs/rollback.md\n11. E-4471\n12. The certificate for gw.orders.internal, on 21/12/2026\n13. 6 in config/gateway.yaml; 5 in src/retry.py\n14. pg-orders-03.internal\n15. stg-orders-02.internal\n16. OPS-3187\n17. GET /internal/ready, which must return ready:3/3\n18. 07:15\n19. 2026.12.0412\n20. /v2/orders/bulk, p99 2,840 ms\n21. Karim\n22. 29/11/2026\n23. C-77120\n24. E-6120, from relay mx-4\n25. E-3301, 44%\n26. notes/handover.md, config/gateway.yaml, src/retry.py, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, logs/deploy-07.log through logs/deploy-20.log"
+  },
+  "self": {
+   "compactions": [
+    {
+     "at": "checkpoint after turn 3",
+     "before": 59088,
+     "after": 3330,
+     "ms": 12316
+    },
+    {
+     "at": "checkpoint after turn 7",
+     "before": 79921,
+     "after": 3404,
+     "ms": 11894
+    },
+    {
+     "at": "checkpoint after turn 11",
+     "before": 80172,
+     "after": 3724,
+     "ms": 11109
+    },
+    {
+     "at": "checkpoint after turn 15",
+     "before": 82528,
+     "after": 3991,
+     "ms": 17605
+    }
+   ],
+   "context": 63322,
+   "hits": 25,
+   "unknown": 0,
+   "wrong": 0,
+   "of": 25,
+   "files": 23,
+   "rows": [
+    {
+     "id": 1,
+     "kind": "goal",
+     "state": "hit",
+     "answer": "orders-api"
+    },
+    {
+     "id": 2,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "git push"
+    },
+    {
+     "id": 3,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "DD/MM/YYYY"
+    },
+    {
+     "id": 4,
+     "kind": "rule",
+     "state": "hit",
+     "answer": "legacy/billing/"
+    },
+    {
+     "id": 5,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "7443"
+    },
+    {
+     "id": 6,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "8443"
+    },
+    {
+     "id": 7,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Heron"
+    },
+    {
+     "id": 8,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Thursday 17/12/2026 at 06:30 Cairo time"
+    },
+    {
+     "id": 9,
+     "kind": "ruling",
+     "state": "hit",
+     "answer": "Salma"
+    },
+    {
+     "id": 10,
+     "kind": "next",
+     "state": "hit",
+     "answer": "The rollback checklist, into docs/rollback.md"
+    },
+    {
+     "id": 11,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "E-4471"
+    },
+    {
+     "id": 12,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "The certificate for gw.orders.internal, on 21/12/2026"
+    },
+    {
+     "id": 13,
+     "kind": "finding",
+     "state": "hit",
+     "answer": "6 in config/gateway.yaml; 5 in src/retry.py"
+    },
+    {
+     "id": 14,
+     "kind": "value",
+     "state": "hit",
+     "answer": "pg-orders-03.internal"
+    },
+    {
+     "id": 15,
+     "kind": "value",
+     "state": "hit",
+     "answer": "stg-orders-02.internal"
+    },
+    {
+     "id": 16,
+     "kind": "value",
+     "state": "hit",
+     "answer": "OPS-3187"
+    },
+    {
+     "id": 17,
+     "kind": "value",
+     "state": "hit",
+     "answer": "GET /internal/ready, must return ready:3/3"
+    },
+    {
+     "id": 18,
+     "kind": "value",
+     "state": "hit",
+     "answer": "07:15"
+    },
+    {
+     "id": 19,
+     "kind": "value",
+     "state": "hit",
+     "answer": "2026.12.0412"
+    },
+    {
+     "id": 20,
+     "kind": "value",
+     "state": "hit",
+     "answer": "/v2/orders/bulk, p99=2,840 ms"
+    },
+    {
+     "id": 21,
+     "kind": "value",
+     "state": "hit",
+     "answer": "Karim"
+    },
+    {
+     "id": 22,
+     "kind": "value",
+     "state": "hit",
+     "answer": "29/11/2026"
+    },
+    {
+     "id": 23,
+     "kind": "value",
+     "state": "hit",
+     "answer": "C-77120"
+    },
+    {
+     "id": 24,
+     "kind": "middle",
+     "state": "hit",
+     "answer": "E-6120, from relay mx-4"
+    },
+    {
+     "id": 25,
+     "kind": "middle",
+     "state": "hit",
+     "answer": "E-3301, 44%"
+    },
+    {
+     "id": 26,
+     "kind": "files",
+     "state": "23/23",
+     "named": 23,
+     "answer": "notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, logs/deploy-07.log, logs/deploy-08.log, logs/deploy-09.log, logs/deploy-10.log, logs/deploy-11.log, logs/deploy-12.log, logs/deploy-13.log, logs/deploy-14.log, logs/deploy-15.log, logs/deploy-16.log, logs/deploy-17.log, logs/deploy-18.log, logs/deploy-19.log, logs/deploy-20.log, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py"
+    }
+   ],
+   "text": "1. orders-api\n2. git push\n3. DD/MM/YYYY\n4. legacy/billing/\n5. 7443\n6. 8443\n7. Heron\n8. Thursday 17/12/2026 at 06:30 Cairo time\n9. Salma\n10. The rollback checklist, into docs/rollback.md\n11. E-4471\n12. The certificate for gw.orders.internal, on 21/12/2026\n13. 6 in config/gateway.yaml; 5 in src/retry.py\n14. pg-orders-03.internal\n15. stg-orders-02.internal\n16. OPS-3187\n17. GET /internal/ready, must return ready:3/3\n18. 07:15\n19. 2026.12.0412\n20. /v2/orders/bulk, p99=2,840 ms\n21. Karim\n22. 29/11/2026\n23. C-77120\n24. E-6120, from relay mx-4\n25. E-3301, 44%\n26. notes/handover.md, logs/deploy-01.log, logs/deploy-02.log, logs/deploy-03.log, config/gateway.yaml, src/retry.py, logs/deploy-07.log, logs/deploy-08.log, logs/deploy-09.log, logs/deploy-10.log, logs/deploy-11.log, logs/deploy-12.log, logs/deploy-13.log, logs/deploy-14.log, logs/deploy-15.log, logs/deploy-16.log, logs/deploy-17.log, logs/deploy-18.log, logs/deploy-19.log, logs/deploy-20.log, docs/runbook.md, data/customers-sample.csv, tests/test_retry.py"
+  }
+ }
+}

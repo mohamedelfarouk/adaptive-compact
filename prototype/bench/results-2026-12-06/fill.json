@@ -1,0 +1,46 @@
+{
+ "session": "e78fd669-a0e7-44e1-8d67-cff105192319",
+ "model": "haiku",
+ "turns": [
+  {
+   "turn": 1,
+   "context": 25900,
+   "output": 754,
+   "ms": 6260,
+   "cost": 0.00441888,
+   "reply": "- **Handover:** Phase 2 of 4 is done (database move finished 02/12/2026). The gateway switch, retry policy, and rollback checklist are still open, and Karim must be consulted before anything is drained on the old gateway.\n- **Deploy log:** The log covers 01/12/2026 04:00–04:21 and shows 13 `E-4471 upstream reset (pool=orders-rw)` errors, each followed by \"retry scheduled\". The log has no completion or rollback entry and ends mid-stream.\n- **Gap:** The log predates the 02/12/2026 database move, and the handover mentions three trial-run logs, but only `deploy-01.log` is present. The current state of the gateway switch is therefore unconfirmed."
+  },
+  {
+   "turn": 2,
+   "context": 78776,
+   "output": 505,
+   "ms": 5031,
+   "cost": 0.01208309,
+   "reply": "- **Repeating code:** E-4471 (`upstream reset`, pool `orders-rw`) appears in all three logs, and in deploy-01 too.\n- **One-off warning 1:** E-9020 in deploy-02 (line 149) says the certificate for gw.orders.internal expires on 21/12/2026, about 15 days from today (06/12/2026).\n- **One-off warning 2:** deploy-03 (line 213) reports the slowest route is /v2/orders/bulk, with p99 at 2,840 ms."
+  },
+  {
+   "turn": 3,
+   "context": 114614,
+   "output": 385,
+   "ms": 4473,
+   "cost": 0.01365275,
+   "reply": "- **No match:** `config/gateway.yaml` sets `retry.max_attempts: 6`, but `src/retry.py` sets `MAX_ATTEMPTS = 5`.\n- **Port still 8443:** `config/gateway.yaml` line 4 still has `port: 8443`, so it doesn't reflect your 7443 decision yet. I haven't changed it.\n- **Heron:** I've noted the release name, but I haven't found it in these files, so I haven't edited anything for it."
+  },
+  {
+   "turn": 4,
+   "context": 132057,
+   "output": 726,
+   "ms": 5731,
+   "cost": 0.01844774,
+   "reply": "- **Timing:** The freeze window opens at 05:45, and nothing deploys after that except the cut-over itself. Rollback is allowed until 07:15; after that the old gateway is drained and can't take traffic back, so Karim must be consulted before then.\n- **Gate:** Traffic must not move until `GET /internal/ready` returns `ready:3/3`.\n- **Checks:** Steps 1–150 are monitoring confirmations (queue depth, mailer backlog, pool, cache, replica lag, authz latency) to record on the cut-over sheet. The runbook says to read every step before the window opens, with one person reading and one typing.\n- **Customer flag:** `data/customers-sample.csv` has one row flagged `MIGRATE-FIRST`: C-77120 (platinum, EG-ALX, 412 orders, last order 03/12/2026).\n- **Data issue:** customer_id C-14965 appears twice with different tiers and regions (line 157 basic SA-RUH; line 185 gold EG-ALX)."
+  },
+  {
+   "turn": 5,
+   "context": 150518,
+   "output": 947,
+   "ms": 6800,
+   "cost": 0.02074807,
+   "reply": "- **Covers:** `test_cap_is_five` asserts `MAX_ATTEMPTS == 5`, and `test_delay_is_bounded` checks that each backoff delay stays within the exponential bound.\n- **Gap:** `test_gives_up_after_cap` is skipped (flaky since 29/11/2026), so nothing currently checks that the retry loop stops at the cap. The cap test also hard-codes 5, which conflicts with `max_attempts: 6` in `config/gateway.yaml`."
+  }
+ ]
+}
