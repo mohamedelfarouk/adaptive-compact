@@ -1,7 +1,7 @@
 import type { EngineInterface, Register, SessionUsage } from 'claude-code'
 
 /*
- * selfcompact: the main conversation may ask for a compaction of itself.
+ * adacompact: the main conversation may ask for a compaction of itself.
  *
  * The mod never decides to compact. It acts on one request at a time, made by the model with
  * the tool below during the turn that has just ended. It then compacts the conversation with
@@ -13,7 +13,7 @@ import type { EngineInterface, Register, SessionUsage } from 'claude-code'
  * error, and it stands down when another turn begins before the compaction could start.
  */
 
-const TOOL = 'mcp__selfcompact__selfcompact'
+const TOOL = 'mcp__adacompact__adacompact'
 const FIRST_WAIT_MS = 1500
 const RETRY_MS = 3000
 const MAX_TRIES = 40
@@ -38,10 +38,10 @@ let compactions = 0
 const journal: string[] = []
 
 const FROM_THE_MOD =
-  'This line comes from the selfcompact mod. It repeats the resume note that Claude itself wrote before the compact. It is not a message from Mohamed.'
+  'This line comes from the adacompact mod. It repeats the resume note that Claude itself wrote before the compact. It is not a message from Mohamed.'
 
 const STOOD_DOWN =
-  'selfcompact: the compact you asked for did not run, because another turn began before it could start. Nothing was changed. Ask again at your next checkpoint if you still want it.'
+  'adacompact: the compact you asked for did not run, because another turn began before it could start. Nothing was changed. Ask again at your next checkpoint if you still want it.'
 
 const stamp = (ms: number): string => {
   try {
@@ -59,7 +59,7 @@ const record = async ($: EngineInterface, line: string): Promise<void> => {
     journal.push(`${stamp(now)} ${line}`)
     const { scratchpadDir } = await $.session.info()
     if (scratchpadDir !== undefined) {
-      await $.fs.write(`${scratchpadDir}/selfcompact-journal.txt`, `${journal.join('\n')}\n`)
+      await $.fs.write(`${scratchpadDir}/adacompact-journal.txt`, `${journal.join('\n')}\n`)
     }
   } catch {
     // The journal is a convenience: a failed write never stops a compaction.
@@ -94,7 +94,7 @@ const attempt = async ($: EngineInterface, tries: number): Promise<void> => {
   if (isMainTurnRunning) {
     asked = null
     $.ui.status(undefined)
-    $.ui.log('selfcompact: stood down, another turn began before the compact could start.')
+    $.ui.log('adacompact: stood down, another turn began before the compact could start.')
     await record($, 'stood down: another turn began first')
     try {
       await $.session.append({ message: { type: 'user', content: [{ type: 'text', text: STOOD_DOWN }] } })
@@ -139,18 +139,18 @@ const attempt = async ($: EngineInterface, tries: number): Promise<void> => {
   isCompacting = false
   $.ui.status(undefined)
   try {
-    await $.prompt.submit({ text: `[selfcompact] ${outcome}\n${FROM_THE_MOD}\n\n${request.resume}` })
+    await $.prompt.submit({ text: `[adacompact] ${outcome}\n${FROM_THE_MOD}\n\n${request.resume}` })
     await record($, 'the resume note was submitted')
   } catch (error) {
     await record($, `the resume note could NOT be submitted: ${short(error)}`)
-    $.ui.log('selfcompact: the resume note could not be submitted. Type "continue" to go on.')
+    $.ui.log('adacompact: the resume note could not be submitted. Type "continue" to go on.')
   }
 }
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.tool.register({
-      name: 'selfcompact',
+      name: 'adacompact',
       description:
         'Lets the main conversation compact itself at a checkpoint, with nobody at the keyboard. ' +
         'action "usage": how full the context is, the rate limits, and what this mod has done so far. ' +
@@ -199,7 +199,7 @@ export const register: Register = on => {
     if (e.reason !== 'answer' || asked.turnId !== e.turnId) {
       asked = null
       $.ui.status(undefined)
-      $.ui.log('selfcompact: the compact that was asked for is dropped, because the turn did not end normally.')
+      $.ui.log('adacompact: the compact that was asked for is dropped, because the turn did not end normally.')
       await record($, `dropped: the turn ended as "${e.reason}"`)
       return done
     }
@@ -211,7 +211,7 @@ export const register: Register = on => {
 
   on('tool.call', { tool: TOOL }, async ($, e) => {
     const input = e as unknown as Record<string, unknown>
-    if (input.agentId !== undefined) return { deny: 'selfcompact: only the main conversation may use this tool.' }
+    if (input.agentId !== undefined) return { deny: 'adacompact: only the main conversation may use this tool.' }
     const action = typeof input.action === 'string' ? input.action : 'usage'
     const usage = await $.session.usage()
     const now = await $.clock.now()
@@ -223,11 +223,11 @@ export const register: Register = on => {
       asked = null
       $.ui.status(undefined)
       if (hadOne) await record($, 'cancelled by the model')
-      return { result: hadOne ? 'selfcompact: the waiting request is cancelled.' : 'selfcompact: nothing was waiting.' }
+      return { result: hadOne ? 'adacompact: the waiting request is cancelled.' : 'adacompact: nothing was waiting.' }
     }
 
     if (action !== 'request') {
-      return { deny: `selfcompact: unknown action "${action}". Use usage, request or cancel.` }
+      return { deny: `adacompact: unknown action "${action}". Use usage, request or cancel.` }
     }
 
     const instructions = typeof input.instructions === 'string' ? input.instructions.trim() : ''
@@ -237,24 +237,24 @@ export const register: Register = on => {
 
     if (instructions.length < MIN_TEXT || resume.length < MIN_TEXT) {
       return {
-        deny: `selfcompact: "instructions" and "resume" are both needed, at least ${MIN_TEXT} characters each. Nothing is queued.`,
+        deny: `adacompact: "instructions" and "resume" are both needed, at least ${MIN_TEXT} characters each. Nothing is queued.`,
       }
     }
     if (compactions >= MAX_COMPACTIONS) {
-      return { deny: `selfcompact: the limit of ${MAX_COMPACTIONS} compactions in a session is reached. Nothing is queued.` }
+      return { deny: `adacompact: the limit of ${MAX_COMPACTIONS} compactions in a session is reached. Nothing is queued.` }
     }
     if (!isForced && percent !== undefined && percent < MIN_PERCENT) {
       return {
-        deny: `selfcompact: the context is at ${percent}%, under ${MIN_PERCENT}%: too early to be worth it. Nothing is queued (force: true overrides).`,
+        deny: `adacompact: the context is at ${percent}%, under ${MIN_PERCENT}%: too early to be worth it. Nothing is queued (force: true overrides).`,
       }
     }
     if (!isForced && lastCompactAt > 0 && now - lastCompactAt < MIN_GAP_MS) {
       return {
-        deny: `selfcompact: the last compaction was ${Math.round((now - lastCompactAt) / 60000)} min ago, under ${MIN_GAP_MS / 60000} min. Nothing is queued (force: true overrides).`,
+        deny: `adacompact: the last compaction was ${Math.round((now - lastCompactAt) / 60000)} min ago, under ${MIN_GAP_MS / 60000} min. Nothing is queued (force: true overrides).`,
       }
     }
     if (mainTurnId === undefined) {
-      return { deny: 'selfcompact: this turn began before the mod was loaded. Ask again in the next turn. Nothing is queued.' }
+      return { deny: 'adacompact: this turn began before the mod was loaded. Ask again in the next turn. Nothing is queued.' }
     }
 
     asked = { instructions, resume, turnId: mainTurnId, percent }
@@ -262,12 +262,12 @@ export const register: Register = on => {
     await record($, `asked at ${percent ?? '?'}% of the context`)
     return {
       result:
-        `selfcompact: noted, at ${percent ?? 'an unknown share'}${percent === undefined ? '' : '%'} of the context. ` +
+        `adacompact: noted, at ${percent ?? 'an unknown share'}${percent === undefined ? '' : '%'} of the context. ` +
         'End this turn now, with no further tool call. The compaction starts about two seconds after the turn ends, ' +
         'and your resume note is submitted when it has run. If another turn begins first, the request stands down.',
     }
   }).catch(() => {
     asked = null
-    return { deny: 'selfcompact: the tool failed on its own error. Nothing is queued.' }
+    return { deny: 'adacompact: the tool failed on its own error. Nothing is queued.' }
   })
 }
