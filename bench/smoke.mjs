@@ -3,7 +3,7 @@
 // They answer what only a real session can: does the tool load and run with no permission prompt, does
 // a request end the turn, does the compaction run with nobody typing, does the wake-up start a turn by
 // itself, does a person's message stop it, does the heads-up reach the agent.
-// Usage: node bench/smoke.mjs [road|refusal|person|headsup|long|all]
+// Usage: node bench/smoke.mjs [road|refusal|person|headsup|long|all]     (BENCH_MODEL=opus for another model)
 
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -14,9 +14,12 @@ import { callsOf, contextOf, openSession } from './lib/session.mjs'
 const ROOT = resolve(import.meta.dirname, '..')
 const PLUGIN = join(ROOT, 'plugins', 'adacompact')
 const WHICH = process.argv[2] ?? 'all'
-const OUT = join(ROOT, 'bench', 'out', 'smoke')
 const WORLD = join(ROOT, 'bench', 'world', 'smoke')
 const MODEL = process.env.BENCH_MODEL ?? 'haiku'
+// Each model's run has its own folder, so one run does not write over another: smoke for Haiku, smoke-<model> for any other.
+const OUT = join(ROOT, 'bench', 'out', MODEL === 'haiku' ? 'smoke' : `smoke-${MODEL}`)
+// The spending cap of one session, in dollars at list prices. A larger model reaches the cap of the smallest one in the middle of a scenario.
+const BUDGET = process.env.BENCH_BUDGET_USD ?? (MODEL === 'haiku' ? '0.60' : '3.00')
 const WORD = 'PINEAPPLE-7391'
 
 mkdirSync(OUT, { recursive: true })
@@ -53,7 +56,7 @@ const scenario = async (name, options, extra, body) => {
     checks.push({ what, ok, detail })
     console.log(`${ok ? 'ok  ' : 'FAIL'}  ${name}: ${what}${detail === '' ? '' : `  [${String(detail).replace(/\s+/g, ' ').slice(0, 230)}]`}`)
   }
-  const session = openSession({ model: MODEL, plugin: PLUGIN, options, tools: 'Read', cwd: WORLD, log, extra })
+  const session = openSession({ model: MODEL, plugin: PLUGIN, options, tools: 'Read', cwd: WORLD, log, extra, budget: BUDGET })
   try {
     await body(session, check)
   } catch (error) {
@@ -131,7 +134,10 @@ await scenario('person', undefined, [], async (session, check) => {
   const reply = await session.send('Wait. Before anything else: did a line that begins with "adacompact:" reach you just now? Quote it word for word, or say NONE.')
   const quiet = await session.waitFor(event => event.type === 'system' && event.subtype === 'compact_boundary', { from: before, ms: 10000 })
   check("nothing was compacted after the person's message", quiet === undefined, `the person's message went in ${((session.events[asked.index + 1]?.at ?? 0) - asked.at) / 1000} s after the turn ended`)
-  check('the agent was told that its request did not run', /did not run, because a message from the user arrived first/.test(reply?.result ?? ''), reply?.result ?? '')
+  // The line itself is read from the session's own record. What the agent says of it is its own wording: asked to quote, a small model may retell.
+  const record = transcriptOf(sessionIdOf(session))
+  check('the line that says the request did not run is in the session record', /did not run, because a message from the user arrived first/.test(record))
+  check('the agent was told that its request did not run', /did not run/i.test(reply?.result ?? ''), reply?.result ?? '')
 })
 
 // ---- 4. the heads-up reaches the agent in the middle of its work, and nothing is compacted because of it

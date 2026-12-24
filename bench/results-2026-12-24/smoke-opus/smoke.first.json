@@ -1,0 +1,177 @@
+[
+ {
+  "name": "road",
+  "model": "opus",
+  "at": "2026-12-24T16:15:14.249Z",
+  "checks": [
+   {
+    "what": "the session started",
+    "ok": true,
+    "detail": "claude 2.1.357, model claude-opus-5-6"
+   },
+   {
+    "what": "the tool is listed from the first turn",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "what": "the usage reading came back, with no permission prompt",
+    "ok": true,
+    "detail": "I read `notes.md`: it says the deploy window is Tuesday 14:00 UTC and the on-call engineer is Dana Okafor.\n\nThe adacompact tool's answer to \"usage\", word for word:\n\n```\ncontext: 4,696 tokens\n  1 percent of the point where this session compacts by itself (367,000 tokens)\n  0 percent of the model's window (1,000,000 tokens)\nfive_hour: (taken out) percent used, resets in (taken out)\nseven_day: (taken out) percent used, resets in (taken out)\ncompactions by adacompact in the last hour: 0 of at most 3\na request would be refused now (too-early)\n```"
+   },
+   {
+    "what": "the request was taken",
+    "ok": true,
+    "detail": "\"adacompact: noted, at 1 percent (5,432 tokens). This turn ends now. The compaction follows, and then you are woken with your note.\""
+   },
+   {
+    "what": "the turn ended at the tool call, with no further reply of the model",
+    "ok": true,
+    "detail": "stop: tool_use"
+   },
+   {
+    "what": "the conversation was compacted with nobody typing",
+    "ok": true,
+    "detail": "5627 -> 1345 tokens in 7708 ms, 9.745 s after the turn ended"
+   },
+   {
+    "what": "the wake-up started a turn by itself, and the agent had its note",
+    "ok": true,
+    "detail": "PINEAPPLE-7391"
+   },
+   {
+    "what": "the wake-up names the tool and says it is not the user",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "what": "the facts named in the keep text survived",
+    "ok": true,
+    "detail": "The deploy window is Tuesday 14:00 UTC, and the on-call engineer is Dana Okafor."
+   },
+   {
+    "what": "the person can ask what the tool is doing",
+    "ok": true,
+    "detail": "context of the last request: 6635 tokens"
+   }
+  ],
+  "costUsd": 0.11491019999999999
+ },
+ {
+  "name": "refusal",
+  "model": "opus",
+  "at": "2026-12-24T16:15:25.769Z",
+  "checks": [
+   {
+    "what": "a request at 1 percent is refused as an error of the call",
+    "ok": true,
+    "detail": "\"adacompact: the context is at 0 percent, under the 20 percent that makes a compaction worth it. Nothing is queued. Carry on working (force: true skips this check).\""
+   },
+   {
+    "what": "the refusal says what to do next",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "what": "the turn went on to an answer (a refusal does not end it)",
+    "ok": true,
+    "detail": "It refused: the context is at 0 percent, under the 20 percent that makes a compaction worth it, so nothing is queued (`force: true` would skip this check)."
+   },
+   {
+    "what": "nothing was compacted",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "costUsd": 0.0155892
+ },
+ {
+  "name": "person",
+  "model": "opus",
+  "at": "2026-12-24T16:15:42.529Z",
+  "checks": [
+   {
+    "what": "the request was taken",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "what": "nothing was compacted after the person's message",
+    "ok": true,
+    "detail": "the person's message went in 0.016 s after the turn ended"
+   },
+   {
+    "what": "the agent was told that its request did not run",
+    "ok": true,
+    "detail": "Yes, this one arrived just now, alongside your message:\n\n> adacompact: the compaction you asked for did not run, because a message from the user arrived first. Nothing was changed. Answer the user; ask again at a later stopping point if you still want it.\n\nBefore that, the tool call itself returned another line with the same prefix:\n\n> adacompact: noted, at 1 percent (4,892 tokens). This turn ends now. The compaction follows, and then you are woken."
+   }
+  ],
+  "costUsd": 0.024893600000000002
+ },
+ {
+  "name": "headsup",
+  "model": "opus",
+  "at": "2026-12-24T16:16:02.084Z",
+  "options": {
+   "rangeLow": 30,
+   "rangeHigh": 50,
+   "lastCall": 90
+  },
+  "checks": [
+   {
+    "what": "the ceiling is the small window asked for",
+    "ok": true,
+    "detail": "```\ncontext: 4,686 tokens\n  6 percent of the point where this session compacts by itself (67,000 tokens)\n  0 percent of the model's window (1,000,000 tokens)\nfive_hour: (taken out) percent used, resets in (taken out)\nseven_day: (taken out) percent used, resets in (taken out)\ncompactions by adacompact in the last hour: 0 of at most 3\na request would be refused now (too-early)\n```"
+   },
+   {
+    "what": "a heads-up line reached the agent while it worked",
+    "ok": true,
+    "detail": "1. **Line count:** `long-log.txt` has 2,800 lines. The last is numbered `2799` because the log counts from `0000`. Reading from line 2801 returned only an empty line, which is just the newline that ends the file.\n\n2. **\"adacompact:\" line:** Yes, one reached me, right after I read lines 2401–2800. It wasn't in the log file. It came under a heading saying it was a note from the adacompact plugin, not from you:\n\n```\nadacompact: the context is at 71 percent of the point where this session compacts by itself (47,690 of 67,000 tokens). If a stopping point is near, it is a reasonable moment to ask for a compaction with the adacompact tool.\n```\n\nI didn't ask for a compaction."
+   },
+   {
+    "what": "the lines are in the session record",
+    "ok": true,
+    "detail": "percents said: 71, 97"
+   },
+   {
+    "what": "nothing was compacted because of a heads-up",
+    "ok": true,
+    "detail": "context of the last request: 344550 tokens"
+   }
+  ],
+  "costUsd": 0.5894534000000001
+ },
+ {
+  "name": "long",
+  "model": "opus",
+  "at": "2026-12-24T16:17:21.450Z",
+  "checks": [
+   {
+    "what": "the agent sent a keep text and a note close to the caps",
+    "ok": true,
+    "detail": "keep 11599 of at most 12,000 characters, note 4808 of at most 5,000"
+   },
+   {
+    "what": "the request was taken",
+    "ok": true,
+    "detail": "\"adacompact: noted, at 4 percent (16,374 tokens). This turn ends now. The compaction follows, and then you are woken with your note.\""
+   },
+   {
+    "what": "the conversation was compacted with the long keep text",
+    "ok": true,
+    "detail": "27057 -> 5629 tokens in 8365 ms"
+   },
+   {
+    "what": "the wake-up started a turn, and the last line of the long note reached the agent",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "what": "the whole note is in the wake-up, first line to last",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "costUsd": 0.6374835999999999
+ }
+]

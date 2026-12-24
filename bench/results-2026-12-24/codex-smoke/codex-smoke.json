@@ -5,7 +5,7 @@
   "results": [
     {
       "name": "install",
-      "at": "2026-12-24T15:49:47.584Z",
+      "at": "2026-12-24T16:09:25.153Z",
       "settings": {},
       "checks": [
         {
@@ -21,7 +21,7 @@
         {
           "what": "the plugin installs from it",
           "ok": true,
-          "detail": "Added plugin `adacompact` from marketplace `adacompact`. Installed plugin root: <home>\\AppData\\Local\\Temp\\adc-5fHBEk\\home\\plugins\\cache\\adacompact\\adacompact\\0.2.0 "
+          "detail": "Added plugin `adacompact` from marketplace `adacompact`. Installed plugin root: <home>\\AppData\\Local\\Temp\\adc-4Wfsfo\\home\\plugins\\cache\\adacompact\\adacompact\\0.2.0 "
         },
         {
           "what": "Codex keeps its own copy, with the tool server's files in it",
@@ -52,7 +52,7 @@
     },
     {
       "name": "cycle",
-      "at": "2026-12-24T15:50:38.508Z",
+      "at": "2026-12-24T16:10:23.763Z",
       "settings": {
         "minPercent": 0,
         "minSavingTokens": 0
@@ -66,27 +66,27 @@
         {
           "what": "the first call joined the session and read its size from the session's record, with no question to the person",
           "ok": true,
-          "detail": "context: 13,292 tokens 5 percent of the model's window (258,400 tokens) compactions by adacompact in the last hour: 0 of at most 3 a request would be taken now"
+          "detail": "context: 13,243 tokens 5 percent of the model's window (258,400 tokens) compactions by adacompact in the last hour: 0 of at most 3 a request would be taken now"
         },
         {
           "what": "the request was taken",
           "ok": true,
-          "detail": "adacompact: noted, at 5 percent (13,972 tokens). End this turn now, with no further tool call. The compaction starts about 2 seconds after the turn ends, and then you are woken with your note. A message from the user before that d"
+          "detail": "adacompact: noted, at 5 percent (13,929 tokens). End this turn now, with no further tool call. The compaction starts about 2 seconds after the turn ends, and then you are woken with your note. A message from the user before that d"
         },
         {
           "what": "the conversation was compacted after the turn, with nobody typing",
           "ok": true,
-          "detail": "7.0 s after the turn's end"
+          "detail": "11.0 s after the turn's end"
         },
         {
           "what": "the wake-up arrived by itself, marked as the tool's own",
           "ok": true,
-          "detail": "adacompact:my1qn247:1"
+          "detail": "adacompact:my1rci9f:1"
         },
         {
           "what": "it names the tool, says it is not the user, and carries the note word for word",
           "ok": true,
-          "detail": "[adacompact] The compaction you asked for has run. Before: 14,321 tokens. After: not reported. This message comes from the adacompact tool, not from the user. Carry on from where you stopped. If nothing is left to do, say so in on"
+          "detail": "[adacompact] The compaction you asked for has run. Before: 14,356 tokens. After: not reported. This message comes from the adacompact tool, not from the user. Carry on from where you stopped. If nothing is left to do, say so in on"
         },
         {
           "what": "the agent carried on from its note",
@@ -107,7 +107,7 @@
     },
     {
       "name": "person",
-      "at": "2026-12-24T15:51:10.771Z",
+      "at": "2026-12-24T16:10:54.832Z",
       "settings": {
         "minPercent": 0,
         "minSavingTokens": 0
@@ -116,7 +116,7 @@
         {
           "what": "the request was taken",
           "ok": true,
-          "detail": "adacompact: noted, at 5 percent (13,591 tokens). End this turn now, with no further tool call. The compaction starts about 2 seconds after the turn ends, and then you are woken with your note. A message from the user before that d"
+          "detail": "adacompact: noted, at 5 percent (13,141 tokens). End this turn now, with no further tool call. The compaction starts about 2 seconds after the turn ends, and then you are woken with your note. A message from the user before that d"
         },
         {
           "what": "the person's turn ran",
@@ -131,13 +131,13 @@
         {
           "what": "the record says the request stood down for the person",
           "ok": true,
-          "detail": "[\"2026-12-24T15:50:51Z asked at 5 percent\",\"2026-12-24T15:50:55Z stood down: a message from the person came first\"]"
+          "detail": "[\"2026-12-24T16:10:36Z asked at 5 percent\",\"2026-12-24T16:10:39Z stood down: a message from the person came first\"]"
         }
       ]
     },
     {
       "name": "headsup",
-      "at": "2026-12-24T15:51:30.868Z",
+      "at": "2026-12-24T16:11:19.610Z",
       "settings": {
         "rangeLow": 1,
         "rangeHigh": 60,
@@ -149,7 +149,7 @@
         {
           "what": "the line was added during the turn and the agent read it",
           "ok": true,
-          "detail": "I’ll check the adacompact tool, then read `note.txt` and report any matching line exactly. adacompact: the context is at 5 percent of the model's window (13,185 of 258,400 tokens). Nothing needs doing now. At a stopping point of y"
+          "detail": "I’ll check the adacompact session usage, then read `note.txt` and report the requested line exactly. adacompact: the context is at 5 percent of the model's window (13,212 of 258,400 tokens). Nothing needs doing now. At a stopping "
         },
         {
           "what": "nothing was compacted because of it",
@@ -165,13 +165,13 @@
     },
     {
       "name": "approval",
-      "at": "2026-12-24T15:52:01.368Z",
+      "at": "2026-12-24T16:11:47.182Z",
       "settings": {},
       "checks": [
         {
           "what": "the tool was called and joined the session",
           "ok": true,
-          "detail": "context: 13,528 tokens 5 percent of the model's window (258,400 tokens) compactions by adacompact in the last hour: 0 of at most 3 a request would be refused now (too-early)"
+          "detail": "context: no reading yet compactions by adacompact in the last hour: 0 of at most 3 a request would be taken now"
         },
         {
           "what": "Codex asked the person about the command",

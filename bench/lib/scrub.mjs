@@ -28,3 +28,12 @@ export const withoutAccount = line => {
 
 // A whole file of event lines.
 export const withoutAccountLines = text => text.split('\n').map(withoutAccount).join('\n')
+
+// The add-on's own usage reading says in words how full the account's windows are ("five_hour: 55 percent used,
+// resets in 1 h 45 min"), and an agent that is asked to repeat the reading writes those words again. So these two
+// figures go wherever they stand in a file, in an event, in a tool's answer or in an agent's reply. The words
+// around them stay: a reader still sees that the line was said.
+export const withoutUsageFigures = text =>
+  text
+    .replace(/\b\d+(?:\.\d+)? percent used/g, '(taken out) percent used')
+    .replace(/\bresets in \d+ (?:h(?: \d+ min)?|min(?:utes?)?|d(?: \d+ h)?)/g, 'resets in (taken out)')

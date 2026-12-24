@@ -35,7 +35,7 @@ const isWin = process.platform === 'win32'
 const WORD = 'papaya'
 
 const require = createRequire(import.meta.url)
-const { openLink, stopTree } = require(join(ROOT, 'build', 'adapters', 'codex', 'src', 'link.js'))
+const { launch, openLink, stopTree } = require(join(ROOT, 'build', 'adapters', 'codex', 'src', 'link.js'))
 const shipped = JSON.parse(readFileSync(join(PLUGIN, 'codex.mcp.json'), 'utf8')).mcpServers.adacompact
 
 mkdirSync(OUT, { recursive: true })
@@ -63,12 +63,16 @@ const removeFolder = folder => {
 }
 
 /** Codex itself, for the commands that are not the app server. */
-const codex = (args, env) => spawnSync(CODEX, args, { shell: isWin, encoding: 'utf8', env: { ...process.env, ...env }, windowsHide: true })
+const codex = (args, env) => {
+  const how = launch(CODEX, args)
+  return spawnSync(how.command, how.args, { shell: how.shell, encoding: 'utf8', env: { ...process.env, ...env }, windowsHide: true })
+}
 
 /** An app server of our own on a socket of our own. */
 const startServer = async (folder, env) => {
   const sock = join(folder, 's.sock')
-  const child = spawn(CODEX, ['app-server', '--listen', `unix://${sock}`], { shell: isWin, stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, ...env }, windowsHide: true })
+  const how = launch(CODEX, ['app-server', '--listen', `unix://${sock}`])
+  const child = spawn(how.command, how.args, { shell: how.shell, stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, ...env }, windowsHide: true })
   let said = ''
   child.stderr.on('data', chunk => (said = `${said}${chunk}`.slice(-600)))
   for (let tries = 0; tries < 120; tries += 1) {

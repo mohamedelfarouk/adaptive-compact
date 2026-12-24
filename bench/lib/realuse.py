@@ -50,7 +50,7 @@ def result_text(part):
 
 def read(path, until):
     """The rows this needs from one record, as numbers and kinds."""
-    out = {'requests': [], 'compactions': [], 'calls': [], 'turn_ends': [], 'prompts': []}
+    out = {'requests': [], 'compactions': [], 'calls': [], 'turn_ends': [], 'prompts': [], 'models': []}
     seen, pending = set(), {}
     with open(path, 'rb') as handle:
         for raw in handle:
@@ -81,6 +81,7 @@ def read(path, until):
                 if size and message.get('id') not in seen:
                     seen.add(message.get('id'))
                     out['requests'].append((at, size))
+                    out['models'].append((at, str(message.get('model') or 'not named')))
                 for part in content if isinstance(content, list) else []:
                     if isinstance(part, dict) and part.get('type') == 'tool_use' and OWN.search(str(part.get('name'))):
                         given = part.get('input') or {}
@@ -164,6 +165,7 @@ def main():
               'compactions_typed': 0, 'compactions_by_the_host': 0, 'wake_ups': 0, 'wake_ups_followed_by_a_reply': 0, 'wake_ups_followed_by_10_requests': 0,
               'compactions_failed': 0, 'most_in_any_60_minutes': 0, 'kth_in_an_hour': {}, 'started_at_the_first_look': 0}
     sequences = []
+    by_model = {}
 
     for path in paths:
         s = read(path, until)
@@ -176,6 +178,9 @@ def main():
         asks = [c for c in calls if c['action'] == 'request']
         counts['requests_asked'] += len(asks)
         counts['usage_calls'] += sum(1 for c in calls if c['action'] == 'usage')
+        for at, model in s['models']:
+            if at >= first:
+                by_model[model] = by_model.get(model, 0) + 1
         counts['forced'] += sum(1 for c in asks if c['force'])
         for c in asks:
             name = reason(c)
@@ -321,6 +326,7 @@ def main():
         'until': options['--until'],
         'ceiling_in_force': ceiling,
         'counts': counts,
+        'requests_to_the_model_by_model': dict(sorted(by_model.items(), key=lambda pair: -pair[1])),
         'days_from_the_first_call_to_the_last_request': spread(pool['days'], (0, 50, 100), 1),
         'size_before_a_compaction_the_agent_asked_for': spread(pool['before']),
         'the_same_as_percent_of_the_ceiling': spread(share, digits=1),

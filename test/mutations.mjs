@@ -10,6 +10,7 @@ const CORE = 'plugins/adacompact/core/machine.ts'
 const CORE_TESTS = 'node --test "build/test/**/*.test.js"'
 const SERVER = 'adapters/codex/src/server.ts'
 const THREAD = 'adapters/codex/src/thread.ts'
+const LINK = 'adapters/codex/src/link.ts'
 const CODEX_TESTS = 'node --test "build/adapters/**/*.test.js"'
 
 /** The core's decision function. [the rule the fault breaks, the text to find, what to put in its place] */
@@ -103,10 +104,17 @@ const THREAD_FAULTS = [
   ['Codex: the wake-up is sent without its mark', '...(own === undefined ? {} : { clientUserMessageId: own })', ''],
 ]
 
+const LINK_FAULTS = [
+  ['Codex: a path with a space in it reaches the Windows shell without quotes', "[command, ...args].map(forShell).join(' ')", "[command, ...args].join(' ')"],
+  ["Codex: the socket that was named is not passed on to the proxy", "...(sock === undefined || sock === '' ? [] : ['--sock', sock])", ''],
+  ["Codex: the proxy's own last words are dropped", "  child.stderr.on('data', (chunk: Buffer) => void said.write(chunk))\n", ''],
+]
+
 const GROUPS = [
   { file: CORE, tests: CORE_TESTS, faults: CORE_FAULTS },
   { file: SERVER, tests: CODEX_TESTS, faults: SERVER_FAULTS },
   { file: THREAD, tests: CODEX_TESTS, faults: THREAD_FAULTS },
+  { file: LINK, tests: CODEX_TESTS, faults: LINK_FAULTS },
 ]
 
 const run = command => {

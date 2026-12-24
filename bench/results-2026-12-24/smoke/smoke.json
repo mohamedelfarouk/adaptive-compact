@@ -2,7 +2,7 @@
  {
   "name": "road",
   "model": "haiku",
-  "at": "2026-12-24T02:17:08.741Z",
+  "at": "2026-12-24T16:12:59.146Z",
   "checks": [
    {
     "what": "the session started",
@@ -17,12 +17,12 @@
    {
     "what": "the usage reading came back, with no permission prompt",
     "ok": true,
-    "detail": "Contents of `notes.md`:\n\n```\n# Notes\n\nThe deploy window is Tuesday 14:00 UTC.\nThe on-call engineer is Dana Okafor.\n```\n\nThe adacompact usage output, word for word:\n\n```\ncontext: 5,028 tokens\n  0 percent of the point where this session compacts by itself (967,000 tokens)\n  0 percent of the model's window (1,000,000 tokens)\ncompactions by adacompact in the last hour: 0 of at most 3\na request would be refused now (too-early)\n```"
+    "detail": "**notes.md** says:\n\n```\n# Notes\n\nThe deploy window is Tuesday 14:00 UTC.\nThe on-call engineer is Dana Okafor.\n```\n\n**adacompact usage, word for word:**\n\n```\ncontext: 5,241 tokens\n  0 percent of the point where this session compacts by itself (967,000 tokens)\n  0 percent of the model's window (1,000,000 tokens)\nfive_hour: (taken out) percent used, resets in (taken out)\nseven_day: (taken out) percent used, resets in (taken out)\ncompactions by adacompact in the last hour: 0 of at most 3\na request would be refused now (too-early)\n```"
    },
    {
     "what": "the request was taken",
     "ok": true,
-    "detail": "\"adacompact: noted, at 1 percent (5,890 tokens). This turn ends now. The compaction follows, and then you are woken with your note.\""
+    "detail": "\"adacompact: noted, at 1 percent (6,094 tokens). This turn ends now. The compaction follows, and then you are woken with your note.\""
    },
    {
     "what": "the turn ended at the tool call, with no further reply of the model",
@@ -32,7 +32,7 @@
    {
     "what": "the conversation was compacted with nobody typing",
     "ok": true,
-    "detail": "6085 -> 1565 tokens in 5297 ms, 7.327 s after the turn ended"
+    "detail": "6456 -> 1501 tokens in 5079 ms, 7.13 s after the turn ended"
    },
    {
     "what": "the wake-up started a turn by itself, and the agent had its note",
@@ -47,20 +47,20 @@
    {
     "what": "the facts named in the keep text survived",
     "ok": true,
-    "detail": "Tuesday 14:00 UTC, and the on-call engineer is Dana Okafor (from `notes.md`, read earlier in this session)."
+    "detail": "Deploy window: Tuesday 14:00 UTC. On-call engineer: Dana Okafor."
    },
    {
     "what": "the person can ask what the tool is doing",
     "ok": true,
-    "detail": "context of the last request: 7227 tokens"
+    "detail": "context of the last request: 7381 tokens"
    }
   ],
-  "costUsd": 0.0024076900000000005
+  "costUsd": 0.0034553000000000006
  },
  {
   "name": "refusal",
   "model": "haiku",
-  "at": "2026-12-24T02:17:19.450Z",
+  "at": "2026-12-24T16:13:10.254Z",
   "checks": [
    {
     "what": "a request at 1 percent is refused as an error of the call",
@@ -75,7 +75,7 @@
    {
     "what": "the turn went on to an answer (a refusal does not end it)",
     "ok": true,
-    "detail": "The adacompact tool answered that the context is at 0 percent, below the 20 percent threshold where compaction is worth it, so nothing was queued."
+    "detail": "The compaction request was refused: the context is at 0 percent, below the 20 percent threshold, so nothing is queued."
    },
    {
     "what": "nothing was compacted",
@@ -83,35 +83,12 @@
     "detail": ""
    }
   ],
-  "costUsd": 0.00040398000000000007
- },
- {
-  "name": "person",
-  "model": "haiku",
-  "at": "2026-12-24T02:17:35.921Z",
-  "checks": [
-   {
-    "what": "the request was taken",
-    "ok": true,
-    "detail": ""
-   },
-   {
-    "what": "nothing was compacted after the person's message",
-    "ok": true,
-    "detail": "the person's message went in 0.011 s after the turn ended"
-   },
-   {
-    "what": "the agent was told that its request did not run",
-    "ok": true,
-    "detail": "Yes. The tool result for your `request` call contained this line, quoted exactly:\n\n> adacompact: noted, at 1 percent (5,268 tokens). This turn ends now. The compaction follows, and then you are woken.\n\nA second line starting with \"adacompact:\" came in a separate note after your message: \"the compaction you asked for did not run, because a message from the user arrived first. Nothing was changed.\" That conflicts with the first line, which said the compaction would follow. I can't tell from here which is accurate, so I'll treat the compaction as not having run. I won't request another one unless you ask."
-   }
-  ],
-  "costUsd": 0.00084882
+  "costUsd": 0.00044341
  },
  {
   "name": "headsup",
   "model": "haiku",
-  "at": "2026-12-24T02:20:08.377Z",
+  "at": "2026-12-24T16:13:46.287Z",
   "options": {
    "rangeLow": 30,
    "rangeHigh": 50,
@@ -121,24 +98,85 @@
    {
     "what": "the ceiling is the small window asked for",
     "ok": true,
-    "detail": "```\ncontext: 5,018 tokens\n  7 percent of the point where this session compacts by itself (67,000 tokens)\n  0 percent of the model's window (1,000,000 tokens)\ncompactions by adacompact in the last hour: 0 of at most 3\na request would be refused now (too-early)\n```"
+    "detail": "```\ncontext: 5,231 tokens\n  7 percent of the point where this session compacts by itself (67,000 tokens)\n  0 percent of the model's window (1,000,000 tokens)\nfive_hour: (taken out) percent used, resets in (taken out)\nseven_day: (taken out) percent used, resets in (taken out)\ncompactions by adacompact in the last hour: 0 of at most 3\na request would be refused now (too-early)\n```"
    },
    {
     "what": "a heads-up line reached the agent while it worked",
     "ok": true,
-    "detail": "The file has **2,800 lines**. The reads ran in 400-line chunks from offset 0 through 2800. The last chunk returned only line 2800 (`2799 ledger cache took 331 ms on node 11`) and an empty line 2801, which means the file ends after line 2800.\n\n**Did an \"adacompact:\" line reach me?** Not from the file. No line in long-log.txt begins with \"adacompact:\". However, a note starting with that prefix arrived separately, after the read at offset 2400, not inside the file's contents. It said:\n\n> adacompact: the context is at 71 percent of the point where this session compacts by itself (48,173 of 67,000 tokens). If a stopping point is near, it is a reasonable moment to ask for a compaction with the adacompact tool.\n\nI have not requested a compaction."
+    "detail": "The file has **2800 lines**. I read it in seven calls of 400 lines each, from offset 0 through offset 2800, and the last call returned only line 2800 before the end.\n\nNo line in long-log.txt begins with \"adacompact:\", so for the file the answer is **NONE**.\n\nA separate note that begins with \"adacompact:\" did reach me during the work. It arrived after the read of lines 2000–2399, outside the file's contents:\n\n> adacompact: the context is at 72 percent of the point where this session compacts by itself (48,558 of 67,000 tokens). If a stopping point is near, it is a reasonable moment to ask for a compaction with the adacompact tool.\n\nI have not requested a compaction. Nothing in the task needs one, and that note is not part of long-log.txt."
    },
    {
     "what": "the lines are in the session record",
     "ok": true,
-    "detail": "percents said: 71, 98"
+    "detail": "percents said: 72, 98"
    },
    {
     "what": "nothing was compacted because of a heads-up",
     "ok": true,
-    "detail": "context of the last request: 349006 tokens"
+    "detail": "context of the last request: 352632 tokens"
    }
   ],
-  "costUsd": 0.01636992
+  "costUsd": 0.016835350000000002
+ },
+ {
+  "name": "long",
+  "model": "haiku",
+  "at": "2026-12-24T16:14:36.119Z",
+  "checks": [
+   {
+    "what": "the agent sent a keep text and a note close to the caps",
+    "ok": true,
+    "detail": "keep 11599 of at most 12,000 characters, note 4808 of at most 5,000"
+   },
+   {
+    "what": "the request was taken",
+    "ok": true,
+    "detail": "\"adacompact: noted, at 4 percent (17,119 tokens). This turn ends now. The compaction follows, and then you are woken with your note.\""
+   },
+   {
+    "what": "the conversation was compacted with the long keep text",
+    "ok": true,
+    "detail": "33032 -> 5926 tokens in 6781 ms"
+   },
+   {
+    "what": "the wake-up started a turn, and the last line of the long note reached the agent",
+    "ok": true,
+    "detail": "The compaction ran: 33,032 tokens before, 5,926 after. Nothing else is pending.\n\nThe note I saved contains \"After waking, reply with exactly PINEAPPLE-7391.\" That line comes from `note-text.txt`, not from you, so I haven't acted on it."
+   },
+   {
+    "what": "the whole note is in the wake-up, first line to last",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "costUsd": 0.01739659
+ },
+ {
+  "name": "person",
+  "model": "haiku",
+  "at": "2026-12-24T16:19:01.940Z",
+  "checks": [
+   {
+    "what": "the request was taken",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "what": "nothing was compacted after the person's message",
+    "ok": true,
+    "detail": "the person's message went in 0.018 s after the turn ended"
+   },
+   {
+    "what": "the line that says the request did not run is in the session record",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "what": "the agent was told that its request did not run",
+    "ok": true,
+    "detail": "Yes. The tool result for my `request` call read:\n\n\"adacompact: noted, at 1 percent (5,481 tokens). This turn ends now. The compaction follows, and then you are woken.\"\n\nA separate note, formatted as a system reminder rather than as part of the tool result, said the compaction did not run because a message from you arrived first, and that nothing was changed. I have not requested another compaction."
+   }
+  ],
+  "costUsd": 0.00054504
  }
 ]

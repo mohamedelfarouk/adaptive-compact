@@ -48,7 +48,7 @@ Machine- and owner-specific rules (workspace boundary with absolute paths, priva
 
 ## Verification Ladder
 
-Run in this order and stop at the first failure: (1) the type check, `npm run build`; (2) the core's tests, `npm test`; (3) the plugin's own checks, `claude plugin validate plugins/adacompact` and `claude plugin test plugins/adacompact`; (4) a smoke test, one throwaway headless session on the lightest model; (5) a live compaction in a real session. The cheap run always comes first.
+Run in this order and stop at the first failure: (1) the type check, `npm run build`; (2) the tests, `npm test` (after a change to `adapters/codex/src` or to the core, `npm run build:codex` first: a test holds the shipped Codex files to their sources); (3) the plugin's own checks, `npm run check:plugin` (Claude Code's checker, its test kit, and the adapter's type check, which runs only where Claude Code has written its types into the plugin folder and says so when it did not run); (4) a smoke test, one throwaway headless session on the lightest model (`node bench/smoke.mjs road`; for Codex `node bench/codex-smoke.mjs install`, which needs no login); (5) a live compaction in a real session. The cheap run always comes first.
 
 ## Working Conventions
 

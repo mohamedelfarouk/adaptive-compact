@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process'
-import type { Readable, Writable } from 'node:stream'
+import { PassThrough, type Readable, type Writable } from 'node:stream'
 
 import { NAME } from '../../../plugins/adacompact/core/texts'
 import { createPeer, type Peer } from './rpc'
@@ -49,17 +49,41 @@ export const stopTree = (pid: number | undefined, kill: () => void): void => {
   else kill()
 }
 
+/** A word as the Windows shell must be given it: in quotes when it holds a space or a sign the shell would act on. */
+const forShell = (word: string): string => (/^[\w\-./:\\=@+,~]+$/.test(word) ? word : `"${word.replace(/"/g, '""')}"`)
+
+/**
+ * How a program is started with its arguments. On Windows codex is a .cmd shim, which only a shell can
+ * start, and a shell splits its line on spaces: so the line is written here, word by word, with a path
+ * that holds a space in quotes. Everywhere else the program is started directly and no shell reads anything.
+ */
+export const launch = (command: string, args: readonly string[], platform: string = process.platform): { readonly command: string; readonly args: string[]; readonly shell: boolean } =>
+  platform === 'win32' ? { command: [command, ...args].map(forShell).join(' '), args: [], shell: true } : { command, args: [...args], shell: false }
+
 const startChild = (command: string, args: readonly string[]): Child => {
-  // On Windows codex is a .cmd shim, which only a shell can start.
-  const child = spawn(command, [...args], { shell: process.platform === 'win32', stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
+  const how = launch(command, args)
+  const child = spawn(how.command, how.args, { shell: how.shell, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
+  // What the program says, and what the system says when the program cannot be started at all.
+  const said = new PassThrough()
+  child.stderr.on('data', (chunk: Buffer) => void said.write(chunk))
+  child.stderr.on('error', () => undefined)
+  child.stdout.on('error', () => undefined)
+  let onGone: () => void = () => undefined
+  // Without a listener an "error" of the child would end this whole program; with one, the link fails in words.
+  child.on('error', (error: NodeJS.ErrnoException) => {
+    said.write(`the program "${command}" could not be started: ${error.code ?? error.message}\n`)
+    // A child that never started closes no pipe on every system, so the pipe the link reads is closed here.
+    child.stdout.destroy()
+    onGone()
+  })
+  child.once('exit', () => onGone())
   return {
     stdin: child.stdin,
     stdout: child.stdout,
-    stderr: child.stderr,
+    stderr: said,
     stop: () => stopTree(child.pid, () => child.kill()),
     onExit: run => {
-      child.once('exit', run)
-      child.once('error', run)
+      onGone = run
     },
   }
 }

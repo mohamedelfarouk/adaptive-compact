@@ -3,7 +3,7 @@ import { createInterface } from 'node:readline'
 
 import { createDriver } from './adapter'
 import { valueOf } from './input'
-import { stopTree } from './link'
+import { launch, stopTree } from './link'
 import { createPeer } from './rpc'
 
 /*
@@ -62,8 +62,8 @@ const pause = (ms: number): Promise<void> => new Promise(resolve => setTimeout(r
 
 const main = async (): Promise<void> => {
   const flags = flagsFrom(process.argv.slice(2))
-  // On Windows codex is a .cmd shim, which only a shell can start.
-  const child = spawn(flags.codex, ['app-server'], { shell: process.platform === 'win32', stdio: ['pipe', 'pipe', 'inherit'] })
+  const how = launch(flags.codex, ['app-server'])
+  const child = spawn(how.command, how.args, { shell: how.shell, stdio: ['pipe', 'pipe', 'inherit'] })
   const say = (line: string): void => {
     // With --json the standard output carries only the server's messages.
     if (flags.json) process.stderr.write(`${line}\n`)
