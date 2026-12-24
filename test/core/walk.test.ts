@@ -170,7 +170,9 @@ const walk = (seed: number, setup: Setup, steps: number, lean = 0): Walk => {
     assert.equal(state.compactedAt.length <= 24, true)
     assert.equal(state.limitWakes.length <= 48, true)
     assert.equal(state.said.length <= 3, true)
-    assert.equal(JSON.stringify(state).length < 20000, true, `${where()}: the record grew past 20,000 characters`)
+    // The record holds the two texts of a request in hand, and the note once more inside a wake-up that waits.
+    const most = 20000 + settings.keepMaxChars + 2 * settings.noteMaxChars
+    assert.equal(JSON.stringify(state).length < most, true, `${where()}: the record grew past ${most} characters`)
     // Nothing is ever left hanging: whatever is in hand, something that ends it is on its way.
     const hasTimer = w.timers.some(timer => timer.id === 'flow' && timer.token === state.timer)
     if (state.phase === 'waiting') assert.equal(w.turn !== undefined, true, `${where()}: a request waits and no turn runs`)
@@ -219,7 +221,7 @@ const walk = (seed: number, setup: Setup, steps: number, lean = 0): Walk => {
         { action: 'usage' },
         { action: 'request' },
         { action: 'request' },
-        { action: 'request', keep: 'k'.repeat(pick([10, 1500, 1501])), note: 'n'.repeat(pick([10, 1000, 1001])) },
+        { action: 'request', keep: 'k'.repeat(pick([10, 12000, 12001])), note: 'n'.repeat(pick([10, 5000, 5001])) },
         { action: 'request', force: true },
         { action: 'request', resume: 'old name' },
         { action: 'cancel' },

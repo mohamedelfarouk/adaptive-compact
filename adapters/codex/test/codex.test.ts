@@ -43,7 +43,7 @@ test('the tool spec has no keep field, and its description does not name one', (
   assert.equal(spec.description, texts.description(false, true, false))
   assert.ok(!spec.description.includes('"keep"'))
   assert.deepEqual(Object.keys(spec.inputSchema.properties).sort(), ['action', 'force', 'note'])
-  assert.equal((spec.inputSchema.properties as Record<string, { description?: string }>).note?.description, texts.noteField(1000))
+  assert.equal((spec.inputSchema.properties as Record<string, { description?: string }>).note?.description, texts.noteField(defaultSettings.noteMaxChars))
 })
 
 test('initialize asks for the experimental API, and thread/start carries the tool and the safe defaults', async () => {

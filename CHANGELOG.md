@@ -5,17 +5,20 @@ The first version built for other people. The rules moved out of the one file in
 program, with a protocol in words beside it (`docs/PROTOCOL.md`) and one thin adapter per agent program.
 
 - **The call changed.** One tool, `adacompact`, with `action` `usage`, `request` or `cancel`. The two texts are now
-  optional and short: `keep` (what the summary must keep, at most 1,500 characters) and `note` (given back to the
-  agent afterwards, at most 1,000). The old field names `instructions` and `resume` are refused.
+  optional: `keep` (what the summary must keep, at most 12,000 characters) and `note` (given back to the agent
+  afterwards, at most 5,000). The old field names `instructions` and `resume` are refused.
 - **A taken request ends the turn by itself** on Claude Code. In 0.1 the agent had to end it, and twice in four
   weeks it did not.
-- **Limits by the hour, none for the life of a session:** 3 an hour, 20 minutes after any compaction, closed for an
+- **Limits by the hour, none for the life of a session:** 3 an hour, 10 minutes after any compaction, closed for an
   hour after 3 requests in a row that did not run. 0.1 stopped at 8 a session.
 - **A person's message always comes first.** A request that has not started is dropped when a person types, and the
   agent is told. A turn that is not a person's (a background task reporting) and begins before the compaction has
   started is waited out, up to five times.
 - **The heads-up:** up to three short lines between two compactions tell the agent how full the context is. They
-  tell and do not act.
+  tell and do not act, and a line that invites a request waits while a request would be refused.
+- **Every default has its ground written down** (`docs/DEFAULTS.md`): what a month of real use and the tests say for
+  it, and what other values would have done on the same data. Three values of the first build changed on that
+  evidence: the two caps (they were 1,500 and 1,000 characters) and the gap (it was 20 minutes).
 - **Two options that are off unless turned on:** a net that compacts above a hard mark when the agent never asked,
   and one line that tells the agent to carry on after a usage limit has reset.
 - **Headless sessions** (`claude -p` with stream-json input, the SDK) are supported through the `/compact` command,

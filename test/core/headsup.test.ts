@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { reading, Run, setupWith } from './helpers'
+import { HOUR, MINUTE, reading, Run, setupWith } from './helpers'
 
 /* PROTOCOL.md, "The heads-up": the tool tells; it does not act. */
 
@@ -72,6 +72,7 @@ test('any compaction starts a new cycle: the lines are said again', () => {
   run.send({ type: 'host-compacted', by: 'host' })
   assert.deepEqual(run.state.said, [])
   run.measure(30000)
+  run.pass(10 * MINUTE)
   run.measure(150000)
   assert.equal(run.of('append').length, 3)
 
@@ -93,6 +94,93 @@ test('a fill that falls well under the low mark with no compaction heard starts 
   run.measure(100000)
   assert.deepEqual(run.state.said, [])
   assert.equal(run.measure(150000).length, 1)
+})
+
+const LAST_HELD =
+  'adacompact: the context is at 90 percent of the point where this session compacts by itself (331,000 of 367,000 tokens). ' +
+  'The session will soon compact by itself, at a moment it does not choose. The adacompact tool would refuse a request now ' +
+  '(action "usage" says why), so finish the step in hand and write your state down.'
+
+test('a line that invites a request waits while a request would be refused, and is said when one would be taken', () => {
+  const run = new Run()
+  run.compactOnce({}, reading(300000))
+  run.startTurn('own')
+  run.measure(90000)
+  run.pass(4 * MINUTE)
+  assert.deepEqual(run.measure(150000), [], 'past the low mark, but four minutes after a compaction a request would be refused as too soon')
+  assert.deepEqual(run.state.said, [], 'the mark is not spent while the line waits')
+  run.pass(4 * MINUTE)
+  assert.deepEqual(run.measure(225000), [], 'eight minutes: still too soon')
+  run.pass(2 * MINUTE)
+  const effects = run.measure(226000)
+  assert.equal(effects.length, 1, 'ten minutes: a request would be taken, so the agent is told')
+  assert.match(run.lastOf('append')?.text ?? '', /at 61 percent .* reasonable moment/)
+  assert.equal(run.ask({}, reading(226000)).ok, true, 'and the request it invites is taken')
+})
+
+test('the same when the hour is full: no invitation until a request would be taken again', () => {
+  const run = new Run(setupWith({ minGapMinutes: 0 }))
+  for (let index = 0; index < 3; index += 1) {
+    assert.equal(run.compactOnce({}, reading(300000)).ok, true)
+    run.pass(10 * MINUTE)
+  }
+  run.startTurn('own')
+  run.measure(90000)
+  assert.deepEqual(run.measure(150000), [], 'three compactions in the last hour: a fourth would be refused')
+  assert.equal(run.ask({}, reading(150000)).code, 'too-many')
+  run.pass(31 * MINUTE)
+  assert.equal(run.measure(151000).length, 1, 'the first of the three is an hour old: the line is said')
+})
+
+test('the last line is said even then, in words that do not invite a request', () => {
+  const run = new Run()
+  run.compactOnce({}, reading(300000))
+  run.startTurn('own')
+  run.measure(90000)
+  run.pass(3 * MINUTE)
+  assert.deepEqual(run.measure(331000), [{ type: 'append', text: LAST_HELD }])
+  assert.deepEqual(run.state.said, ['low', 'high', 'last'], 'and it is said once')
+  run.pass(HOUR)
+  assert.deepEqual(run.measure(340000), [])
+
+  // The same on a host that does not compact by itself.
+  const noAuto = new Run()
+  noAuto.compactOnce({}, reading(300000, null))
+  noAuto.startTurn('own')
+  noAuto.measure(90000, null)
+  noAuto.pass(3 * MINUTE)
+  noAuto.measure(905000, null)
+  assert.match(noAuto.lastOf('append')?.text ?? '', /Past the window the session cannot go on without a compaction\. The adacompact tool would refuse a request now/)
+
+  // With too little to gain it is the same: the last line tells, the others wait.
+  const small = new Run(setupWith({ minGapMinutes: 0 }))
+  small.compactOnce({}, reading(150000, 166000, 200000))
+  small.startTurn('own')
+  small.measure(120000, 166000, 200000)
+  assert.deepEqual(small.measure(130000, 166000, 200000), [], '78 percent, 10,000 to gain: the second line waits')
+  small.measure(150000, 166000, 200000)
+  assert.match(small.lastOf('append')?.text ?? '', /at 90 percent .* would refuse a request now/)
+})
+
+test('with requests switched off the lines are for information, and a limit holds none of them back', () => {
+  const run = new Run(setupWith({ requests: false }))
+  run.startTurn('person')
+  run.send({ type: 'host-compacted', by: 'host' })
+  run.measure(90000)
+  run.pass(MINUTE)
+  assert.equal(run.measure(150000).length, 1, 'one minute after a compaction, the line is still said: it invites nothing')
+})
+
+test('with requests switched off a line still waits until there is something to gain, the last one too', () => {
+  const run = new Run(setupWith({ requests: false }))
+  run.startTurn('person')
+  run.send({ type: 'host-compacted', by: 'host' })
+  run.measure(120000, 166000, 200000)
+  assert.equal(run.state.floorTokens, 120000)
+  assert.deepEqual(run.measure(130000, 166000, 200000), [], '78 percent, 10,000 more than right after the compaction')
+  assert.deepEqual(run.measure(150000, 166000, 200000), [], '90 percent, 30,000 more: still nothing, and nothing is invited either way')
+  assert.equal(run.measure(161000, 166000, 200000).length, 1, '41,000 more: said, for information')
+  assert.match(run.lastOf('append')?.text ?? '', /at 96 percent .* This is for your information/)
 })
 
 test('with the heads-up switched off nothing is said', () => {

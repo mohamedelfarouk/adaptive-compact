@@ -32,7 +32,7 @@ The agent calls one tool with one of three actions.
 | Action | What it does |
 | --- | --- |
 | `usage` | reads the context (tokens, percent of the ceiling, percent of the window), the usage limits where the host has them, and what the tool has done so far |
-| `request` | asks for a compaction. Optional `keep` (at most 1,500 characters), optional `note` (at most 1,000), optional `force` |
+| `request` | asks for a compaction. Optional `keep` (at most 12,000 characters), optional `note` (at most 5,000), optional `force` |
 | `cancel` | drops a request that has not started |
 
 A request is refused, with the reason and what to do next, when:
@@ -54,14 +54,14 @@ A second request in the same turn replaces the first.
 | Rule | Setting | Default | Meaning |
 | --- | --- | --- | --- |
 | L1 | `maxPerHour` | 3 | compactions by this tool in any 60 minutes |
-| L2 | `minGapMinutes` | 20 | least time since the last compaction of any kind |
+| L2 | `minGapMinutes` | 10 | least time since the last compaction of any kind |
 | L3 | `maxFailuresInARow` | 3 | after that many requests in a row that did not run, the tool is closed for `coolDownMinutes` (60), or until any compaction of the session succeeds |
 | W1 | `minPercent` | 20 | least fill, in percent of the ceiling |
-| W2 | `minSavingTokens` | 40,000 | least gain: the size now, less the size right after the last compaction |
+| W2 | `minSavingTokens` | 40,000 | least gain: the size now, less the size at the first reading after the last compaction (a reading counts the system prompt and the tools, which a host's own "after" figure may leave out) |
 | | `allowForce` | on | whether `force` may skip W1 and W2. It never skips L1 to L3 |
-| | `keepMaxChars`, `noteMaxChars` | 1,500 and 1,000 | the caps of the two texts |
+| | `keepMaxChars`, `noteMaxChars` | 12,000 and 5,000 | the caps of the two texts: bounds against a runaway text, not lengths to aim for |
 
-There is no count for the life of a session. A refusal by L1 or L2 says in how many minutes to ask again.
+There is no count for the life of a session. A refusal by L1 or L2 says in how many minutes to ask again. What each default rests on is in `docs/DEFAULTS.md`.
 
 ## When a request runs
 
@@ -94,7 +94,7 @@ The tool tells; it does not act. In each cycle (from one compaction to the next)
 | high | `rangeHigh` | 60 | the fill; if a stopping point is near, it is a reasonable moment |
 | last | `lastCall` | 90 | the fill; the host will soon compact by itself, at a moment it does not choose |
 
-The words are fixed (`core/texts.ts`) and state the numbers. They tell and do not instruct: whether the agent acts on a line is left to the agent and to the standing instructions of its project (the measurements in `docs/EVIDENCE.md` show how much that matters). A line is not said while a compaction would gain less than `minSavingTokens`. When several marks are passed at once, only the highest is said. The line is added to the end of the conversation, so nothing already sent to the model changes. `headsUp` (on) switches the lines off.
+The words are fixed (`core/texts.ts`) and state the numbers. They tell and do not instruct: whether the agent acts on a line is left to the agent and to the standing instructions of its project (the measurements in `docs/EVIDENCE.md` show how much that matters). A line is not said while a compaction would gain less than `minSavingTokens`. The first two lines invite a request, so they also wait while a request would be refused (too soon after a compaction, the hour full, the tool closed): the tool never invites what it would turn down. The last line is said all the same, in words that invite nothing, because the host's own compaction is near and the agent can still write its state down. When several marks are passed at once, only the highest is said. The line is added to the end of the conversation, so nothing already sent to the model changes. `headsUp` (on) switches the lines off.
 
 ## The net (off)
 

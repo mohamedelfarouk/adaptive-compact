@@ -1,6 +1,6 @@
 import type { Settings, Tuning } from './types'
 
-/** The defaults. Each one is a rule of docs/PROTOCOL.md. */
+/** The defaults. Each one is a rule of docs/PROTOCOL.md, and docs/DEFAULTS.md says what each rests on. */
 export const defaultSettings: Settings = {
   requests: true,
   headsUp: true,
@@ -8,14 +8,14 @@ export const defaultSettings: Settings = {
   rangeHigh: 60,
   lastCall: 90,
   maxPerHour: 3,
-  minGapMinutes: 20,
+  minGapMinutes: 10,
   maxFailuresInARow: 3,
   coolDownMinutes: 60,
   minPercent: 20,
   minSavingTokens: 40000,
   allowForce: true,
-  keepMaxChars: 1500,
-  noteMaxChars: 1000,
+  keepMaxChars: 12000,
+  noteMaxChars: 5000,
   settleSeconds: 2,
   net: false,
   netPercent: 80,

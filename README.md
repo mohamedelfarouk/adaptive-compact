@@ -76,16 +76,18 @@ All settings are yours. Nothing the agent sends changes one.
 | `headsUp` | on | The agent is told when the context passes the three marks. |
 | `rangeLow`, `rangeHigh`, `lastCall` | 40, 60, 90 | The three marks, in percent of the size where the session compacts by itself. |
 | `maxPerHour` | 3 | Compactions the agent may cause in any 60 minutes. |
-| `minGapMinutes` | 20 | Least time since the last compaction of any kind. |
+| `minGapMinutes` | 10 | Least time since the last compaction of any kind. |
 | `minPercent` | 20 | A request under this fill is refused as too early. |
 | `minSavingTokens` | 40,000 | A request that would free less than this is refused. |
 | `allowForce` | on | The agent may skip the two checks above with `force`. It can never skip the limits. |
-| `keepMaxChars`, `noteMaxChars` | 1,500 and 1,000 | The caps on the two texts. |
+| `keepMaxChars`, `noteMaxChars` | 12,000 and 5,000 | The caps on the two texts: bounds, not lengths to aim for. |
 | `net` | off | A safety net: when a turn ends above `netPercent` and the agent never asked, compact with the default summary. |
 | `netPercent` | 80 | The net's mark. |
 | `resumeAfterLimit` | off | When a usage limit of your plan stops a turn: once the limit has reset, tell the agent to carry on. |
 
 After three requests in a row that did not run, the tool closes for an hour.
+
+What each default rests on, and what other values would have done on a month of real use, is in [`docs/DEFAULTS.md`](docs/DEFAULTS.md).
 
 ## What it does not do
 

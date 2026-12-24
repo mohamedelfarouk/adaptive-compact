@@ -141,7 +141,7 @@ test("the person's command reports the state, the settings, the counts and the j
   run.send({ type: 'command', reading: reading(90000), limits: [] })
   const report = run.lastOf('report')?.text ?? ''
   assert.match(report, /^adacompact: nothing is in hand\ncontext: 90,000 tokens\n/)
-  assert.match(report, /limits: at most 3 an hour, 20 minutes apart, closed for 60 minutes after 3 failures in a row/)
+  assert.match(report, /limits: at most 3 an hour, 10 minutes apart, closed for 60 minutes after 3 failures in a row/)
   assert.match(report, /so far: asked 1, ran 1, did not run 0, stood down 0, heads-up lines 0, net 0, after a limit 0/)
   assert.match(report, /the last compaction of any kind: 3 minutes ago/)
   assert.match(report, /journal \(times in UTC\):\n.* asked at 43 percent\n.* compacted: 160000 -> 20000 tokens\n.* the wake-up was submitted$/)
@@ -157,9 +157,9 @@ test('settings: nothing given is the defaults, with no problem', () => {
 test('settings: a value that cannot be used never removes a limit; the default stays and the problem is named', () => {
   const checked = settingsFrom({ maxPerHour: 0, minGapMinutes: 'none', requests: 'yes', keepMaxChars: 2.5, netPercent: 120 })
   assert.equal(checked.settings.maxPerHour, 3)
-  assert.equal(checked.settings.minGapMinutes, 20)
+  assert.equal(checked.settings.minGapMinutes, 10)
   assert.equal(checked.settings.requests, true)
-  assert.equal(checked.settings.keepMaxChars, 1500)
+  assert.equal(checked.settings.keepMaxChars, 12000)
   assert.equal(checked.settings.netPercent, 80)
   assert.equal(checked.problems.length, 5)
   assert.equal(checked.problems[1], '"maxPerHour" must be a whole number from 1 to 12, not 0; the default 3 is in force')

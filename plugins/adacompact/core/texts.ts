@@ -157,7 +157,7 @@ export const texts = {
     `${NAME}: the wake-up after your last compaction could not be submitted, so it is given here.\n${wake}`,
 
   /** The three heads-up lines. They state the numbers and what is possible; they ask for nothing. */
-  headsUp: (mark: Mark, now: Fill, mayRequest: boolean): string => {
+  headsUp: (mark: Mark, now: Fill, mayRequest: boolean, mayAskNow = true): string => {
     const head = fill(now.percent, now.tokens, now.ceiling, now.hasAuto)
     if (!mayRequest) return `${head} This is for your information; compaction requests are switched off in this session.`
     if (mark === 'low') {
@@ -165,6 +165,13 @@ export const texts = {
     }
     if (mark === 'high') {
       return `${head} If a stopping point is near, it is a reasonable moment to ask for a compaction with the ${NAME} tool.`
+    }
+    if (!mayAskNow) {
+      // The last line while a request would be refused: it tells, and does not invite.
+      const near = now.hasAuto
+        ? 'The session will soon compact by itself, at a moment it does not choose.'
+        : 'Past the window the session cannot go on without a compaction.'
+      return `${head} ${near} The ${NAME} tool would refuse a request now (action "usage" says why), so finish the step in hand and write your state down.`
     }
     return now.hasAuto
       ? `${head} The session will soon compact by itself, at a moment it does not choose. To choose the moment, ` +

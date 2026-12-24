@@ -24,7 +24,7 @@ test('L1: at most three compactions in any 60 minutes; the fourth is refused wit
   assert.equal(run.ask().ok, true, 'once the oldest has left the hour, a request is taken again')
 })
 
-test('L2: at least twenty minutes since the last compaction, whoever ran it', () => {
+test('L2: at least ten minutes since the last compaction, whoever ran it', () => {
   const run = new Run()
   run.compactOnce()
   run.pass(5 * MINUTE)
@@ -33,16 +33,16 @@ test('L2: at least twenty minutes since the last compaction, whoever ran it', ()
   assert.deepEqual([soon.ok, soon.code], [false, 'too-soon'])
   assert.equal(
     soon.text,
-    'adacompact: the last compaction was 5 minutes ago, and the settings ask for 20 minutes between two. Nothing is queued. ' +
-      'Carry on working; ask again in 15 minutes.',
+    'adacompact: the last compaction was 5 minutes ago, and the settings ask for 10 minutes between two. Nothing is queued. ' +
+      'Carry on working; ask again in 5 minutes.',
   )
-  run.pass(15 * MINUTE)
+  run.pass(5 * MINUTE)
   assert.equal(run.ask().ok, true)
 
   const other = new Run()
   other.startTurn('person')
   other.send({ type: 'host-compacted', by: 'host' })
-  other.pass(19 * MINUTE)
+  other.pass(9 * MINUTE)
   assert.equal(other.ask().code, 'too-soon', "the host's own compaction counts for the gap")
   other.pass(MINUTE)
   assert.equal(other.ask().ok, true)
@@ -165,7 +165,7 @@ test('there is no count for the life of a session: twenty compactions over ten h
 test('the minutes in a refusal are rounded up, so "ask again in" is never too early', () => {
   const run = new Run()
   run.compactOnce()
-  run.pass(19 * MINUTE + 1000)
+  run.pass(9 * MINUTE + 1000)
   run.startTurn('person')
   assert.match(run.ask().text, /ask again in 1 minute\.$/)
   run.pass(HOUR)

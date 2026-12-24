@@ -30,3 +30,4 @@ prototype/bench/out/
 
 # --- Types that Claude Code lays beside a loaded add-on ---
 plugins/*/.claude-plugin/types/
+__pycache__/

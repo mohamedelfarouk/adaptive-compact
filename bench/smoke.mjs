@@ -3,7 +3,7 @@
 // They answer what only a real session can: does the tool load and run with no permission prompt, does
 // a request end the turn, does the compaction run with nobody typing, does the wake-up start a turn by
 // itself, does a person's message stop it, does the heads-up reach the agent.
-// Usage: node bench/smoke.mjs [road|refusal|person|headsup|all]
+// Usage: node bench/smoke.mjs [road|refusal|person|headsup|long|all]
 
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -150,6 +150,36 @@ await scenario('headsup', { rangeLow: 30, rangeHigh: 50, lastCall: 90 }, ['--aut
   check('the lines are in the session record', lines.length >= 1, `percents said: ${[...new Set(lines)].join(', ')}`)
   const quiet = session.events.slice(before).some(event => event.type === 'system' && event.subtype === 'compact_boundary')
   check('nothing was compacted because of a heads-up', !quiet, `context of the last request: ${contextOf(read?.usage)} tokens`)
+})
+
+// ---- 5. two texts close to their caps go the whole road: the keep text into the compaction, the note back into the wake-up
+const numbered = (lines, word) => Array.from({ length: lines }, (_, i) => `${String(i + 1).padStart(3, '0')} ${word} ${'abcdefghijklmnopqrstuvwxyz0123456789'.slice(0, 34 - word.length)}`).join('\n')
+const KEEP_TEXT = `${numbered(289, 'keep')}\nThe deploy window is Tuesday 14:00 UTC.`
+const NOTE_TEXT = `${numbered(119, 'note')}\nAfter waking, reply with exactly ${WORD}.`
+writeFileSync(join(WORLD, 'keep-text.txt'), KEEP_TEXT)
+writeFileSync(join(WORLD, 'note-text.txt'), NOTE_TEXT)
+await scenario('long', undefined, [], async (session, check) => {
+  await session.send('Read keep-text.txt and note-text.txt, each whole, and say "read".', 120000)
+  const before = session.events.length
+  const asked = await session.send(
+    'Now call the adacompact tool once with action "request", force true, keep set to the whole content of keep-text.txt and note set to the ' +
+      'whole content of note-text.txt, both copied line by line, every line, word for word.',
+    300000,
+  )
+  const call = session.events.slice(before).flatMap(event => (event.type === 'assistant' ? callsOf(event) : [])).find(use => String(use.name).includes('adacompact'))
+  const keepLength = String(call?.input?.keep ?? '').length
+  const noteLength = String(call?.input?.note ?? '').length
+  check('the agent sent a keep text and a note close to the caps', keepLength >= 10000 && keepLength <= 12000 && noteLength >= 4000 && noteLength <= 5000, `keep ${keepLength} of at most 12,000 characters, note ${noteLength} of at most 5,000`)
+  const taken = toolResults(session, before)[0]
+  check('the request was taken', /noted/.test(JSON.stringify(taken?.content ?? '')) && taken?.is_error !== true, JSON.stringify(taken?.content ?? ''))
+  const boundary = await session.waitFor(event => event.type === 'system' && event.subtype === 'compact_boundary', { from: before, ms: 200000 })
+  const meta = boundary?.event?.compact_metadata ?? {}
+  check('the conversation was compacted with the long keep text', boundary !== undefined, `${meta.pre_tokens} -> ${meta.post_tokens} tokens in ${meta.duration_ms} ms`)
+  const woke = boundary === undefined ? undefined : await session.waitFor(realTurn, { from: boundary.index, ms: 150000 })
+  check('the wake-up started a turn, and the last line of the long note reached the agent', (woke?.event?.result ?? '').includes(WORD), woke?.event?.result ?? '')
+  const record = transcriptOf(sessionIdOf(session))
+  check('the whole note is in the wake-up, first line to last', record.includes('001 note ') && record.includes('119 note ') && record.includes(`reply with exactly ${WORD}`))
+  void asked
 })
 
 const file = join(OUT, 'smoke.json')

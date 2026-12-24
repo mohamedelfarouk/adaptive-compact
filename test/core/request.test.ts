@@ -134,15 +134,15 @@ test('refused: a field the tool does not know, such as the old names', () => {
 test('refused: a text over its cap, with the cap and the length named', () => {
   const run = new Run()
   run.startTurn('person')
-  const long = run.ask({ keep: 'k'.repeat(1501) })
+  const long = run.ask({ keep: 'k'.repeat(12001) })
   assert.deepEqual([long.ok, long.code], [false, 'too-long'])
   assert.equal(
     long.text,
-    'adacompact: "keep" is 1,501 characters, over the cap of 1,500. Nothing is queued. Shorten it and ask again; details belong in a file that the note points to.',
+    'adacompact: "keep" is 12,001 characters, over the cap of 12,000. Nothing is queued. Shorten it and ask again; details belong in a file that the note points to.',
   )
-  const note = run.ask({ note: 'n'.repeat(1001) })
-  assert.match(note.text, /"note" is 1,001 characters, over the cap of 1,000/)
-  assert.equal(run.ask({ keep: 'k'.repeat(1500), note: 'n'.repeat(1000) }).ok, true, 'exactly at the cap is taken')
+  const note = run.ask({ note: 'n'.repeat(5001) })
+  assert.match(note.text, /"note" is 5,001 characters, over the cap of 5,000/)
+  assert.equal(run.ask({ keep: 'k'.repeat(12000), note: 'n'.repeat(5000) }).ok, true, 'exactly at the cap is taken')
 })
 
 test('refused: a text that is not text', () => {

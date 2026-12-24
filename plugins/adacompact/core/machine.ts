@@ -160,13 +160,19 @@ const measured = (state: State, reading: Reading, now: number, setup: Setup): St
   let due: Mark | undefined
   for (const mark of MARKS) if (fill.percent >= at[mark] && !next.said.includes(mark)) due = mark
   if (due === undefined) return { state: next, effects: [] }
-  if (fill.tokens - (next.floorTokens ?? 0) < settings.minSavingTokens) return { state: next, effects: [] }
+
+  // A line that says "you may ask" is held while a request would be refused: the tool never invites what it
+  // would turn down. The last line is said all the same, in other words, because the host's own compaction is near.
+  const isWorthIt = fill.tokens - (next.floorTokens ?? 0) >= settings.minSavingTokens
+  const isOpen = !settings.requests || verdict(next, reading, now, false, setup) === undefined
+  const mayAskNow = isWorthIt && isOpen
+  if (!mayAskNow && (due !== 'last' || !settings.requests)) return { state: next, effects: [] }
 
   // Only the highest mark passed is said; the lower ones are spent with it.
   const spent = MARKS.slice(0, MARKS.indexOf(due) + 1)
   next = counted({ ...next, said: MARKS.filter(mark => next.said.includes(mark) || spent.includes(mark)) }, 'headsUps')
   next = noted(next, now, `told the agent: ${fill.percent} percent (${due})`, tuning.journalLines)
-  return { state: next, effects: [{ type: 'append', text: texts.headsUp(due, fill, settings.requests) }] }
+  return { state: next, effects: [{ type: 'append', text: texts.headsUp(due, fill, settings.requests, mayAskNow) }] }
 }
 
 // ---- a request ends without a compaction ----

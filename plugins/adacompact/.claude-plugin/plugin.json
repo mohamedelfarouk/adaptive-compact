@@ -28,7 +28,7 @@
     "headsUp": {
       "type": "boolean",
       "title": "Tell the agent how full the context is",
-      "description": "When on, the agent is told, at most three times between two compactions, that the context has passed a mark. Nothing is compacted because of it.",
+      "description": "When on, the agent is told, at most three times between two compactions, that the context has passed a mark. Nothing is compacted because of it, and a line that invites a request waits while a request would be refused.",
       "default": true
     },
     "rangeLow": {
@@ -59,7 +59,7 @@
       "type": "number",
       "title": "Minutes between two compactions",
       "description": "The least time since the last compaction of any kind before the agent may ask again.",
-      "default": 20
+      "default": 10
     },
     "minPercent": {
       "type": "number",
@@ -76,14 +76,14 @@
     "keepMaxChars": {
       "type": "number",
       "title": "Longest keep text (characters)",
-      "description": "The cap on what the agent may add to the summary's instructions.",
-      "default": 1500
+      "description": "The cap on what the agent may add to the summary's instructions. A bound against a runaway text, not a length to aim for.",
+      "default": 12000
     },
     "noteMaxChars": {
       "type": "number",
       "title": "Longest note (characters)",
-      "description": "The cap on the note that is given back to the agent after the compaction.",
-      "default": 1000
+      "description": "The cap on the note that is given back to the agent after the compaction. A bound against a runaway text, not a length to aim for.",
+      "default": 5000
     },
     "allowForce": {
       "type": "boolean",
