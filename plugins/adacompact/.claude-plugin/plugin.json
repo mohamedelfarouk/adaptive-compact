@@ -1,0 +1,100 @@
+{
+  "name": "adacompact",
+  "version": "0.2.0",
+  "description": "Adaptive Compaction: the agent asks for a compaction of its own conversation at a stopping point it chooses, and is woken afterwards so the work goes on with nobody at the keyboard. Rate-limited, and a person's message always comes first.",
+  "author": {
+    "name": "Mohamed ElFarouk"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "compaction",
+    "context",
+    "long-running",
+    "unattended",
+    "self-compact"
+  ],
+  "types": "./types/index.d.ts",
+  "engines": {
+    "claude-code": ">=2.1.354"
+  },
+  "userConfig": {
+    "requests": {
+      "type": "boolean",
+      "title": "The agent may ask for a compaction",
+      "description": "When on, the agent can ask for a compaction of its own conversation at a stopping point it chooses. When off, it can only read how full the context is.",
+      "default": true
+    },
+    "headsUp": {
+      "type": "boolean",
+      "title": "Tell the agent how full the context is",
+      "description": "When on, the agent is told, at most three times between two compactions, that the context has passed a mark. Nothing is compacted because of it.",
+      "default": true
+    },
+    "rangeLow": {
+      "type": "number",
+      "title": "First mark (percent)",
+      "description": "The first line is said at this share of the size where the session compacts by itself.",
+      "default": 40
+    },
+    "rangeHigh": {
+      "type": "number",
+      "title": "Second mark (percent)",
+      "description": "The second line is said here.",
+      "default": 60
+    },
+    "lastCall": {
+      "type": "number",
+      "title": "Last mark (percent)",
+      "description": "The last line is said here, shortly before the session compacts by itself.",
+      "default": 90
+    },
+    "maxPerHour": {
+      "type": "number",
+      "title": "Compactions an hour, at most",
+      "description": "How many compactions the agent may cause in any 60 minutes. Each one costs a request of the size of the whole conversation.",
+      "default": 3
+    },
+    "minGapMinutes": {
+      "type": "number",
+      "title": "Minutes between two compactions",
+      "description": "The least time since the last compaction of any kind before the agent may ask again.",
+      "default": 20
+    },
+    "keepMaxChars": {
+      "type": "number",
+      "title": "Longest keep text (characters)",
+      "description": "The cap on what the agent may add to the summary's instructions.",
+      "default": 1500
+    },
+    "noteMaxChars": {
+      "type": "number",
+      "title": "Longest note (characters)",
+      "description": "The cap on the note that is given back to the agent after the compaction.",
+      "default": 1000
+    },
+    "allowForce": {
+      "type": "boolean",
+      "title": "The agent may skip the worth-it checks",
+      "description": "When on, the agent can ask for a compaction that the tool would call too early. It can never skip the limits above.",
+      "default": true
+    },
+    "net": {
+      "type": "boolean",
+      "title": "A net above a hard mark",
+      "description": "When on, and the agent never asked: once a turn ends with the context above the mark below, the session is compacted with the default summary. Off unless you turn it on.",
+      "default": false
+    },
+    "netPercent": {
+      "type": "number",
+      "title": "The net's mark (percent)",
+      "description": "Used only when the net is on.",
+      "default": 80
+    },
+    "resumeAfterLimit": {
+      "type": "boolean",
+      "title": "Carry on after a usage limit",
+      "description": "When on, and a turn dies because a usage limit of your plan is full: once the limit has reset, the agent is told to carry on. Any turn that begins before then cancels it. Off unless you turn it on.",
+      "default": false
+    }
+  }
+}
