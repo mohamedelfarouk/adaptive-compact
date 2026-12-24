@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Adaptive Compaction (adacompact)"
+abstract: "An add-on for coding agents: the agent asks for a compaction of its own conversation at a stopping point it chooses, within limits the person sets, and is woken afterwards so the work goes on with nobody at the keyboard. A protocol in words, a core tested without any agent, and one thin adapter per agent program."
+authors:
+  - family-names: "ElFarouk"
+    given-names: "Mohamed"
+repository-code: "https://github.com/mohamedelfarouk/adacompact"
+license: Apache-2.0
+version: "0.2.0"
+keywords:
+  - coding agents
+  - context compaction
+  - Claude Code
+  - long-running sessions

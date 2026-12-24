@@ -1,6 +1,31 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (24 December 2026, not published)
+The first version built for other people. The rules moved out of the one file into a core that knows no agent
+program, with a protocol in words beside it (`docs/PROTOCOL.md`) and one thin adapter per agent program.
+
+- **The call changed.** One tool, `adacompact`, with `action` `usage`, `request` or `cancel`. The two texts are now
+  optional and short: `keep` (what the summary must keep, at most 1,500 characters) and `note` (given back to the
+  agent afterwards, at most 1,000). The old field names `instructions` and `resume` are refused.
+- **A taken request ends the turn by itself** on Claude Code. In 0.1 the agent had to end it, and twice in four
+  weeks it did not.
+- **Limits by the hour, none for the life of a session:** 3 an hour, 20 minutes after any compaction, closed for an
+  hour after 3 requests in a row that did not run. 0.1 stopped at 8 a session.
+- **A person's message always comes first.** A request that has not started is dropped when a person types, and the
+  agent is told. A turn that is not a person's (a background task reporting) and begins before the compaction has
+  started is waited out, up to five times.
+- **The heads-up:** up to three calm lines between two compactions tell the agent how full the context is. They
+  tell and do not act.
+- **Two options that are off unless turned on:** a net that compacts above a hard mark when the agent never asked,
+  and one line that tells the agent to carry on after a usage limit has reset.
+- **Headless sessions** (`claude -p` with stream-json input, the SDK) are supported through the `/compact` command,
+  because Claude Code refuses the add-on's direct compaction call there.
+- **Where the session compacts by itself is read where it is used:** before each answer of the tool and at least
+  once a minute. Claude Code settles that point some seconds into a session.
+- **A first Codex driver** (`adapters/codex/`), around `codex app-server`, with one small live trial. Codex's
+  compaction takes no instructions, so a request with `keep` is refused there and the `note` carries what must survive.
+- The settings are the person's (`userConfig`), 15 of them, checked when loaded.
+- `/adacompact` shows what the add-on is doing: the context, the settings, the journal.
 - The project's own repository. The history before 24 December 2026 was rebuilt from the saved files: the first
   version is one commit dated at its last save (28 November 2026), the core and the pilot test another
   (6 December 2026), the rename to `adacompact` a third (19 December 2026).

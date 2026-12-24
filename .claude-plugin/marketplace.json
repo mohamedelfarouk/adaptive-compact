@@ -1,0 +1,6 @@
+{
+  "name": "adacompact",
+  "description": "Adaptive Compaction: one add-on that lets a coding agent ask for a compaction of its own conversation at a stopping point it chooses, and wakes it afterwards.",
+  "owner": { "name": "Mohamed ElFarouk" },
+  "plugins": [{ "name": "adacompact", "source": "./plugins/adacompact" }]
+}

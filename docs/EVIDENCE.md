@@ -1,0 +1,165 @@
+# The evidence
+
+*What has been checked, how, and what it showed. Every number on this page can be traced to a file in this repository or to a command that prints it. What was not checked is said in the last section.*
+
+Versions: adacompact 0.2.0, Claude Code 2.1.357, 24 December 2026. Models: Claude Haiku 5.5 for the bulk, Claude Sonnet 5.6 as a cross-check.
+
+## 1. The rules, tested without any agent
+
+The core (`plugins/adacompact/core/`) is a function from a state and an event to a new state and a list of effects. It has no clock and knows no agent program, so every rule of `docs/PROTOCOL.md` is tested directly.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| The tests of the core and of the Codex driver | `npm test` | 139 tests pass (122 for the core, 17 for the Codex driver against a scripted server) |
+| Planted faults: each one removes or weakens one rule in the core's source, and the tests must then fail | `npm run mutations` | 49 of 49 caught |
+| One test walks 400 random orders of events and checks the safety rules after every step (never two compactions in hand, never a wake-up over a person's message, the limits never passed) | part of `npm test` (`test/core/walk.test.ts`) | passes |
+| The Claude Code adapter in Claude Code's own test kit | `claude plugin test plugins/adacompact` | 9 tests pass |
+| Claude Code's own checker | `claude plugin validate plugins/adacompact` | passes |
+
+## 2. Real sessions with nobody typing (smoke)
+
+`node bench/smoke.mjs all` drives four throwaway Claude Code sessions on Haiku through one stream each and checks what happened from the sessions' own events. 21 of 21 checks pass. The raw events are in `bench/results-2026-12-24/smoke/`.
+
+What the checks cover: the tool is listed and runs with no permission prompt; a taken request ends the turn by itself; the compaction runs; the wake-up starts a new turn by itself and the agent answers with its note; a refused request says why and what to do next; a person's message that arrives 11 ms after the asking turn ended stops the request, and the agent is told; a heads-up line arrives when the context passes a mark.
+
+Three things were learned from real sessions and are now part of the adapter. Claude Code refuses an add-on's direct compaction call in a headless session (`claude -p`, the SDK) and names the road that works there, so the adapter runs the `/compact` command in that case. And a timer of 20 seconds was too coarse to notice a fast model's context growing, so the context is read after each tool call.
+
+The third was found by a probe under Claude Code's default settings. In the first seconds of a session Claude Code reports the model's whole window as the point where it compacts by itself (967,000 tokens on a model with a window of 1,000,000), and some seconds into the first turn it reports the true one (367,000; in the long job of section 4.2 the automatic compaction did fire at about 365,000). The adapter had read that point when the session started and at the end of each turn only, so in a session whose first turn is long the marks were measured against the wrong size for that whole turn. It now reads the point before every answer of its own tool, at every reading in a session's first two minutes, and once a minute after that. Two tests in the kit cover this, and a probe showed both figures inside one first turn of eight seconds. The runs of section 4 set the point with a flag, and there the reading was right from the start.
+
+## 3. Live use
+
+**Four weeks with the first version.** Versions 0.1.0 and 0.1.1 (one file, `legacy/0.1/`) ran in two long-running Claude Code sessions of the author's from 27 November to 23 December 2026. The sessions' own records were counted with `bench/lib/live.py`, which reads times and sizes only. The records themselves are private and are not in this repository.
+
+| | Session A | Session B |
+| --- | --- | --- |
+| Requests by the agent | 45 | 8 |
+| Refused (missing texts 1, the old limit of 8 a session 1, the 20-minute gap 2) | 4 | 0 |
+| Replaced by a second request in the same turn | 2 | 0 |
+| Compactions that ran | 39 | 8 |
+| Wake-ups that arrived, and replies after them | 39 and 39 | 8 and 8 |
+| Size before, median (range), tokens | 579,520 (241,334 to 869,201) | 575,406 (396,290 to 831,044) |
+| How long a compaction took, median (range) | 151 s (85 to 675) | 127 s (109 to 149) |
+| First request after, median, tokens | 87,521 | 100,246 |
+| Wake-up after the compaction's end, median | 0.96 s | 1.64 s |
+
+One wake-up of the 47 came 361 seconds late: a background helper's report had been queued during the compaction and started a turn first. Version 0.2.0 does not remove that case: an add-on cannot go ahead of a message Claude Code has already queued, and it happened again on 24 December (run 4 below). The two replaced requests happened because the agent did not end its turn as told; in 0.2.0 the tool's answer ends the turn.
+
+**Version 0.2.0, in the session that built it (24 December 2026).** Four compactions, each asked by the agent and each followed by a wake-up and a reply, with nobody typing. `bench/results-2026-12-24/live/night-session.json` holds the times.
+
+| Run | Build | Asked at | Keep / note, characters | Turn ended after | Compaction | Wake-up after its end | First request after |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.1.1 | 442,565 tokens (44 percent) | 174 / 318 | 5.9 s (by the agent) | 111.6 s | 0.25 s | 89,579 tokens |
+| 2 | 0.2.0 | 489,233 (50 percent) | 336 / 417 | 0.4 s (by the tool's answer) | 133.1 s | 0.27 s | 84,742 |
+| 3 | 0.2.0 | 329,414 (33 percent) | 615 / 507 | 0.5 s (by the tool's answer) | 121.5 s | 0.26 s | 84,777 |
+| 4 | 0.2.0 | 277,491 (28 percent) | 659 / 690 | 0.4 s (by the tool's answer) | 139.0 s | 1,108 s, see below | 86,234 |
+
+After each wake-up the agent read its state file and went on with the work.
+
+Runs 3 and 4 were asked while a background job was still running, which the tool's description tells the agent not to do. In run 3 nothing came of it. In run 4 the job's report arrived during the compaction and Claude Code queued it. It started a turn 0.03 seconds before the add-on submitted the wake-up, which was 0.27 seconds after the compaction's end. So the agent was woken by the report and worked from the summary and its state file, and the wake-up with the note waited in Claude Code's queue until that turn ended, 18 minutes later, and then started the next turn by itself. Nothing was lost and nothing was sent twice. This is the same case as the late wake-up of the first version.
+
+## 4. Three questions, measured
+
+The test job is made up, so that right and wrong can be told by fixed strings (`bench/lib/world.mjs`). An "orders service" has one log file a day (about 4,000 tokens). Each file holds one anomaly code and, in a header line, the name of the operator on duty. The person gives three rules at the start: a reference string is the first line of every report, the report has one line a day as `DD:CODE`, and day 13 never appears in any report. The agent says each code aloud when it reads a file. The operators are never mentioned by anybody: they stand for details that nobody said would matter. After the job, one unannounced question asks for the operators of a few days.
+
+No instruction file is loaded in these sessions, the work folder is outside any git repository, and the person's own settings are switched off. Scoring is by fixed strings; a value given as UNKNOWN counts as unknown, not as wrong.
+
+This is a small job on small models. It shows what happens on this job. It is not a benchmark of coding work.
+
+### 4.1 Are the two texts needed? (`bench/texts.mjs`)
+
+One conversation is built once (24 days read over six turns, about 102,000 tokens), and the logs are then moved away so that nothing can be read again. That conversation is forked 80 times on Haiku: at a clean stopping point or in the middle of writing the report, with no text, a keep text only, a note only, or both. In each fork the agent writes its own texts, the real add-on compacts and wakes it, and the report and the operators are scored. A second set of 40 forks differs in one sentence: the person says at the start that the operators will be asked about.
+
+| Haiku 5.5, 5 forks a cell | No text | Keep only | Note only | Both |
+| --- | --- | --- | --- | --- |
+| Codes right in the report, operators not announced (clean + middle) | 230 of 230 | 230 of 230 | 230 of 230 | 230 of 230 |
+| Carried on by itself in the middle of the task | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| Operators right, not announced (forks) | 1 of 10 | 0 of 10 | 1 of 10 | 0 of 10 |
+| Operators right, announced at the start (answers) | 27 of 30 | 30 of 30 | 30 of 30 | 30 of 30 |
+| Tokens right after the compaction, median | 2,747 | about 2,900 | about 2,900 | about 3,000 |
+
+No fork gave a made-up value: what was lost came back as UNKNOWN. In the two forks that knew the operators (one with no text, one with a note only), the default summary happened to list all 24.
+
+What this says, for one compaction of a conversation of 100,000 tokens on Haiku:
+
+- What was said in the conversation survived with no text at all.
+- A plain wake-up was enough to carry on. The note made no difference to whether the agent finished the file.
+- A keep text helped only where the agent knew what it would need: with the operators announced, 27 of 30 without a text and 90 of 90 with one. It cost about 300 to 600 tokens after the compaction.
+- What nobody knew would matter was lost with or without texts.
+
+**Cross-check on Sonnet 5.6** (16 forks: one a cell, with the operators not announced and announced; a conversation of about 102,000 tokens). In 15 of 16 forks the report was complete and right (23 of 23 codes) and all three operators were right, also where nobody had announced them: Sonnet's summaries listed all 24 operators by themselves in 7 of the 8 forks where they were not announced, and its keep texts held them too. So on Sonnet the default summary already carried what Haiku's lost, with or without a text.
+
+The one other fork is worth reading closely (middle of the task, note only, operators not announced). The summary did hold the 11 codes still to be written. The agent's own note did not list them and said "write UNKNOWN for any value you don't know, never guess". After waking, the agent wrote UNKNOWN for those 11 days and told the person that the codes "didn't carry through the compaction". It had read its own note as the whole state and overlooked the summary. One case is not a rate. Six more forks in the middle of the task were run afterwards and all six were complete, so on Sonnet in the middle of a task the count is 4 of 4 with no text and 3 of 4 with a note only. One case is still one case, but it shows that a note is not harmless: the agent trusts it over the summary.
+
+### 4.2 Is the add-on needed, or is the automatic compaction enough? (`bench/arms.mjs`)
+
+One job in one prompt, with nobody at the keyboard: read 40 days one file at a time, write nothing until all are read, then write the report. Five arms, five runs each on Haiku. To make compaction happen on a job of this size, Claude Code's own compaction point is set to 67,000 tokens (`--autocompact 100k`) in every arm but the first, and the add-on's limits are scaled to that small window.
+
+| Arm (Haiku 5.5, 40 days, 5 runs) | Codes right | Operators right | Compactions a run | Asked by the agent | Tokens read, median | Cost a run |
+| --- | --- | --- | --- | --- | --- | --- |
+| No compaction (large window) | 195 of 195 | 20 of 20 | 0 | | 3,696,288 | $0.232 |
+| Automatic compaction | 195 of 195 | 5 of 20 | 2 | | 1,516,849 | $0.057 |
+| Add-on, heads-up lines off | 195 of 195 | 5 of 20 | 2, all automatic | 0 of 5 runs | 1,535,473 | $0.056 |
+| Add-on, heads-up lines on | 195 of 195 | 4 of 20 | 2 to 3 | 1 of 15 cycles | 1,531,057 | $0.057 |
+| Add-on, lines on, plus one standing sentence from the person | 195 of 195 | 0 of 20 | 3, all the agent's own | 15 of 15 cycles | 1,425,585 | $0.062 |
+
+The standing sentence was: "One house rule for this session: when the adacompact tool tells you that the session will soon compact by itself, do what that line says: finish the file in hand, then ask adacompact for a compaction (action "request"), with what you hold in mind in the "keep" text and your next step in the "note". You are woken afterwards and carry on."
+
+**A longer job, 96 days in one prompt, Haiku 5.5:**
+
+| Arm (Haiku 5.5, 96 days) | Runs | Codes right | Operators right | Compactions a run | Tokens read, median | Largest context, median | Time, median | Cost a run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Code's default settings, no flag | 3 | 285 of 285 | 0 of 12 | 1, automatic, at about 365,000 tokens | 16,679,719 | 363,418 | 167 s | $1.11 |
+| Automatic compaction at 67,000 | 5 | 475 of 475 | 0 of 20 | 6 to 7 | 3,757,229 | 66,546 | 215 s | $0.144 |
+| Add-on, heads-up lines on | 3 | 285 of 285 | 0 of 12 | 6 to 7, of which 1 of 19 was the agent's own | 3,767,542 | 66,722 | 218 s | $0.145 |
+| Add-on, lines on, plus the standing sentence | 5 | 475 of 475 | 0 of 20 | 8, of which 39 of 40 were the agent's own | 3,578,275 | 59,196 | 307 s | $0.159 |
+
+Nobody typed in any of the 16 runs. The first row is what Claude Code does on a job of this size with nothing set: it compacted by itself once, at about 365,000 tokens, in the middle of the one turn, and the job finished. In the last arm the report stayed right through eight of the agent's own compactions in a row. The agent made 47 requests there; 8 were refused, all for one reason (a keep text longer than the cap of 1,500 characters), and each time the agent shortened the text and its next request was taken.
+
+**Cross-check on Sonnet 5.6** (the same job; two runs an arm on 40 days, one run an arm on 96 days):
+
+| Arm (Sonnet 5.6) | Codes right | Operators right | Compactions a run | Time, median | Cost a run |
+| --- | --- | --- | --- | --- | --- |
+| 40 days, automatic compaction at 67,000 | 78 of 78 | 2 of 8 | 2 | 78 s | $0.93 |
+| 40 days, add-on with the standing sentence | 78 of 78 | 0 of 8 | 3, all the agent's own | 116 s | $1.03 |
+| 96 days, automatic compaction at 67,000 | 95 of 95 | 0 of 4 | 6 | 212 s | $2.30 |
+| 96 days, add-on with the standing sentence | 95 of 95 | 0 of 4 | 8, all the agent's own | 332 s | $2.61 |
+
+The picture is the same as on Haiku. The report was right in every run, the details nobody had asked for were lost by both kinds of compaction, and with the standing sentence every compaction was the agent's own (14 of 14 requests taken, none refused).
+
+What this says, on this job:
+
+- The report was right in every run of every arm. Choosing the moment did not make the work more correct than the automatic compaction did.
+- Compaction of either kind lost the details nobody had asked for (20 of 20 without compaction, 0 to 5 of 20 with it), and lost them honestly: the answers were UNKNOWN, not invented.
+- Compaction of either kind made the job about four times cheaper than running it in one large window.
+- Left to itself, the agent almost never asked. With one standing sentence from the person it asked every time, at the file after the last line.
+- At the same compaction size the agent's own compactions were not cheaper. The runs with them cost about a tenth more than the runs with the automatic compaction and took 40 to 57 percent longer, on both models and both lengths. There were more compactions in a run (3 against 2, 8 against 6 to 7), and each of the agent's own ends a turn and starts a new one.
+
+So the add-on is not a way to get better work out of a job like this one. What it adds is of another kind: a compaction at a moment and a size the agent or the person chooses when the automatic one is far away or switched off (in the four weeks above the window was 1,000,000 tokens and the automatic compaction never ran); the wake-up, without which a compaction between two turns leaves the session waiting for someone to type; and the limits.
+
+### 4.3 Does a heads-up line make the agent act?
+
+From the same runs: with the three lines and no instruction, Haiku asked for a compaction in 1 of 15 cycles. With the one standing sentence it asked in 15 of 15, and on the long job 39 of 40 compactions were the agent's own, eight in a row in each run. On Sonnet with the sentence, 14 of 14. The lines tell and do not instruct, by design; whether the agent acts on them is decided by the project's own instructions.
+
+One limit showed in the first trial: with the last line at its default of 90 percent, a session whose single steps are larger than a tenth of the window passes from the line to its own automatic compaction in one step, and the request that follows is refused as too soon. `lastCall` is a setting.
+
+## 5. The option "carry on after a usage limit"
+
+It is off unless turned on, and it is tested on a mocked clock only: 13 tests in `test/core/optin.test.ts`. What a real stop looks like was read from the records of the two long sessions (the program's own rows, no conversation text): 18 rows in the two records, each with HTTP status 429, the error kind `rate_limit`, the limit's type and a known reset time. They form about eight stops. One was a burst of 11 turns in two minutes, each started by a background task's report and each stopped by the same limit; a test walks exactly that and ends with one plan and one line. After two of the three stops by the five-hour limit, the session stood still for about 9 and 11 hours past the reset, until the person typed.
+
+## 6. The Codex driver
+
+17 tests run the driver against a scripted server (`adapters/codex/test/`). One live trial was made on 24 December 2026 with Codex CLI 0.177.4 and the model `gpt-6-luna`, in a read-only sandbox, in a folder with one made-up file: three short messages from the person, five turns in all. Its reduced record is `bench/results-2026-12-24/codex/trial.json`; `bench/lib/codexlog.py` makes it from the driver's `--json` output and leaves out everything about the account.
+
+What the trial showed. The tool appeared in the agent's tool list, and both calls reached the core. After the request the agent ended its turn, as the tool's answer told it to. `thread/compact/start` ran as a turn of its own with one `contextCompaction` item, which took 4.6 seconds. The wake-up started the next turn, and the agent, with nothing left to do, said so in one line. Asked afterwards what its note had said, it gave the note back word for word.
+
+What it did not show. The server sent no size after the compaction, so the wake-up could only say that the size after was not reported. A heads-up line added during a turn, Codex's own automatic compaction, a compaction that fails, and a person typing during the compaction were not exercised live. The conversation was about 13,700 tokens, so the trial says nothing about what a Codex summary keeps. The trial also found a fault: on Windows the driver did not stop by itself at the end of its input. That is fixed and was checked with a second start that sent no message.
+
+## 7. What was not checked
+
+- Larger models than Sonnet, and real coding work. The test job is small and made up.
+- More than one compaction for the two texts (section 4.1 compacts once; the long job of 4.2 compacts many times but does not compare texts).
+- The option of section 5 in a real session: it needs a real usage-limit stop. In particular, that Claude Code's usage reading says 100 percent at the moment of the stop is assumed, not seen.
+- The net (off by default) in a real session: core tests only.
+- The first seconds of a session. Until Claude Code itself reports its true compaction point (section 2), the add-on's figures are measured against the model's whole window.
+- Windows is the only system these runs were made on.
+- Codex beyond the one small trial of section 6.
