@@ -1,9 +1,10 @@
 import type { Readable, Writable } from 'node:stream'
 
 /*
- * A JSON-RPC peer over a pair of streams, in the form the Codex app server speaks it: one JSON message
- * per line, with the "jsonrpc" field left out. It knows no method of Codex. The streams are given, so the
- * tests can pass streams in memory and the driver the pipes of a child process.
+ * A JSON-RPC peer over a pair of streams, one JSON message per line. The Codex app server leaves the
+ * "jsonrpc" field out; the Model Context Protocol wants it in, so an option adds it. The peer knows no
+ * method of either. The streams are given, so the tests can pass streams in memory and the programs the
+ * pipes of a child process or their own standard input and output.
  */
 
 /** An error the other side stated in its answer, or one this side states in its own. */
@@ -27,6 +28,8 @@ export type PeerOptions = {
   readonly onLine?: (line: string) => void
   /** A timer that can be called off. Default setTimeout. */
   readonly timer?: (ms: number, run: () => void) => () => void
+  /** Write "jsonrpc": "2.0" into every message sent. */
+  readonly stamped?: boolean
 }
 
 export type Peer = {
@@ -69,7 +72,7 @@ export const createPeer = (input: Readable, output: Writable, options: PeerOptio
   const write = (message: Record<string, unknown>): void => {
     if (isClosed) return
     try {
-      output.write(`${JSON.stringify(message)}\n`)
+      output.write(`${JSON.stringify(options.stamped === true ? { jsonrpc: '2.0', ...message } : message)}\n`)
     } catch {
       // A broken pipe shows itself as the input closing; nothing more to do here.
     }

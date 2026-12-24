@@ -1,0 +1,107 @@
+import { spawn, spawnSync } from 'node:child_process'
+import type { Readable, Writable } from 'node:stream'
+
+import { NAME } from '../../../plugins/adacompact/core/texts'
+import { createPeer, type Peer } from './rpc'
+import { openSocket } from './ws'
+
+/*
+ * The way into an app server that is already running: the one a Codex session lives on. Codex keeps a
+ * control socket for it and ships a proxy, `codex app-server proxy`, that carries bytes between its own
+ * standard streams and that socket. The socket speaks WebSocket, so this link is: the proxy as a child
+ * process, a WebSocket on its pipes, the JSON-RPC peer on that, and `initialize`.
+ *
+ * With no socket named, the proxy goes to the shared background server of the Codex home in use.
+ */
+
+/** The child process, as far as the link needs it. Tests pass a stand-in. */
+export type Child = {
+  readonly stdin: Writable
+  readonly stdout: Readable
+  readonly stderr?: Readable | null
+  stop(): void
+  onExit(run: () => void): void
+}
+
+export type LinkOptions = {
+  /** The program to start. Default "codex". */
+  readonly codex?: string
+  /** A control socket other than the shared server's. */
+  readonly sock?: string
+  readonly start?: (command: string, args: readonly string[]) => Child
+  readonly version?: string
+  /** How long the handshake and `initialize` may each take. */
+  readonly timeoutMs?: number
+  readonly onLine?: (line: string) => void
+}
+
+export type Link = {
+  readonly peer: Peer
+  /** What the server said of itself at `initialize`. */
+  readonly server: unknown
+  close(): void
+}
+
+/** Stop a child and what it started. On Windows the child is the shell that started codex. */
+export const stopTree = (pid: number | undefined, kill: () => void): void => {
+  if (process.platform === 'win32' && pid !== undefined) spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' })
+  else kill()
+}
+
+const startChild = (command: string, args: readonly string[]): Child => {
+  // On Windows codex is a .cmd shim, which only a shell can start.
+  const child = spawn(command, [...args], { shell: process.platform === 'win32', stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
+  return {
+    stdin: child.stdin,
+    stdout: child.stdout,
+    stderr: child.stderr,
+    stop: () => stopTree(child.pid, () => child.kill()),
+    onExit: run => {
+      child.once('exit', run)
+      child.once('error', run)
+    },
+  }
+}
+
+export const proxyArgs = (sock: string | undefined): string[] => ['app-server', 'proxy', ...(sock === undefined || sock === '' ? [] : ['--sock', sock])]
+
+export const openLink = async (options: LinkOptions = {}): Promise<Link> => {
+  const child = (options.start ?? startChild)(options.codex ?? 'codex', proxyArgs(options.sock))
+  let said = ''
+  child.stderr?.on('data', (chunk: Buffer | string) => {
+    said = `${said}${String(chunk)}`.slice(-600)
+  })
+  // The child's pipes fail when it cannot start; the error is read off the handshake below.
+  child.stdin.on('error', () => undefined)
+  const why = (error: unknown): Error => {
+    const detail = said.trim().split(/\r?\n/).pop()
+    const base = error instanceof Error ? error.message : String(error)
+    return new Error(detail === undefined || detail === '' ? base : `${base} (${detail})`)
+  }
+  try {
+    const socket = await openSocket(child.stdout, child.stdin, { timeoutMs: options.timeoutMs ?? 15000 })
+    const peer = createPeer(socket.lines, socket.send, options.onLine === undefined ? {} : { onLine: options.onLine })
+    const server = await peer.request(
+      'initialize',
+      {
+        clientInfo: { name: NAME, title: NAME, version: options.version ?? '0.2.0' },
+        // thread/inject_items and the thread's own event stream for a second client are part of the experimental API.
+        capabilities: { experimentalApi: true, requestAttestation: false },
+      },
+      options.timeoutMs ?? 15000,
+    )
+    peer.notify('initialized')
+    child.onExit(() => socket.close())
+    return {
+      peer,
+      server,
+      close: () => {
+        socket.close()
+        child.stop()
+      },
+    }
+  } catch (error) {
+    child.stop()
+    throw why(error)
+  }
+}

@@ -1,7 +1,8 @@
-import { spawn, spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 
 import { createDriver } from './adapter'
+import { stopTree } from './link'
 import { createPeer } from './rpc'
 
 /*
@@ -118,9 +119,7 @@ const main = async (): Promise<void> => {
   child.stdin.end()
   // On Windows the child is the shell that started codex: stopping it alone would leave the server running
   // and this program waiting on its output.
-  if (process.platform === 'win32' && child.pid !== undefined) {
-    spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' })
-  } else child.kill()
+  stopTree(child.pid, () => child.kill())
   process.exit(0)
 }
 
