@@ -5,7 +5,7 @@
   "results": [
     {
       "name": "install",
-      "at": "2026-12-24T16:36:45.808Z",
+      "at": "2026-12-24T17:00:55.341Z",
       "settings": {},
       "checks": [
         {
@@ -16,12 +16,12 @@
         {
           "what": "the repository is taken as a marketplace",
           "ok": true,
-          "detail": "Added marketplace `adacompact` from \\\\?\\<repo>. Installed marketplace root: <repo> "
+          "detail": "Added marketplace `adacompact` from https://github.com/mohamedelfarouk/adaptive-compact.git. Installed marketplace root: <home>\\AppData\\Local\\Temp\\adc-GkVCDm\\home\\.tmp\\marketplaces\\adacompact "
         },
         {
           "what": "the plugin installs from it",
           "ok": true,
-          "detail": "Added plugin `adacompact` from marketplace `adacompact`. Installed plugin root: <home>\\AppData\\Local\\Temp\\adc-Ya6mkX\\home\\plugins\\cache\\adacompact\\adacompact\\0.2.0 "
+          "detail": "Added plugin `adacompact` from marketplace `adacompact`. Installed plugin root: <home>\\AppData\\Local\\Temp\\adc-GkVCDm\\home\\plugins\\cache\\adacompact\\adacompact\\0.2.0 "
         },
         {
           "what": "Codex keeps its own copy, with the tool server's files in it",

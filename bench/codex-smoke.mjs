@@ -14,7 +14,9 @@
 // Usage: npm run build, then
 //        node bench/codex-smoke.mjs [install|cycle|person|headsup|approval|letgo|all]
 //        "all" leaves out letgo, which waits for about six minutes.
-// Environment: BENCH_CODEX (the program, default "codex"), BENCH_CODEX_MODEL (default: Codex's own choice).
+// Environment: BENCH_CODEX (the program, default "codex"), BENCH_CODEX_MODEL (default: Codex's own choice),
+//        BENCH_CODEX_SOURCE (where the install scenario takes the marketplace from; default: this folder;
+//        "owner/repo" checks the install from GitHub).
 //
 // What is written: bench/out/codex-smoke/codex-smoke.json (the checks; codex-smoke-<scenario>.json when one
 // scenario is run alone), and one <scenario>.log with every message of the server. The logs hold your account's usage figures and are not meant to be shared.
@@ -31,6 +33,7 @@ const WHICH = process.argv[2] ?? 'all'
 const OUT = join(ROOT, 'bench', 'out', 'codex-smoke')
 const CODEX = process.env.BENCH_CODEX ?? 'codex'
 const MODEL = process.env.BENCH_CODEX_MODEL
+const SOURCE = process.env.BENCH_CODEX_SOURCE ?? ROOT
 const isWin = process.platform === 'win32'
 const WORD = 'papaya'
 
@@ -226,7 +229,7 @@ if (WHICH === 'install' || WHICH === 'all') {
   try {
     const version = codex(['--version'], {})
     check('Codex is here', version.status === 0, version.stdout)
-    const added = codex(['plugin', 'marketplace', 'add', ROOT], { CODEX_HOME: home })
+    const added = codex(['plugin', 'marketplace', 'add', SOURCE], { CODEX_HOME: home })
     check('the repository is taken as a marketplace', added.status === 0 && /adacompact/.test(added.stdout + added.stderr), added.stdout || added.stderr)
     const installed = codex(['plugin', 'add', 'adacompact@adacompact'], { CODEX_HOME: home })
     check('the plugin installs from it', installed.status === 0 && /Added plugin/.test(installed.stdout), installed.stdout || installed.stderr)

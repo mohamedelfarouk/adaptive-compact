@@ -140,7 +140,7 @@ The details, and a small driver for scripts that run Codex with nobody at a scre
 | `legacy/0.1/` | The first version, as it ran for a month, but for two sentences of its texts that were reworded (`docs/decision-log.md`, DEC-012). |
 | `prototype/` | The first core and its pilot test of 6 December 2026. |
 
-`npm install`, then `npm test`, runs the tests of the core, of the Codex adapter and of the shipped files. `npm run mutations` plants the faults. `npm run check:plugin` runs Claude Code's own checker and test kit on the add-on.
+`npm install`, then `npm test`, runs the tests of the core, of the Codex adapter and of the shipped files. `npm run mutations` plants the faults. `npm run check:plugin` runs Claude Code's own checker and test kit on the add-on, and `node scripts/check-install.mjs` runs the install line above in a throwaway settings folder.
 
 ## Earlier and related work
 
