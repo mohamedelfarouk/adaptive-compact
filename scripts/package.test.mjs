@@ -68,6 +68,11 @@ test("Codex is told where its server file is, and is kept away from Claude Code'
   assert.ok(existsSync(join(plugin, 'hooks', 'hooks.json')))
   // Claude Code starts the servers of a .mcp.json at a plugin's root: the Codex server must not be there.
   assert.ok(!existsSync(join(plugin, '.mcp.json')))
+  // The pictures the Codex manifest names are in the plugin folder, and so is Claude Code's icon.
+  for (const file of [codex.interface.logo, codex.interface.composerIcon]) {
+    assert.ok(existsSync(join(plugin, file)), `${file} is named in the Codex manifest and is not in the plugin folder`)
+  }
+  assert.ok(existsSync(join(plugin, '.claude-plugin', 'icon.png')))
   assert.equal(json(join(plugin, '.claude-plugin', 'plugin.json')).mcpServers, undefined)
 })
 

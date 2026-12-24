@@ -323,7 +323,11 @@
   "median": 1.03,
   "p90": 2.16,
   "max": 1108.03,
-  "later_than_30_seconds": 2
+  "later_than_30_seconds": 2,
+  "the_late_ones": [
+   361,
+   1108
+  ]
  },
  "seconds_from_the_wake_up_to_the_first_reply": {
   "n": 53,

@@ -29,6 +29,9 @@
       "Write"
     ],
     "websiteURL": "https://github.com/mohamedelfarouk/adaptive-compact",
+    "logo": "./assets/adacompact.png",
+    "composerIcon": "./assets/composer-icon.png",
+    "brandColor": "#131820",
     "defaultPrompt": [
       "How full is the context of this session?",
       "Work through this list, and ask for a compaction yourself whenever you reach a stopping point with a heavy context."

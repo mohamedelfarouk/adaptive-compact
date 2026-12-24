@@ -2,7 +2,7 @@
 
 *The adapter for the OpenAI Codex CLI. It has two roads: a plugin for a session a person opened, and a
 driver for a script. Both were run live on 24 December 2026 with Codex CLI 0.177.4 on Windows, and both
-have their tests against scripted stand-ins (78 tests).*
+have their tests against stand-ins (82 tests).*
 
 ## The two roads
 
@@ -93,6 +93,9 @@ A settings file that is not valid JSON is named in the tool's log and the defaul
   the tool reads the last size from the end of the session's own record, once. If that file cannot be read,
   the size is known after the model's next request.
 - **No ceiling.** Codex does not say where it compacts by itself, so the percentages are of the model's window.
+- **Windows is where it ran live.** On Linux the tool's tests pass, among them three that start a stand-in for
+  Codex's proxy as a real program and take a session the whole road through it. A real Codex was not run there,
+  and macOS was not tried.
 - **The protocol is young.** Joining a session, adding a line and the list of held sessions belong to the
   app server's experimental side and may change between releases of Codex.
 
@@ -105,7 +108,7 @@ what it leaves behind. The figures are in `docs/EVIDENCE.md`, section 6.
 - **Install.** Codex took the plugin from this repository, kept its own copy, started the tool server from
   that copy and listed its one tool. It made no hook of Claude Code's hook file.
 - **The whole road.** The first call joined the session and read its size. A request with a note was taken;
-  the compaction ran 7 to 10 seconds after the turn ended, with nobody typing; the wake-up arrived by itself
+  the compaction ran 8 to 11 seconds after the turn ended, with nobody typing; the wake-up arrived by itself
   with the note word for word, and the agent carried on from it.
 - **A person's message** typed in the two seconds after the asking turn stopped the request. Nothing was compacted.
 - **A heads-up line** added while a turn ran reached the agent, which quoted it.
@@ -159,4 +162,4 @@ The driver's own live trial, three short messages on the night of 24 December 20
 - `src/rpc.ts`: JSON-RPC over two streams, one message per line.
 - `src/input.ts`, `src/words.ts`: the tool's fields, and the sentences only this adapter says.
 - `src/adapter.ts`, `src/cli.ts`: the driver.
-- `test/`: the scripted app server, the scripted Codex, and the tests (`npm test`).
+- `test/`: the scripted app server, the scripted Codex, a stand-in program for Codex's proxy, and the tests (`npm test`).

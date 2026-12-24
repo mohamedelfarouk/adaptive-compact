@@ -31,6 +31,13 @@ program, with a protocol in words beside it (`docs/PROTOCOL.md`) and one thin ad
   of a session that has been quiet for two minutes. Codex's compaction takes no instructions, so a request with
   `keep` is refused there and the `note` carries what must survive. A driver around `codex app-server` serves
   scripts (`adapters/codex/`).
+- **Two systems.** The tests and the planted faults run on Windows and on Linux. Three tests start a stand-in for
+  Codex's proxy as a real program on the system they run on. On Linux they found that a Codex program that is not
+  on the path ended the tool; it now says so in a sentence. On Windows a path with a space in it is put in quotes
+  for the shell. Every live run was on Windows.
+- **The live checks** ran on Claude Haiku 5.5 and on Claude Opus 5.6, and `npm run check:plugin` runs in a fresh clone.
+- The kept raw results carry no figure of the account the tests ran on, in the events' fields or in the words of
+  the tool's own usage reading (`bench/lib/scrub.mjs`).
 - The settings are the person's (`userConfig`), 15 of them, checked when loaded.
 - `/adacompact` shows what the add-on is doing: the context, the settings, the journal.
 - The project's own repository. The history before 24 December 2026 was rebuilt from the saved files: the first

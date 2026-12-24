@@ -1,65 +1,84 @@
 # The evidence
 
-*What has been checked, how, and what it showed. Every number on this page can be traced to a file in this repository or to a command that prints it. What was not checked is said in the last section.*
+*What has been checked, how, and what it showed. Real use comes first, then the tests. Every number on this page can be traced to a file in this repository or to a command that prints it. What was not checked is said in the last section.*
 
-Versions: adacompact 0.2.0, Claude Code 2.1.357, 24 December 2026. Models: Claude Haiku 5.5 for the bulk, Claude Sonnet 5.6 as a cross-check.
+Versions: adacompact 0.2.0, Claude Code 2.1.357, Codex CLI 0.177.4, 24 December 2026. Models: Claude Fable 5.2 and Claude Opus 5.5 in real use (and a few requests on Opus 5.6); Claude Haiku 5.5 for the bulk of the tests, with cross-checks on Sonnet 5.6 and Opus 5.6; `gpt-6-luna` on Codex.
 
-The raw event files under `bench/results-2026-12-24/` are kept as the sessions wrote them, with three things taken out by `bench/lib/keep.mjs`: this machine's folder paths, its user's name, and the figures of the account the runs were made on (how full its usage windows were, and when its login runs out). No number on this page uses what was taken out.
+The raw event files under `bench/results-2026-12-24/` are kept as the sessions wrote them, with three things taken out by `bench/lib/keep.mjs` (its rules for the account's figures are in `bench/lib/scrub.mjs`): this machine's folder paths, its user's name, and the figures of the account the runs were made on (how full its usage windows were and when they turn, in the events and in the words of the add-on's own usage reading, and when its login runs out). No number on this page uses what was taken out.
 
-## 1. The rules, tested without any agent
+## 1. Real use
+
+**A month of real use.** Versions 0.1.0 and 0.1.1 (one file, `legacy/0.1/`) have run since 28 November 2026 in two long-running Claude Code sessions of the author's that do daily work. `bench/lib/realuse.py` counted their records up to 24 December 2026, 13:45 UTC, together with the record of the session in which version 0.2.0 was built. Of the 53 compactions below, 48 ran with the first version (47 in the two long sessions, one in the build session) and 5 with version 0.2.0. It reads times, sizes and the tool's own answers, and no text of a conversation. The records themselves are private and are not in this repository; the report is `bench/results-2026-12-24/live/real-use.json`.
+
+| | |
+| --- | --- |
+| Requests by the agents | 59 |
+| Refused by the tool's rules (a missing text 1, the first version's limit of 8 a session 1, the gap since the last compaction 2) | 4 |
+| Replaced by a second request in the same turn | 2 |
+| Compactions that ran at the agents' request | 53 |
+| Compactions that failed | 0 |
+| Wake-ups that arrived, and replies after them | 53 and 53 |
+| Wake-ups followed by ten or more requests of the agent before anybody typed | 43 |
+| Size before a compaction, median (range), tokens | 504,753 (241,334 to 869,201) |
+| The same as a share of the size where the session would have compacted by itself (967,000) | 52 percent (25 to 90) |
+| How long a compaction took, median (range), over all 75 compactions in these records, the 22 typed ones among them | 140 s (85 to 675) |
+| From the turn's end to the start of the compaction, median | 1.5 s |
+| From the compaction's end to the wake-up, median | 1.0 s |
+| Work after a wake-up until a person typed or the next compaction, median | 59 requests, 25 minutes |
+| How long before a request a person had last typed, median | 35 minutes (over 30 minutes in 27 cases, over two hours in 11) |
+| Requests to the model in these records, by model | Claude Fable 5.2: 6,501; Claude Opus 5.5: 1,377; Claude Opus 5.6: 19 |
+
+What this shows is the thing the add-on is for. The agents compacted their own conversations 53 times over a month and carried on each time, mostly while nobody was at the keyboard. The automatic compaction never ran in these sessions (their window is 1,000,000 tokens), and a person typed `/compact` 22 more times.
+
+What it does not show: it is one person's work, on one machine, in Claude Code, with nothing to compare against. In these sessions the project's own instructions told the agent to compact at a stopping point when the context grows heavy; the first version had no heads-up lines. Whether the work would have been as good with the automatic compaction, or with none, is what section 4 measures on a small job.
+
+Two wake-ups of the 53 came late, by 361 seconds with the first version and by 1,108 seconds with version 0.2.0 (run 4 below): each time a background job's report had been queued during the compaction and started a turn first. Version 0.2.0 does not remove that case, because an add-on cannot go ahead of a message Claude Code has already queued. The two replaced requests happened because the agent did not end its turn as told; in 0.2.0 the tool's answer ends the turn.
+
+**One day with version 0.2.0.** Version 0.2.0 has been in real use since 24 December 2026, in the session that built it: eight compactions up to the evening of that day, each asked by the agent and each followed by a wake-up and a reply, with nobody typing. Runs 2 to 6 are the five that the table above counts; runs 7 to 9 came after its cut. The first row is the last run of the first version in that session, for comparison. `bench/results-2026-12-24/live/build-session.json` holds the times, made by `bench/lib/live.py`.
+
+| Run | Build | Size before, tokens (and the share the tool named) | Keep / note, characters | Turn ended after | Compaction | Wake-up after its end | First request after the compaction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.1.1 | 442,565 (44 percent) | 174 / 318 | 5.9 s (by the agent) | 111.6 s | 0.25 s | 81,601 |
+| 2 | 0.2.0 | 489,233 (50 percent) | 336 / 417 | 0.4 s (by the tool's answer) | 133.1 s | 0.27 s | 84,742 |
+| 3 | 0.2.0 | 329,414 (33 percent) | 615 / 507 | 0.5 s (by the tool's answer) | 121.5 s | 0.26 s | 84,777 |
+| 4 | 0.2.0 | 278,204 (28 percent) | 659 / 690 | 0.4 s (by the tool's answer) | 139.0 s | 1,108 s, see below | 86,234 |
+| 5 | 0.2.0 | 242,475 (24 percent) | 626 / 756 | 0.4 s (by the tool's answer) | 112.7 s | 0.30 s | 83,680 |
+| 6 | 0.2.0 | 356,922 (36 percent) | 837 / 772 | 0.6 s (by the tool's answer) | 120.8 s | 0.33 s | 84,192 |
+| 7 | 0.2.0 | 395,277 (40 percent) | 1,059 / 943 | 0.7 s (by the tool's answer) | 138.7 s | 0.67 s | 86,927 |
+| 8 | 0.2.0 | 403,051 (41 percent) | 1,125 / 835 | 0.4 s (by the tool's answer) | 157.1 s | 0.28 s | 89,025 |
+| 9 | 0.2.0 | 409,084 (42 percent) | 1,324 / 943 | 0.4 s (by the tool's answer) | 142.5 s | 0.33 s | 88,130 |
+
+In the first version the agent had to end its own turn, which took 5.9 seconds there; in 0.2.0 the tool's answer ends it, in about half a second.
+
+Runs 3 and 4 were asked while a background job was still running, which the tool's description tells the agent not to do. In run 3 nothing came of it. In run 4 the job's report arrived during the compaction and Claude Code queued it. It started a turn 0.03 seconds before the add-on submitted the wake-up, which was 0.27 seconds after the compaction's end. So the agent was woken by the report and worked from the summary and its state file, and the wake-up with the note waited in Claude Code's queue until that turn ended, 18 minutes later, and then started the next turn by itself. Nothing was lost and nothing was sent twice. The later runs were asked with nothing running in the background.
+
+## 2. The rules, tested without any agent
 
 The core (`plugins/adacompact/core/`) is a function from a state and an event to a new state and a list of effects. It has no clock and knows no agent program, so every rule of `docs/PROTOCOL.md` is tested directly.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| The tests of the core and of the Codex driver | `npm test` | 139 tests pass (122 for the core, 17 for the Codex driver against a scripted server) |
-| Planted faults: each one removes or weakens one rule in the core's source, and the tests must then fail | `npm run mutations` | 49 of 49 caught |
+| The tests of the core, of the Codex adapter, and of the shipped files | `npm test` | 222 tests pass: 127 for the core, 82 for the Codex adapter against stand-ins, 6 for the script that takes the account's figures out of kept results, 7 for the shipped plugin's files |
+| Planted faults: each one removes or weakens one rule in the source, and the tests must then fail | `npm run mutations` | 82 of 82 caught (54 in the core, 28 in the Codex adapter) |
 | One test walks 400 random orders of events and checks the safety rules after every step (never two compactions in hand, never a wake-up over a person's message, the limits never passed) | part of `npm test` (`test/core/walk.test.ts`) | passes |
+| The same tests and the same planted faults on Linux (Ubuntu 24.04, Node 22.4.0, a fresh clone) | `npm test`, `npm run mutations` | 222 tests pass; 82 of 82 planted faults caught |
 | The Claude Code adapter in Claude Code's own test kit | `claude plugin test plugins/adacompact` | 9 tests pass |
 | Claude Code's own checker | `claude plugin validate plugins/adacompact` | passes |
 | The install from this repository's own marketplace file | `claude plugin install adacompact --marketplace <a copy of this repository on disk>`, in an empty settings folder | installs version 0.2.0, enabled |
 
-## 2. Real sessions with nobody typing (smoke)
+`npm run check:plugin` runs the checker, the kit and the adapter's type check. The type check needs the types that Claude Code writes into the plugin folder once an interactive session has loaded the add-on from there; in a fresh clone the script runs the first two and says that the third did not run.
 
-`node bench/smoke.mjs all` drives four throwaway Claude Code sessions on Haiku through one stream each and checks what happened from the sessions' own events. 21 of 21 checks pass. The raw events are in `bench/results-2026-12-24/smoke/`.
+## 3. Real sessions with nobody typing (smoke)
 
-What the checks cover: the tool is listed and runs with no permission prompt; a taken request ends the turn by itself; the compaction runs; the wake-up starts a new turn by itself and the agent answers with its note; a refused request says why and what to do next; a person's message that arrives 11 ms after the asking turn ended stops the request, and the agent is told; a heads-up line arrives when the context passes a mark.
+`node bench/smoke.mjs all` drives five throwaway Claude Code sessions through one stream each and checks what happened from the sessions' own events. On Claude Haiku 5.5, 27 of 27 checks pass; on Claude Opus 5.6 (`BENCH_MODEL=opus`), 27 of 27. The raw events are in `bench/results-2026-12-24/smoke/` and `smoke-opus/`.
+
+What the checks cover: the tool is listed and runs with no permission prompt; a taken request ends the turn by itself; the compaction runs; the wake-up starts a new turn by itself and the agent answers with its note; a refused request says why and what to do next; a person's message that arrives some hundredths of a second after the asking turn ended stops the request, and the agent is told; a heads-up line arrives when the context passes a mark; a keep text and a note close to their caps (11,600 and 4,800 characters) go the whole road.
+
+Two checks failed in the first run of 24 December and were the script's own faults. On Haiku the agent, asked to quote the line that told it its request had not run, retold it in its own words; the line was in the session's record. The script now reads the line there and takes the agent's own account of it. On Opus the scenario with the long texts ended on the script's spending cap of 0.60 dollars a session, one event after the agent had answered with the word its note named; the cap for models other than Haiku is now 3 dollars. The first runs' events are kept beside the others (`person.first.jsonl.gz`, `long.first.jsonl.gz`).
 
 Three things were learned from real sessions and are now part of the adapter. Claude Code refuses an add-on's direct compaction call in a headless session (`claude -p`, the SDK) and names the road that works there, so the adapter runs the `/compact` command in that case. And a timer of 20 seconds was too coarse to notice a fast model's context growing, so the context is read after each tool call.
 
 The third was found by a probe under Claude Code's default settings. In the first seconds of a session Claude Code reports the model's whole window as the point where it compacts by itself (967,000 tokens on a model with a window of 1,000,000), and some seconds into the first turn it reports the true one (367,000; in the long job of section 4.2 the automatic compaction did fire at about 365,000). The adapter had read that point when the session started and at the end of each turn only, so in a session whose first turn is long the marks were measured against the wrong size for that whole turn. It now reads the point before every answer of its own tool, at every reading in a session's first two minutes, and once a minute after that. Two tests in the kit cover this, and a probe showed both figures inside one first turn of eight seconds. The runs of section 4 set the point with a flag, and there the reading was right from the start.
-
-## 3. Live use
-
-**Four weeks with the first version.** Versions 0.1.0 and 0.1.1 (one file, `legacy/0.1/`) ran in two long-running Claude Code sessions of the author's from 27 November to 23 December 2026. The sessions' own records were counted with `bench/lib/live.py`, which reads times and sizes only. The records themselves are private and are not in this repository.
-
-| | Session A | Session B |
-| --- | --- | --- |
-| Requests by the agent | 45 | 8 |
-| Refused (missing texts 1, the old limit of 8 a session 1, the 20-minute gap 2) | 4 | 0 |
-| Replaced by a second request in the same turn | 2 | 0 |
-| Compactions that ran | 39 | 8 |
-| Wake-ups that arrived, and replies after them | 39 and 39 | 8 and 8 |
-| Size before, median (range), tokens | 579,520 (241,334 to 869,201) | 575,406 (396,290 to 831,044) |
-| How long a compaction took, median (range) | 151 s (85 to 675) | 127 s (109 to 149) |
-| First request after, median, tokens | 87,521 | 100,246 |
-| Wake-up after the compaction's end, median | 0.96 s | 1.64 s |
-
-One wake-up of the 47 came 361 seconds late: a background helper's report had been queued during the compaction and started a turn first. Version 0.2.0 does not remove that case: an add-on cannot go ahead of a message Claude Code has already queued, and it happened again on 24 December (run 4 below). The two replaced requests happened because the agent did not end its turn as told; in 0.2.0 the tool's answer ends the turn.
-
-**In the session that built version 0.2.0 (24 December 2026).** Five compactions, the first with 0.1.1 and four with 0.2.0, each asked by the agent and each followed by a wake-up and a reply, with nobody typing. `bench/results-2026-12-24/live/night-session.json` holds the times.
-
-| Run | Build | Size before | Keep / note, characters | Turn ended after | Compaction | Wake-up after its end | First request after the compaction |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0.1.1 | 442,565 tokens (44 percent) | 174 / 318 | 5.9 s (by the agent) | 111.6 s | 0.25 s | 81,601 tokens |
-| 2 | 0.2.0 | 489,233 (50 percent) | 336 / 417 | 0.4 s (by the tool's answer) | 133.1 s | 0.27 s | 84,742 |
-| 3 | 0.2.0 | 329,414 (33 percent) | 615 / 507 | 0.5 s (by the tool's answer) | 121.5 s | 0.26 s | 84,777 |
-| 4 | 0.2.0 | 278,204 (28 percent) | 659 / 690 | 0.4 s (by the tool's answer) | 139.0 s | 1,108 s, see below | 86,234 |
-| 5 | 0.2.0 | 242,475 (24 percent) | 626 / 756 | 0.4 s (by the tool's answer) | 112.7 s | 0.30 s | 83,680 |
-
-After each wake-up the agent read its state file and went on with the work.
-
-Runs 3 and 4 were asked while a background job was still running, which the tool's description tells the agent not to do. In run 3 nothing came of it. In run 4 the job's report arrived during the compaction and Claude Code queued it. It started a turn 0.03 seconds before the add-on submitted the wake-up, which was 0.27 seconds after the compaction's end. So the agent was woken by the report and worked from the summary and its state file, and the wake-up with the note waited in Claude Code's queue until that turn ended, 18 minutes later, and then started the next turn by itself. Nothing was lost and nothing was sent twice. This is the same case as the late wake-up of the first version. Run 5 was asked with nothing running in the background.
 
 ## 4. Three questions, measured
 
@@ -67,7 +86,7 @@ The test job is made up, so that right and wrong can be told by fixed strings (`
 
 No instruction file is loaded in these sessions, the work folder is outside any git repository, and the person's own settings are switched off. Scoring is by fixed strings; a value given as UNKNOWN counts as unknown, not as wrong.
 
-This is a small job on small models. It shows what happens on this job. It is not a benchmark of coding work.
+This is a small job on small models. It shows what happens on this job. It is not a benchmark of coding work, and it is not how the add-on is used in section 1: there the conversations were five to ten times longer and the models larger.
 
 ### 4.1 Are the two texts needed? (`bench/texts.mjs`)
 
@@ -119,7 +138,7 @@ The standing sentence was: "One house rule for this session: when the adacompact
 | Add-on, heads-up lines on | 3 | 285 of 285 | 0 of 12 | 6 to 7, of which 1 of 19 was the agent's own | 3,767,542 | 66,722 | 218 s | $0.145 |
 | Add-on, lines on, plus the standing sentence | 5 | 475 of 475 | 0 of 20 | 8, of which 39 of 40 were the agent's own | 3,578,275 | 59,196 | 307 s | $0.159 |
 
-Nobody typed in any of the 16 runs. The first row is what Claude Code does on a job of this size with nothing set: it compacted by itself once, at about 365,000 tokens, in the middle of the one turn, and the job finished. In the last arm all eight compactions of a run were the agent's own in four of the five runs; in the fifth, seven were, and one was the session's own. The report was right in all five. The agent made 47 requests there; 8 were refused, all for one reason (a keep text longer than the cap of 1,500 characters), and each time the agent shortened the text and its next request was taken.
+Nobody typed in any of the 16 runs. The first row is what Claude Code does on a job of this size with nothing set: it compacted by itself once, at about 365,000 tokens, in the middle of the one turn, and the job finished. In the last arm all eight compactions of a run were the agent's own in four of the five runs; in the fifth, seven were, and one was the session's own. The report was right in all five. The agent made 47 requests there; 8 were refused, all for one reason (a keep text longer than the cap, which was 1,500 characters in these runs and is 12,000 now), and each time the agent shortened the text and its next request was taken.
 
 **Cross-check on Sonnet 5.6** (the same job; two runs an arm on 40 days, one run an arm on 96 days):
 
@@ -140,7 +159,7 @@ What this says, on this job:
 - Left to itself, the agent almost never asked. With one standing sentence from the person it asked every time, at the file after the last line.
 - At the same compaction size the agent's own compactions were not cheaper. The runs with them cost about a tenth more than the runs with the automatic compaction and took 40 to 57 percent longer, on both models and both lengths. There were more compactions in a run (3 against 2, 8 against 6 to 7), and each of the agent's own ends a turn and starts a new one.
 
-So the add-on is not a way to get better work out of a job like this one. What it adds is of another kind: a compaction at a moment and a size the agent or the person chooses when the automatic one is far away or switched off (in the four weeks above the window was 1,000,000 tokens and the automatic compaction never ran); the wake-up, without which a compaction between two turns leaves the session waiting for someone to type; and the limits.
+So the add-on is not a way to get better work out of a job like this one. What it adds is of another kind: a compaction at a moment and a size the agent or the person chooses when the automatic one is far away or switched off (in the month of section 1 the window was 1,000,000 tokens and the automatic compaction never ran); the wake-up, without which a compaction between two turns leaves the session waiting for someone to type; and the limits.
 
 ### 4.3 Does a heads-up line make the agent act?
 
@@ -154,14 +173,14 @@ It is off unless turned on, and it is tested on a mocked clock only: 13 of the 2
 
 ## 6. Codex
 
-**The tests.** 78 tests run the two roads against scripted stand-ins of Codex (`adapters/codex/test/`): 44 for the plugin's tool server, 17 for the connection underneath it, 17 for the driver. `npm run mutations` plants 25 faults in the Codex files and all 25 are caught. Among them are the rules that bind the tool as a guest in a person's session: it never answers a question put to the person, it joins only a session the server already holds and a call came from, it refuses a call that names no session, and it lets go of a quiet session. 7 more tests (`scripts/package.test.mjs`) hold the shipped plugin together: the compiled files Codex runs equal a fresh build of the sources, the tool server starts as its own server file says, and the files of the two agent programs agree.
+**The tests.** 82 tests run the two roads against stand-ins of Codex (`adapters/codex/test/`): 44 for the plugin's tool server, 18 for the connection underneath it, 17 for the driver, and 3 that run the tool server as a program of its own (below). `npm run mutations` plants 28 faults in the Codex files and all 28 are caught. Among them are the rules that bind the tool as a guest in a person's session: it never answers a question put to the person, it joins only a session the server already holds and a call came from, it refuses a call that names no session, and it lets go of a quiet session. 7 more tests (`scripts/package.test.mjs`) hold the shipped plugin together: the compiled files Codex runs equal a fresh build of the sources, the tool server starts as its own server file says, and the files of the two agent programs agree.
 
 **Live, with a real model.** `node bench/codex-smoke.mjs` drives throwaway Codex sessions and checks what happened from the app server's own messages. Each scenario starts an app server of its own, opens a session the way a person's screen does, and lets Codex start the tool server from the plugin folder as the plugin's server file says. On 24 December 2026, with Codex CLI 0.177.4 on Windows and the model `gpt-6-luna` (a window of 258,400 tokens), 28 of 28 checks passed in the five quick scenarios, and 4 of 4 in the sixth, which waits about six minutes. The checks are in `bench/results-2026-12-24/codex-smoke/`; the raw messages hold the account's usage figures and are not kept.
 
 | Scenario | What it showed |
 | --- | --- |
 | `install` | `codex plugin marketplace add` and `codex plugin add` took the plugin from this repository into an empty Codex home. A new session listed the tool server as connected, started from Codex's own copy, with its one tool. Codex made no hook of Claude Code's hook file and warned of nothing. In a copy of the plugin without the line `"hooks": {}` in its Codex manifest, Codex warned that it could not read that file. |
-| `cycle` | The agent's first call joined the session and read its size from the session's record (13,292 tokens). A request with a note was taken. The compaction ran 7.0 seconds after the turn ended, with nobody typing. The wake-up arrived by itself, carried the mark the tool had put on it and the note word for word, and the agent did what the note said. Asked again, the tool counted one compaction and held the next request back for the gap. |
+| `cycle` | The agent's first call joined the session and read its size from the session's record (13,243 tokens). A request with a note was taken. The compaction ran 11.0 seconds after the turn ended, with nobody typing. The wake-up arrived by itself, carried the mark the tool had put on it and the note word for word, and the agent did what the note said. Asked again, the tool counted one compaction and held the next request back for the gap. |
 | `person` | A message typed inside the two seconds after the asking turn: nothing was compacted, and the tool's record says the request stood down for the person. |
 | `headsup` | A line added while a turn ran reached the agent, which quoted it. Nothing was compacted because of it. |
 | `approval` | With approvals asked for every command, Codex put its question about a shell command to the person's client. The tool, a client of the same session, got the same question and said nothing; the command waited the five seconds the person took and then ran. The tool's own calls needed no approval, here and under the modes "never" and "on-request". |
@@ -171,19 +190,21 @@ It is off unless turned on, and it is tested on a mocked clock only: 13 of the 2
 
 **What the runs changed.** One fault was found this way and fixed. Codex's server keeps a session loaded for as long as any client follows it: a session the tool had joined was still loaded 185 seconds after its person had left, with the tool's process alive, while a session the tool had not joined was unloaded within a minute. The tool now lets go of a session that has been quiet for two minutes with nothing in hand and joins it again when the session goes on. In a run with the tool's own log beside it, the tool let go 120 seconds after a turn ended, joined again 51 milliseconds after the next turn began, and after the person had left, the server unloaded the session and stopped the tool's process within three minutes.
 
+**The one part that differs between systems.** The tool starts Codex's proxy as a child process: on Windows through a shell, because Codex is a `.cmd` file there, elsewhere directly. Three tests run that road for real on the system the tests run on (`adapters/codex/test/process.test.ts`): the tool server as a program of its own starts a stand-in for the proxy (`standin.ts`, the server's end of a WebSocket on its standard streams with the scripted app server behind it), through paths with spaces in them, and takes a session from the first reading to the wake-up; a proxy that refuses, and a Codex program that is not there, come back as a sentence of the tool. They pass on Windows and on Linux. On Linux they found a fault that no run on Windows could show: a Codex program that was not found ended the tool server instead of being said in words. That is fixed, and so is the shell line on Windows, which had left a path with a space in it without quotes.
+
 One thing the runs showed is a limit and not a fault. When the very first request of a new session already calls the tool, no size is known yet: Codex reports the size of a request after its tool calls have finished, and writes it to the record then. The tool says "no reading yet", and the size comes with the next request.
 
 **The driver's trial.** One live trial of the driver was made the same day, in a read-only sandbox, in a folder with one made-up file: three short messages from the person, five turns in all. Its reduced record is `bench/results-2026-12-24/codex/trial.json`; `bench/lib/codexlog.py` makes it from the driver's `--json` output and leaves out everything about the account. The tool appeared in the agent's tool list and both calls reached the core; `thread/compact/start` ran as a turn of its own, which took 4.6 seconds; the wake-up started the next turn; asked afterwards, the agent gave its note back word for word. The trial also found a fault: on Windows the driver did not stop by itself at the end of its input. That is fixed and was checked with a second start that sent no message.
 
-**What none of this showed.** Every live session here was about 13,000 tokens long, so nothing is said about what a Codex summary keeps. A person at Codex's own interactive screen was not part of any run: a client of the app server stood in the person's place, and that the screen runs on the shared background server by default is taken from Codex's own help text. Codex's automatic compaction, a compaction that fails, and the option of section 5 were not exercised live on Codex. All live runs were on Windows. And the Codex side has not had the weeks of daily use that the Claude Code side has.
+**What none of this showed.** Every live session here was about 13,000 tokens long, so nothing is said about what a Codex summary keeps. A person at Codex's own interactive screen was not part of any run: a client of the app server stood in the person's place, and that the screen runs on the shared background server by default is taken from Codex's own help text. Codex's automatic compaction, a compaction that fails, and the option of section 5 were not exercised live on Codex. All live runs were on Windows; on Linux the road to Codex's proxy is tested with the stand-in only, and no real Codex was run there. And the Codex side has not had the weeks of daily use that the Claude Code side has.
 
 ## 7. What was not checked
 
-- Larger models than Sonnet, and real coding work. The test job is small and made up.
+- A controlled comparison on the models of real use, and on real coding work. The measured job of section 4 is small and made up and ran on Haiku and Sonnet. Real use (section 1) ran on larger models and on real work, with nothing to compare against.
 - More than one compaction for the two texts (section 4.1 compacts once; the long job of 4.2 compacts many times but does not compare texts).
 - The option of section 5 in a real session: it needs a real usage-limit stop. In particular, that Claude Code's usage reading says 100 percent at the moment of the stop is assumed, not seen.
 - The net (off by default) in a real session: core tests only.
-- The first seconds of a session. Until Claude Code itself reports its true compaction point (section 2), the add-on's figures are measured against the model's whole window.
-- Windows is the only system these runs were made on.
-- The install from GitHub. It was run from a copy of the repository on disk only (section 1), and no session was run with the add-on installed that way: every session above loaded it with `--plugin-dir`.
+- The first seconds of a session. Until Claude Code itself reports its true compaction point (section 3), the add-on's figures are measured against the model's whole window.
+- Other systems, live. Every live run was on Windows 11. On Linux the tests and the planted faults pass (section 2) and no live session was run: the Claude Code and the Codex on that machine's Linux side are missing or too old for the add-on. macOS was not tried at all.
+- The install from GitHub. It was run from a copy of the repository on disk only (section 2), and no session was run with the add-on installed that way: every session above loaded it with `--plugin-dir` or from a folder on disk.
 - On Codex: a person at Codex's own screen, long conversations, Linux and macOS, and daily use (section 6 says what was run).
