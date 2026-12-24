@@ -110,17 +110,17 @@ One plain record (`State` in `core/types.ts`), kept by the host with the convers
 
 ## What an adapter must give
 
-| The core needs | Claude Code (`plugins/adacompact/hooks/`) | Codex app server (`adapters/codex/`) |
+| The core needs | Claude Code (`plugins/adacompact/hooks/`) | Codex (`adapters/codex/`: the plugin, and the driver for scripts) |
 | --- | --- | --- |
-| the context's size and the ceiling | `$.session.usage`; the ceiling is read again before each answer of the tool and at least once a minute, because Claude Code settles it some seconds into a session | `thread/tokenUsage/updated`; the ceiling is the model's window, the server does not say where it compacts by itself |
-| the start and the end of each main turn, with how it ended | `turn.start`, `turn.complete` | `turn/started`, `turn/completed` |
-| who sent a message (a person, or not) | `prompt.submit` with its origin | the driver sends the person's messages itself, so it knows |
+| the context's size and the ceiling | `$.session.usage`; the ceiling is read again before each answer of the tool and at least once a minute, because Claude Code settles it some seconds into a session | `thread/tokenUsage/updated`; the ceiling is the model's window, the server does not say where it compacts by itself. The plugin joins a session that is already running, so it takes the first size from the end of the session's own record on disk |
+| the start and the end of each main turn, with how it ended | `turn.start`, `turn.complete` | `turn/started`, `turn/completed`; a compaction runs there as a turn of its own, which is kept away from the core |
+| who sent a message (a person, or not) | `prompt.submit` with its origin | the plugin puts a mark on the message it submits and finds it again on the message as every client of the session sees it: a message without the mark is a person's. The driver sends the person's messages itself, so it knows |
 | a way to compact, with instructions | `$.session.compact`; in a headless session Claude Code refuses that call and the adapter runs the `/compact` command | `thread/compact/start`, which takes no instructions: `takesKeep` is false and a request with `keep` is refused |
 | a way to submit a message that starts a turn | `$.prompt.submit` | `turn/start` |
-| a way to add a line the agent reads | `$.session.append` | `thread/inject_items` |
+| a way to add a line the agent reads | `$.session.append` | `thread/inject_items`, in the developer's role |
 | a way to end the turn with the tool's answer | the answer carries `isEnd` | none: `endsTurn` is false and the answer tells the agent to end its turn |
-| a timer and a clock | `$.clock` | the driver's own |
-| a place for the record | `$.state`, kept with the transcript | one file a thread, where the person names a folder |
+| a timer and a clock | `$.clock` | its own |
+| a place for the record | `$.state`, kept with the transcript | one file a session: in `~/.adacompact/codex/` for the plugin, in the folder the person names for the driver |
 
 A host that lacks one of these says so in its adapter's page, and the rule that needs it is switched off there, never worked around.
 

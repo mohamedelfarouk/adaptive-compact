@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "plugins/adacompact/codex/dist",
+    "rootDir": ".",
+    "newLine": "lf",
+    "declaration": false,
+    "sourceMap": false,
+    "removeComments": false
+  },
+  "include": [],
+  "files": [
+    "adapters/codex/src/server.ts"
+  ]
+}

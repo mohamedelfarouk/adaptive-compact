@@ -1,15 +1,19 @@
-// A check of the tests themselves: each entry below plants one fault in the core's decision function,
-// and the test suite must then fail. A fault that the tests do not notice is a rule without a test.
-// Run with: npm run mutations   (it rewrites core/machine.ts for each fault and always puts it back)
+// A check of the tests themselves: each entry below plants one fault in a source file, and the tests of
+// that file must then fail. A fault that the tests do not notice is a rule without a test.
+// Run with: npm run mutations   (it rewrites one source file for each fault and always puts it back)
+//           npm run mutations -- <words>   only the faults whose name holds these words
 
 import { execSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const FILE = 'plugins/adacompact/core/machine.ts'
-const original = readFileSync(FILE, 'utf8')
+const CORE = 'plugins/adacompact/core/machine.ts'
+const CORE_TESTS = 'node --test "build/test/**/*.test.js"'
+const SERVER = 'adapters/codex/src/server.ts'
+const THREAD = 'adapters/codex/src/thread.ts'
+const CODEX_TESTS = 'node --test "build/adapters/**/*.test.js"'
 
-/** [the rule the fault breaks, the text to find, what to put in its place] */
-const FAULTS = [
+/** The core's decision function. [the rule the fault breaks, the text to find, what to put in its place] */
+const CORE_FAULTS = [
   ['L1: no cap per hour', 'if (recent.length >= settings.maxPerHour) {', 'if (false) {'],
   ['L2: no gap between two compactions', 'if (state.lastCompactionAt !== undefined && now - state.lastCompactionAt < gap) {', 'if (state.lastCompactionAt !== undefined && now - state.lastCompactionAt < gap - gap) {'],
   ['L3: never closed after failures', 'if (state.closedUntil !== undefined && state.closedUntil > now) {', 'if (state.closedUntil !== undefined && state.closedUntil > now + DAY * 10000) {'],
@@ -66,6 +70,45 @@ const FAULTS = [
   ['a turn that begins while compacting is not seen as a person', "      return { state: by === 'other' || by === 'own' ? next : { ...next, personSince: true }, effects }", '      return { state: next, effects }'],
 ]
 
+/** The Codex plugin's tool server: what it must never do to a session it is a guest in. */
+const SERVER_FAULTS = [
+  ['Codex: a call that names no conversation is not refused at once', "    const { threadId, turnId } = callerOf(params)\n    if (threadId === undefined) return reply(false, words.noThread)\n", "    const { threadId = '', turnId } = callerOf(params)\n"],
+  ['Codex: a thread the reached server does not hold is joined', '    if (!(await isLoaded(made, threadId))) throw new NotHere()\n', ''],
+  ['Codex: an approval question is answered by the tool', '    made.peer.onRequest(() => new Promise<never>(() => undefined))\n', "    made.peer.onRequest(async () => ({ decision: 'accept' }))\n"],
+  ['Codex: a helper agent may ask', "      joined.isSubagent = typeof thread.parentThreadId === 'string'\n", ''],
+  ['Codex: the tool is listed although everything is switched off', 'return { tools: isOff ? [] : [mcpTool(settings)] }', 'return { tools: [mcpTool(settings)] }'],
+  ['Codex: a call is answered before the core knows its turn', '        await joined.follower.atTurn(turnId)\n', ''],
+  ["Codex: the first size is not read from the session's record", '          if (seen !== undefined) await follower.inOrder(() => follower.seed(seen))\n', ''],
+  ['Codex: after the server went away its threads are still held as joined', '        joining.clear()\n        ready.clear()\n', ''],
+  ['Codex: a call for another tool is taken', "    if (!isObject(params) || params.name !== NAME) return reply(false, words.noTool(isObject(params) ? String(params.name) : ''))\n", "    if (!isObject(params)) return reply(false, words.noTool(''))\n"],
+  ['Codex: a quiet session is never let go of', '        if (joined.rest === mine && isAtRest(joined)) await letGo(threadId, joined)\n', ''],
+  ['Codex: a session with a request in hand is let go of', 'joined.follower.isQuiet() && joined.follower.tool()?.state().limitWake === undefined', 'joined.follower.tool() !== undefined'],
+  ['Codex: a session waiting to be woken after a usage limit is let go of', 'joined.follower.isQuiet() && joined.follower.tool()?.state().limitWake === undefined', 'joined.follower.isQuiet()'],
+  ['Codex: an old timer lets go although something happened since', '      if (ready.get(threadId) !== joined || joined.rest !== mine) return\n      void joined.follower.inOrder(async () => {\n        if (joined.rest === mine && isAtRest(joined)) await letGo(threadId, joined)', '      if (ready.get(threadId) !== joined) return\n      void joined.follower.inOrder(async () => {\n        if (isAtRest(joined)) await letGo(threadId, joined)'],
+  ['Codex: a session that never called the tool is joined when it becomes active', "if (status === 'active' && released.has(threadId)) {", "if (status === 'active' && !ready.has(threadId)) {"],
+  ['Codex: a session the server has unloaded is still waited for', '        released.delete(threadId)\n        ready.delete(threadId)\n        joining.delete(threadId)\n        return\n', '        return\n'],
+  ['Codex: a session that was let go is not joined again when it goes on', '        void joinedTo(threadId).then(', '        void Promise.resolve(undefined).then('],
+  ['Codex: a session is let go of without the server being told', "      await made.peer.request('thread/unsubscribe', { threadId }, requestMs)\n", ''],
+  ['Codex: the hints say a call destroys something and reaches outside', 'destructiveHint: false, idempotentHint: false, openWorldHint: false },', 'destructiveHint: true, idempotentHint: false, openWorldHint: true },'],
+]
+
+/** The follower of a thread, as a guest: who a message is from, and whose a compaction is. */
+const THREAD_FAULTS = [
+  ["Codex: a person's message is taken for the tool's own", "const from: Sender = isMarked || isSame ? 'own' : 'person'", "const from = (isMarked || isSame || first !== '' ? 'own' : 'person') as Sender"],
+  ["Codex: the tool's own wake-up is taken for a person's message", "const from: Sender = isMarked || isSame ? 'own' : 'person'", "const from: Sender = 'person'"],
+  ["Codex: a person's message inside a running turn goes unseen", "          else if (from === 'person' && running === ofTurn) await made.message('person', true)\n", ''],
+  ['Codex: a compaction somebody else started is not counted', "        if (made.state().phase !== 'compacting') await made.hostCompacted(foreign !== undefined && foreign === ofTurn ? 'person' : 'host')\n", ''],
+  ["Codex: the record's size replaces a reading the server gave", '      if (reading.tokens !== undefined || ours !== undefined) return\n', ''],
+  ["Codex: the tool's lines are added in the person's role", "role: 'developer'", "role: 'user'"],
+  ['Codex: the wake-up is sent without its mark', '...(own === undefined ? {} : { clientUserMessageId: own })', ''],
+]
+
+const GROUPS = [
+  { file: CORE, tests: CORE_TESTS, faults: CORE_FAULTS },
+  { file: SERVER, tests: CODEX_TESTS, faults: SERVER_FAULTS },
+  { file: THREAD, tests: CODEX_TESTS, faults: THREAD_FAULTS },
+]
+
 const run = command => {
   try {
     execSync(command, { stdio: 'pipe' })
@@ -76,35 +119,36 @@ const run = command => {
 }
 
 const survivors = []
-const only = process.argv[2]
+const only = process.argv.slice(2).join(' ')
 let count = 0
-try {
-  for (const [name, find, replace] of FAULTS) {
-    if (only !== undefined && !name.includes(only)) continue
-    const parts = original.split(find)
-    if (parts.length !== 2) {
-      console.log(`?? "${name}": the text to change occurs ${parts.length - 1} times, not once. Fix this list.`)
-      process.exitCode = 2
-      continue
+for (const { file, tests, faults } of GROUPS) {
+  const original = readFileSync(file, 'utf8')
+  try {
+    for (const [name, find, replace] of faults) {
+      if (only !== '' && !name.includes(only)) continue
+      const parts = original.split(find)
+      if (parts.length !== 2) {
+        console.log(`?? "${name}": the text to change occurs ${parts.length - 1} times in ${file}, not once. Fix this list.`)
+        process.exitCode = 2
+        continue
+      }
+      writeFileSync(file, parts.join(replace))
+      if (!run('npx tsc -p .')) {
+        // A fault that does not compile says nothing about the tests: it must be written so that it does.
+        console.log(`?? "${name}": the planted fault does not compile. Fix this list.`)
+        process.exitCode = 2
+        continue
+      }
+      count += 1
+      const passes = run(tests)
+      if (passes) survivors.push(name)
+      console.log(`${passes ? 'NOT CAUGHT' : 'caught    '}  ${name}`)
     }
-    count += 1
-    writeFileSync(FILE, parts.join(replace))
-    const compiles = run('npx tsc -p .')
-    const passes = compiles && run('node --test "build/test/**/*.test.js"')
-    if (passes) survivors.push(name)
-    if (!compiles) {
-      // A fault that does not compile says nothing about the tests: it must be written so that it does.
-      console.log(`?? "${name}": the planted fault does not compile. Fix this list.`)
-      process.exitCode = 2
-      count -= 1
-      continue
-    }
-    console.log(`${passes ? 'NOT CAUGHT' : 'caught    '}  ${name}`)
+  } finally {
+    writeFileSync(file, original)
   }
-} finally {
-  writeFileSync(FILE, original)
-  run('npx tsc -p .')
 }
+run('npx tsc -p .')
 
 console.log(`\n${count - survivors.length} of ${count} planted faults were caught by the tests.`)
 if (survivors.length > 0) {

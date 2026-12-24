@@ -18,6 +18,10 @@ import { FakeServer, plugged, said, THREAD, tick, T0, type Plugin } from './fake
 const NOTE = 'state in NOTES.md; next: run the tests'
 const FILL = { percent: 40, tokens: 160000, ceiling: 400000, hasAuto: false }
 
+/** A line of a session's record on disk that carries a size, as Codex CLI 0.177.4 writes it. */
+const row = (tokens: number): string =>
+  JSON.stringify({ type: 'event_msg', payload: { type: 'token_count', info: { last_token_usage: { total_tokens: tokens }, model_context_window: 400000 } } })
+
 const stateOf = (made: Plugin, thread = THREAD) => made.plugin.follower(thread)?.tool()?.state()
 const lastNote = (made: Plugin, thread = THREAD): string => stateOf(made, thread)?.journal.at(-1) ?? ''
 
@@ -157,8 +161,6 @@ test('the first call joins the session once: the experimental join without its h
 })
 
 test('the size at the moment of joining is read from the end of the session\'s own record', async () => {
-  const row = (tokens: number): string =>
-    JSON.stringify({ type: 'event_msg', payload: { type: 'token_count', info: { last_token_usage: { total_tokens: tokens }, model_context_window: 400000 } } })
   const read: string[] = []
   const made = plugged({
     readTail: async path => {
@@ -184,6 +186,19 @@ test('a record that cannot be read leaves the size unknown and stops nothing', a
   })
   made.server.paths[THREAD] = '/gone.jsonl'
   assert.match(said(await made.codex.call({ action: 'usage' })).text, /^context: no reading yet/)
+})
+
+test('a size the server gave while the record was being read is not replaced by the older one in the record', async () => {
+  const made: Plugin = plugged({
+    readTail: async () => {
+      // The model answers while the file is read: the server's news is the newer of the two.
+      made.server.usage(160000, 'turn-1')
+      await tick()
+      return `${row(90000)}\n`
+    },
+  })
+  made.server.paths[THREAD] = '/home/someone/.codex/sessions/rollout.jsonl'
+  assert.match(said(await made.codex.call({ action: 'usage' }, 'turn-1')).text, /^context: 160,000 tokens/)
 })
 
 test('a request with "keep" is refused: the compaction of the app server takes no text', async () => {
@@ -501,6 +516,160 @@ test('when the server goes away the next call joins again, from the kept record'
   } finally {
     await rm(dir, { recursive: true, force: true, maxRetries: 5 })
   }
+})
+
+// ---- letting go of a quiet session ----
+
+/** The agent's first call, which joins the session, and the end of that turn with an answer: the session is at rest. */
+const joinedAndQuiet = async (made: Plugin): Promise<void> => {
+  assert.equal(said(await made.codex.call({ action: 'usage' }, 'turn-1')).isError, false)
+  made.server.turnDone('turn-1')
+  await tick()
+}
+
+const letGoes = (made: Plugin): unknown[] => made.server.sent('thread/unsubscribe').map(message => message.params)
+
+test('a session that has been quiet for two minutes is let go of, so that the server is free to unload it', async () => {
+  const lines: string[] = []
+  const made = plugged({ log: line => lines.push(line) })
+  await joinedAndQuiet(made)
+  await made.clock.pass(119000)
+  assert.deepEqual(letGoes(made), [])
+  assert.notEqual(made.plugin.follower(THREAD), undefined)
+  await made.clock.pass(1000)
+  assert.deepEqual(letGoes(made), [{ threadId: THREAD }])
+  assert.equal(made.plugin.follower(THREAD), undefined)
+  assert.match(lines.join('\n'), /quiet for 120 seconds, so the tool let go of it/)
+  // Once let go, it is not let go of a second time.
+  await made.clock.pass(600000)
+  assert.equal(letGoes(made).length, 1)
+})
+
+test('anything that happens in a session starts the two minutes again', async () => {
+  const made = plugged()
+  await joinedAndQuiet(made)
+  // News that changes nothing, 90 seconds into the rest: the two minutes count from here.
+  await made.clock.pass(90000)
+  made.server.status('idle')
+  await tick()
+  await made.clock.pass(119000)
+  assert.deepEqual(letGoes(made), [])
+  // A turn, and its end: they count from its end.
+  made.server.personTurn('turn-2', 'go on')
+  await tick()
+  await made.clock.pass(300000)
+  assert.deepEqual(letGoes(made), [])
+  made.server.turnDone('turn-2')
+  await tick()
+  await made.clock.pass(119000)
+  assert.deepEqual(letGoes(made), [])
+  await made.clock.pass(1000)
+  assert.equal(letGoes(made).length, 1)
+})
+
+test('a session that waits to be woken after a usage limit is kept until its line has been sent', async () => {
+  const made = plugged({ settings: { headsUp: false, resumeAfterLimit: true } })
+  const resetsAt = T0 + 30 * 60000
+  made.server.answers['account/rateLimits/read'] = () => ({
+    result: { rateLimits: { limitId: 'codex', limitName: null, primary: { usedPercent: 100, windowDurationMins: 300, resetsAt: resetsAt / 1000 }, secondary: null } },
+  })
+  assert.equal(said(await made.codex.call({ action: 'usage' }, 'turn-1')).isError, false)
+  // The turn ends on an error while the limit is full: the tool waits for the reset.
+  made.server.turnDone('turn-1', 'failed')
+  await tick()
+  assert.notEqual(stateOf(made)?.limitWake, undefined)
+  await made.clock.pass(20 * 60000)
+  assert.deepEqual(letGoes(made), [])
+  // The reset and the 90 seconds after it: the line goes into a session the tool still follows.
+  await made.clock.pass(10 * 60000 + 90000)
+  assert.equal(made.server.turnTexts().length, 1)
+  assert.deepEqual(letGoes(made), [])
+  assert.notEqual(made.plugin.follower(THREAD), undefined)
+})
+
+test('a session with a request in hand is not let go of, however long the compaction takes', async () => {
+  const made = plugged()
+  await askedAndEnded(made)
+  await made.clock.pass(2000)
+  assert.equal(made.server.sent('thread/compact/start').length, 1)
+  // The compaction has started and says nothing more: the tool waits for it, joined.
+  await made.clock.pass(10 * 60000)
+  assert.deepEqual(letGoes(made), [])
+  assert.notEqual(made.plugin.follower(THREAD), undefined)
+})
+
+test('when a session it let go of goes on, the tool joins it again by itself and reads its size', async () => {
+  const lines: string[] = []
+  const made = plugged({ log: line => lines.push(line) })
+  await joinedAndQuiet(made)
+  await made.clock.pass(120000)
+  assert.equal(made.plugin.follower(THREAD), undefined)
+  made.server.personTurn('turn-2', 'go on')
+  await tick()
+  assert.equal(made.server.sent('thread/resume').length, 2)
+  assert.notEqual(made.plugin.follower(THREAD), undefined)
+  assert.match(lines.join('\n'), /goes on, so the tool joined it again/)
+  made.server.usage(170000, 'turn-2')
+  await tick()
+  assert.match(said(await made.codex.call({ action: 'usage' }, 'turn-2')).text, /^context: 170,000 tokens/)
+  // The call found the session joined: it did not join it a third time.
+  assert.equal(made.server.sent('thread/resume').length, 2)
+})
+
+test('a call from a session that was let go joins it again, with what the record kept', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'adacompact-plugin-'))
+  try {
+    const made = plugged({ stateDir: dir })
+    const settle = async (): Promise<void> => {
+      await tick()
+      await made.plugin.follower(THREAD)?.tool()?.settled()
+      await tick()
+    }
+    await made.codex.call({ action: 'usage' }, 'turn-1')
+    made.server.usage(160000, 'turn-1')
+    await settle()
+    await made.codex.call({ action: 'request', note: NOTE }, 'turn-1')
+    await settle()
+    // A person's message drops the request; that turn ends, and the session is at rest.
+    made.server.personTurn('turn-2', 'wait')
+    await settle()
+    made.server.turnDone('turn-2')
+    await settle()
+    await made.clock.pass(120000)
+    await settle()
+    assert.equal(letGoes(made).length, 1)
+    const out = said(await made.codex.call({ action: 'usage' }, 'turn-3'))
+    assert.equal(out.isError, false)
+    assert.equal(made.server.sent('thread/resume').length, 2)
+    assert.deepEqual([stateOf(made)?.counts.asked, stateOf(made)?.counts.stoodDown], [1, 1])
+    await settle()
+  } finally {
+    await rm(dir, { recursive: true, force: true, maxRetries: 5 })
+  }
+})
+
+test('a session the server has unloaded is forgotten, and one that never called the tool is never joined', async () => {
+  const made = plugged()
+  await joinedAndQuiet(made)
+  await made.clock.pass(120000)
+  assert.equal(letGoes(made).length, 1)
+  made.server.notify('thread/status/changed', { threadId: THREAD, status: { type: 'notLoaded' } })
+  made.server.notify('thread/closed', { threadId: THREAD })
+  await tick()
+  // Opened again later by the person: until a call comes from it, it is not this tool's to follow.
+  made.server.status('active')
+  // Another session on the same server, which never called the tool.
+  made.server.status('active', 'somebody-elses-thread')
+  await tick()
+  assert.equal(made.server.sent('thread/resume').length, 1)
+  assert.equal(made.server.sent('thread/loaded/list').length, 1)
+})
+
+test('with the time set to zero every session is kept', async () => {
+  const made = plugged({ letGoAfterMs: 0 })
+  await joinedAndQuiet(made)
+  await made.clock.pass(60 * 60000)
+  assert.deepEqual(letGoes(made), [])
 })
 
 test('the program reads its flags, then the environment, then its defaults in the home folder', () => {

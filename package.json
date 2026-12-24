@@ -6,7 +6,8 @@
   "license": "Apache-2.0",
   "scripts": {
     "build": "tsc -p .",
-    "test": "tsc -p . && node --test \"build/test/**/*.test.js\" \"build/adapters/**/*.test.js\" \"bench/lib/*.test.mjs\"",
+    "build:codex": "node scripts/build-codex.mjs",
+    "test": "tsc -p . && node --test \"build/test/**/*.test.js\" \"build/adapters/**/*.test.js\" \"bench/lib/*.test.mjs\" \"scripts/*.test.mjs\"",
     "check:plugin": "tsc -p plugins/adacompact --noEmit && claude plugin validate plugins/adacompact && claude plugin test plugins/adacompact",
     "mutations": "node test/mutations.mjs"
   },

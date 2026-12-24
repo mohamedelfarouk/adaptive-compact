@@ -1,0 +1,194 @@
+{
+  "codex": "codex-cli 0.177.4 ",
+  "platform": "win32",
+  "model": "gpt-6-luna",
+  "results": [
+    {
+      "name": "install",
+      "at": "2026-12-24T15:49:47.584Z",
+      "settings": {},
+      "checks": [
+        {
+          "what": "Codex is here",
+          "ok": true,
+          "detail": "codex-cli 0.177.4 "
+        },
+        {
+          "what": "the repository is taken as a marketplace",
+          "ok": true,
+          "detail": "Added marketplace `adacompact` from \\\\?\\<repo>. Installed marketplace root: <repo> "
+        },
+        {
+          "what": "the plugin installs from it",
+          "ok": true,
+          "detail": "Added plugin `adacompact` from marketplace `adacompact`. Installed plugin root: <home>\\AppData\\Local\\Temp\\adc-5fHBEk\\home\\plugins\\cache\\adacompact\\adacompact\\0.2.0 "
+        },
+        {
+          "what": "Codex keeps its own copy, with the tool server's files in it",
+          "ok": true,
+          "detail": "version 0.2.0"
+        },
+        {
+          "what": "a new session has the tool server, started from the installed copy",
+          "ok": true,
+          "detail": "connected, adacompact@adacompact, version 0.2.0"
+        },
+        {
+          "what": "its one tool is listed, with the hints that say what a call does",
+          "ok": true,
+          "detail": "adacompact"
+        },
+        {
+          "what": "Codex makes no hook of Claude Code's hook file, and warns of nothing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "what": "the plugin is removed again",
+          "ok": true,
+          "detail": "Removed plugin `adacompact` from marketplace `adacompact`. "
+        }
+      ]
+    },
+    {
+      "name": "cycle",
+      "at": "2026-12-24T15:50:38.508Z",
+      "settings": {
+        "minPercent": 0,
+        "minSavingTokens": 0
+      },
+      "checks": [
+        {
+          "what": "the session started and the turn ended",
+          "ok": true,
+          "detail": "model gpt-6-luna"
+        },
+        {
+          "what": "the first call joined the session and read its size from the session's record, with no question to the person",
+          "ok": true,
+          "detail": "context: 13,292 tokens 5 percent of the model's window (258,400 tokens) compactions by adacompact in the last hour: 0 of at most 3 a request would be taken now"
+        },
+        {
+          "what": "the request was taken",
+          "ok": true,
+          "detail": "adacompact: noted, at 5 percent (13,972 tokens). End this turn now, with no further tool call. The compaction starts about 2 seconds after the turn ends, and then you are woken with your note. A message from the user before that d"
+        },
+        {
+          "what": "the conversation was compacted after the turn, with nobody typing",
+          "ok": true,
+          "detail": "7.0 s after the turn's end"
+        },
+        {
+          "what": "the wake-up arrived by itself, marked as the tool's own",
+          "ok": true,
+          "detail": "adacompact:my1qn247:1"
+        },
+        {
+          "what": "it names the tool, says it is not the user, and carries the note word for word",
+          "ok": true,
+          "detail": "[adacompact] The compaction you asked for has run. Before: 14,321 tokens. After: not reported. This message comes from the adacompact tool, not from the user. Carry on from where you stopped. If nothing is left to do, say so in on"
+        },
+        {
+          "what": "the agent carried on from its note",
+          "ok": true,
+          "detail": "papaya"
+        },
+        {
+          "what": "afterwards the tool counts the compaction and holds the next request back for the gap",
+          "ok": true,
+          "detail": "compactions by adacompact in the last hour: 1 of at most 3; the last compaction of any kind was 1 minute ago / a request would be refused now (too-soon)"
+        },
+        {
+          "what": "its record on disk says: asked 1, ran 1",
+          "ok": true,
+          "detail": "{\"asked\":1,\"ran\":1,\"notRun\":0,\"stoodDown\":0,\"headsUps\":0,\"netRuns\":0,\"limitWakes\":0}"
+        }
+      ]
+    },
+    {
+      "name": "person",
+      "at": "2026-12-24T15:51:10.771Z",
+      "settings": {
+        "minPercent": 0,
+        "minSavingTokens": 0
+      },
+      "checks": [
+        {
+          "what": "the request was taken",
+          "ok": true,
+          "detail": "adacompact: noted, at 5 percent (13,591 tokens). End this turn now, with no further tool call. The compaction starts about 2 seconds after the turn ends, and then you are woken with your note. A message from the user before that d"
+        },
+        {
+          "what": "the person's turn ran",
+          "ok": true,
+          "detail": "here"
+        },
+        {
+          "what": "nothing was compacted after the person's message",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "what": "the record says the request stood down for the person",
+          "ok": true,
+          "detail": "[\"2026-12-24T15:50:51Z asked at 5 percent\",\"2026-12-24T15:50:55Z stood down: a message from the person came first\"]"
+        }
+      ]
+    },
+    {
+      "name": "headsup",
+      "at": "2026-12-24T15:51:30.868Z",
+      "settings": {
+        "rangeLow": 1,
+        "rangeHigh": 60,
+        "lastCall": 90,
+        "minPercent": 0,
+        "minSavingTokens": 0
+      },
+      "checks": [
+        {
+          "what": "the line was added during the turn and the agent read it",
+          "ok": true,
+          "detail": "I’ll check the adacompact tool, then read `note.txt` and report any matching line exactly. adacompact: the context is at 5 percent of the model's window (13,185 of 258,400 tokens). Nothing needs doing now. At a stopping point of y"
+        },
+        {
+          "what": "nothing was compacted because of it",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "what": "the record counts one line",
+          "ok": true,
+          "detail": "{\"asked\":0,\"ran\":0,\"notRun\":0,\"stoodDown\":0,\"headsUps\":1,\"netRuns\":0,\"limitWakes\":0}"
+        }
+      ]
+    },
+    {
+      "name": "approval",
+      "at": "2026-12-24T15:52:01.368Z",
+      "settings": {},
+      "checks": [
+        {
+          "what": "the tool was called and joined the session",
+          "ok": true,
+          "detail": "context: 13,528 tokens 5 percent of the model's window (258,400 tokens) compactions by adacompact in the last hour: 0 of at most 3 a request would be refused now (too-early)"
+        },
+        {
+          "what": "Codex asked the person about the command",
+          "ok": true,
+          "detail": "item/commandExecution/requestApproval"
+        },
+        {
+          "what": "the command waited for the person: nothing answered in the five seconds before",
+          "ok": true,
+          "detail": "status completed"
+        },
+        {
+          "what": "with the answer of the person it ran",
+          "ok": true,
+          "detail": "42"
+        }
+      ]
+    }
+  ]
+}

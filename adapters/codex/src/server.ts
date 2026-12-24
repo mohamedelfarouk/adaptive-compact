@@ -6,13 +6,12 @@ import type { Readable, Writable } from 'node:stream'
 import { defaultTuning, settingsFrom } from '../../../plugins/adacompact/core/settings'
 import { NAME, texts } from '../../../plugins/adacompact/core/texts'
 import type { Settings, Setup, Tuning } from '../../../plugins/adacompact/core/types'
-import { inputSchema } from './adapter'
-import { valueOf } from './cli'
+import { inputSchema, valueOf } from './input'
 import { openLink, type Link } from './link'
 import { readingFromRecord, tailOf } from './record'
 import { createPeer, RpcError } from './rpc'
 import { createFollower, type Follower } from './thread'
-import { words } from './words'
+import { VERSION, words } from './words'
 
 /*
  * adacompact as a plugin of Codex: the program Codex starts for a session, speaking the Model Context
@@ -23,12 +22,15 @@ import { words } from './words'
  * The size of the session at the moment of joining is read once from the session's own record (record.ts),
  * so that the rules hold from the first call on.
  *
- * Three rules of its own, each from a test against Codex CLI 0.177.4:
+ * Four rules of its own, each from a test against Codex CLI 0.177.4:
  * - A call names its conversation (the "_meta" of tools/call). A call that names none is refused.
  * - A thread is joined only when the server reached already holds it. Joining one it does not hold would
  *   make that server load a second copy of the session.
  * - A question the server puts to its clients, an approval above all, is the person's to answer. This
  *   program receives the same question and never answers it.
+ * - A session that has been quiet for a while, with nothing in hand, is let go of. The server holds a
+ *   session for as long as a client follows it, so a tool that stayed would keep every session it once
+ *   joined loaded after the person has closed it. When the session goes on, the tool joins it again.
  */
 
 export type ServerOptions = {
@@ -47,6 +49,8 @@ export type ServerOptions = {
   readonly compactTimeoutMs?: number
   readonly afterReadingMs?: number
   readonly requestTimeoutMs?: number
+  /** A session that has been quiet this long with nothing in hand is let go of. Default two minutes; 0 keeps every session. */
+  readonly letGoAfterMs?: number
   readonly version?: string
   /** Reads the end of the session's record on disk. Tests pass their own. */
   readonly readTail?: (path: string) => Promise<string>
@@ -92,11 +96,14 @@ export const callerOf = (params: Record<string, unknown>): { threadId?: string; 
 
 class NotHere extends Error {}
 
-type Joined = { readonly follower: Follower; isSubagent: boolean }
+/** A thread this program follows. `rest` counts the looks at it, so that an old timer knows it is old. */
+type Joined = { readonly follower: Follower; isSubagent: boolean; rest: number }
 
 export const createServer = (options: ServerOptions): Server => {
   const log = options.log ?? (() => undefined)
+  const after = options.after ?? ((ms: number, run: () => void) => void setTimeout(run, ms))
   const requestMs = options.requestTimeoutMs ?? 30000
+  const letGoMs = options.letGoAfterMs ?? 120000
   const { settings, problems } = settingsFrom(options.settings)
   const setup: Setup = { settings, tuning: options.tuning ?? defaultTuning, endsTurn: false, takesKeep: false }
   const isOff = !settings.requests && !settings.headsUp && !settings.net && !settings.resumeAfterLimit
@@ -106,6 +113,40 @@ export const createServer = (options: ServerOptions): Server => {
   /** Threads being joined or joined, by id; and the ones whose follower is ready to take the thread's events. */
   const joining = new Map<string, Promise<Joined>>()
   const ready = new Map<string, Joined>()
+  /** Threads this program followed and let go of while they were quiet. Only these are joined again without a call. */
+  const released = new Set<string>()
+
+  /** Nothing runs, nothing is asked for and nothing is waited for: the thread needs no follower now. */
+  const isAtRest = (joined: Joined): boolean =>
+    joined.follower.isQuiet() && joined.follower.tool()?.state().limitWake === undefined
+
+  /** Lets go of a thread. The server may then unload it once the person's own clients have gone; its record stays on disk. */
+  const letGo = async (threadId: string, joined: Joined): Promise<void> => {
+    if (ready.get(threadId) !== joined || link === undefined) return
+    ready.delete(threadId)
+    joining.delete(threadId)
+    released.add(threadId)
+    try {
+      const made = await link
+      await made.peer.request('thread/unsubscribe', { threadId }, requestMs)
+      log(`${NAME}: session ${threadId} has been quiet for ${Math.round(letGoMs / 1000)} seconds, so the tool let go of it; it joins again when the session goes on`)
+    } catch (error) {
+      log(`${NAME}: ${short(error)}`)
+    }
+  }
+
+  /** Looks at a thread after anything happened in it: when it is at rest, a timer starts that lets go of it if it stays so. */
+  const look = (threadId: string, joined: Joined): void => {
+    joined.rest += 1
+    const mine = joined.rest
+    if (letGoMs <= 0 || ready.get(threadId) !== joined || !isAtRest(joined)) return
+    after(letGoMs, () => {
+      if (ready.get(threadId) !== joined || joined.rest !== mine) return
+      void joined.follower.inOrder(async () => {
+        if (joined.rest === mine && isAtRest(joined)) await letGo(threadId, joined)
+      })
+    })
+  }
 
   const wire = (made: Link): void => {
     made.peer.onNotification((method, params) => {
@@ -115,9 +156,31 @@ export const createServer = (options: ServerOptions): Server => {
         for (const joined of ready.values()) joined.follower.limitsChanged()
         return
       }
-      const joined = ready.get(text(params.threadId) ?? '')
+      const threadId = text(params.threadId) ?? ''
+      const status = method === 'thread/status/changed' && isObject(params.status) ? text(params.status.type) : undefined
+      if (method === 'thread/closed' || status === 'notLoaded') {
+        // The server has unloaded the session: there is nothing left to follow, and nothing to come back to.
+        released.delete(threadId)
+        ready.delete(threadId)
+        joining.delete(threadId)
+        return
+      }
+      if (status === 'active' && released.has(threadId)) {
+        // A session this program let go of goes on: it is joined again, as at its first call.
+        void joinedTo(threadId).then(
+          () => log(`${NAME}: session ${threadId} goes on, so the tool joined it again`),
+          (error: unknown) => {
+            if (!(error instanceof NotHere)) log(`${NAME}: ${short(error)}`)
+          },
+        )
+        return
+      }
+      const joined = ready.get(threadId)
       if (joined === undefined) return
-      void joined.follower.inOrder(() => joined.follower.take(method, params)).catch((error: unknown) => log(`${NAME}: ${short(error)}`))
+      void joined.follower
+        .inOrder(() => joined.follower.take(method, params))
+        .then(() => look(threadId, joined))
+        .catch((error: unknown) => log(`${NAME}: ${short(error)}`))
     })
     // An approval, or any other question to the person, is never answered from here: not with a yes, not with a no.
     made.peer.onRequest(() => new Promise<never>(() => undefined))
@@ -133,6 +196,7 @@ export const createServer = (options: ServerOptions): Server => {
         link = undefined
         joining.clear()
         ready.clear()
+        released.clear()
         log(`${NAME}: the connection to the Codex server closed`)
       })
       return made
@@ -157,6 +221,7 @@ export const createServer = (options: ServerOptions): Server => {
   }
 
   const join = async (threadId: string): Promise<Joined> => {
+    released.delete(threadId)
     const made = await linked()
     if (!(await isLoaded(made, threadId))) throw new NotHere()
     const follower = createFollower({
@@ -170,9 +235,14 @@ export const createServer = (options: ServerOptions): Server => {
       afterReadingMs: options.afterReadingMs,
       requestTimeoutMs: options.requestTimeoutMs,
       log,
+      // The core changed by a timer of its own, with no news from the thread: the thread may be at rest now.
+      status: () => {
+        const known = ready.get(threadId)
+        if (known !== undefined && known.follower === follower) look(threadId, known)
+      },
     })
     await follower.open(threadId)
-    const joined: Joined = { follower, isSubagent: false }
+    const joined: Joined = { follower, isSubagent: false, rest: 0 }
     // Ready before the join is asked for: the thread's events may arrive ahead of the answer.
     ready.set(threadId, joined)
     try {
@@ -234,6 +304,7 @@ export const createServer = (options: ServerOptions): Server => {
         if (made === undefined) throw new Error('no tool')
         return made.called(input, joined.isSubagent)
       })
+      look(threadId, joined)
       return reply(answer.ok, answer.text)
     } catch (error) {
       log(`${NAME}: ${short(error)}`)
@@ -248,7 +319,7 @@ export const createServer = (options: ServerOptions): Server => {
         return {
           protocolVersion: asked !== undefined && PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
           capabilities: { tools: {} },
-          serverInfo: { name: NAME, title: 'Adaptive Compaction', version: options.version ?? '0.2.0' },
+          serverInfo: { name: NAME, title: 'Adaptive Compaction', version: options.version ?? VERSION },
           instructions: words.instructions,
         }
       }

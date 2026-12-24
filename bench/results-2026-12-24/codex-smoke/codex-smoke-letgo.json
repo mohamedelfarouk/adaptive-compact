@@ -1,0 +1,34 @@
+{
+  "codex": "codex-cli 0.177.4 ",
+  "platform": "win32",
+  "model": "gpt-6-luna",
+  "results": [
+    {
+      "name": "letgo",
+      "at": "2026-12-24T15:40:39.233Z",
+      "settings": {},
+      "checks": [
+        {
+          "what": "the tool was called and joined the session",
+          "ok": true,
+          "detail": "context: 13,030 tokens 5 percent of the model's window (258,400 tokens) compactions by adacompact in the last hour: 0 of at most 3 a request would be refused now (too-early)"
+        },
+        {
+          "what": "the server holds the session",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "what": "a minute later the tool still follows it: two quiet minutes have not passed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "what": "after two quiet minutes the tool let go, and the server unloaded the session",
+          "ok": true,
+          "detail": "190 s after the person left"
+        }
+      ]
+    }
+  ]
+}

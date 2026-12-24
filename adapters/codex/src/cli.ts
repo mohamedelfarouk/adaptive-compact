@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 
 import { createDriver } from './adapter'
+import { valueOf } from './input'
 import { stopTree } from './link'
 import { createPeer } from './rpc'
 
@@ -23,10 +24,6 @@ export type Flags = {
   readonly codex: string
   readonly settings: Readonly<Record<string, unknown>>
 }
-
-/** "true" and "false" are switches, whole numbers are numbers, the rest stays text for settingsFrom to name. */
-export const valueOf = (raw: string): unknown =>
-  raw === 'true' ? true : raw === 'false' ? false : /^-?\d+$/.test(raw) ? Number(raw) : raw
 
 export const flagsFrom = (args: readonly string[]): Flags => {
   const settings: Record<string, unknown> = {}

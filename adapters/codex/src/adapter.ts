@@ -1,9 +1,11 @@
+import { inputSchema } from './input'
 import { createFollower, limitsFrom } from './thread'
 import { defaultTuning, settingsFrom } from '../../../plugins/adacompact/core/settings'
 import type { Tool } from '../../../plugins/adacompact/core/runner'
 import { NAME, texts } from '../../../plugins/adacompact/core/texts'
 import type { Settings, Setup, Tuning } from '../../../plugins/adacompact/core/types'
 import { RpcError, type Peer } from './rpc'
+import { VERSION } from './words'
 
 /*
  * adacompact as a driver of `codex app-server`: this program starts the app server's thread itself, sends
@@ -54,19 +56,6 @@ export type Driver = {
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 const text = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined)
-
-/** The fields the agent may send. There is no "keep" field: the compaction takes no text. */
-export const inputSchema = (settings: Settings) => ({
-  type: 'object' as const,
-  properties: settings.requests
-    ? {
-        action: { type: 'string', enum: ['usage', 'request', 'cancel'] },
-        note: { type: 'string', description: texts.noteField(settings.noteMaxChars) },
-        ...(settings.allowForce ? { force: { type: 'boolean', description: texts.forceField } } : {}),
-      }
-    : { action: { type: 'string', enum: ['usage'] } },
-  required: ['action'],
-})
 
 /** The tool as it goes into thread/start's dynamicTools. */
 export const toolSpec = (settings: Settings) => ({
@@ -161,7 +150,7 @@ export const createDriver = (options: DriverOptions): Driver => {
       await peer.request(
         'initialize',
         {
-          clientInfo: { name: NAME, title: NAME, version: '0.2.0' },
+          clientInfo: { name: NAME, title: NAME, version: VERSION },
           // The tool list of thread/start is part of the experimental API.
           capabilities: { experimentalApi: true, requestAttestation: false },
         },

@@ -25,8 +25,12 @@ program, with a protocol in words beside it (`docs/PROTOCOL.md`) and one thin ad
   because Claude Code refuses the add-on's direct compaction call there.
 - **Where the session compacts by itself is read where it is used:** before each answer of the tool, at every
   reading in a session's first two minutes, and once a minute after that. Claude Code settles that point some seconds into a session.
-- **A first Codex driver** (`adapters/codex/`), around `codex app-server`, with one small live trial. Codex's
-  compaction takes no instructions, so a request with `keep` is refused there and the `note` carries what must survive.
+- **Codex.** The same plugin folder installs in the Codex CLI (`codex plugin add adacompact@adacompact`). There the
+  tool is a small program that Codex starts; at the agent's first call it joins that session on Codex's background
+  server as a second client and runs the same core. It never answers a question put to the person, and it lets go
+  of a session that has been quiet for two minutes. Codex's compaction takes no instructions, so a request with
+  `keep` is refused there and the `note` carries what must survive. A driver around `codex app-server` serves
+  scripts (`adapters/codex/`).
 - The settings are the person's (`userConfig`), 15 of them, checked when loaded.
 - `/adacompact` shows what the add-on is doing: the context, the settings, the journal.
 - The project's own repository. The history before 24 December 2026 was rebuilt from the saved files: the first

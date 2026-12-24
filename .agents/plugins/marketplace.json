@@ -1,0 +1,20 @@
+{
+  "name": "adacompact",
+  "interface": {
+    "displayName": "Adaptive Compaction"
+  },
+  "plugins": [
+    {
+      "name": "adacompact",
+      "source": {
+        "source": "local",
+        "path": "./plugins/adacompact"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

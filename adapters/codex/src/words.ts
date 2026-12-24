@@ -5,6 +5,9 @@ import { NAME } from '../../../plugins/adacompact/core/texts'
  * The sentences of the rules are the core's (plugins/adacompact/core/texts.ts) and are the same on every host.
  */
 
+/** The version this program names itself with. A test holds it to the version in the plugin's two manifests. */
+export const VERSION = '0.2.0'
+
 export const words = {
   /** Added to the tool's description, which is always in the agent's context. */
   firstCall: 'This tool starts to follow a session at your first call: call it once with action "usage" when a session begins.',

@@ -3,6 +3,7 @@ import type { Readable, Writable } from 'node:stream'
 
 import { NAME } from '../../../plugins/adacompact/core/texts'
 import { createPeer, type Peer } from './rpc'
+import { VERSION } from './words'
 import { openSocket } from './ws'
 
 /*
@@ -84,7 +85,7 @@ export const openLink = async (options: LinkOptions = {}): Promise<Link> => {
     const server = await peer.request(
       'initialize',
       {
-        clientInfo: { name: NAME, title: NAME, version: options.version ?? '0.2.0' },
+        clientInfo: { name: NAME, title: NAME, version: options.version ?? VERSION },
         // thread/inject_items and the thread's own event stream for a second client are part of the experimental API.
         capabilities: { experimentalApi: true, requestAttestation: false },
       },

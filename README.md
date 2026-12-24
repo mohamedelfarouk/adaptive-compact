@@ -2,7 +2,7 @@
 
 An add-on for coding agents. The agent asks for a compaction of its own conversation at a stopping point it chooses, and is woken afterwards, so the work goes on with nobody at the keyboard.
 
-It runs in Claude Code. A first driver for the Codex CLI is in `adapters/codex/`.
+It runs in Claude Code and in the Codex CLI, from one plugin folder and one set of rules.
 
 ## Where it stands
 
@@ -110,9 +110,20 @@ What each default rests on, and what other values would have done on a month of 
 
 ## Codex
 
-`adapters/codex/` is a first driver for the Codex CLI on the same core. It is not an add-on inside the Codex screen. It is a small program that starts `codex app-server`, opens one thread, offers the `adacompact` tool in it and passes your messages on.
+The same plugin folder installs in the Codex CLI:
 
-Codex's compaction takes no instructions, so there is no `keep` text there; the `note` carries what must survive. The driver has 17 tests against a scripted server and one live trial (Codex CLI 0.177.4, three short messages: the agent asked, the thread was compacted, the agent was woken and gave its note back word for word). Treat it as a starting point. See [`adapters/codex/README.md`](adapters/codex/README.md).
+```
+codex plugin marketplace add mohamedelfarouk/adaptive-compact
+codex plugin add adacompact@adacompact
+```
+
+In Codex the tool is a small Node program that Codex starts for a session. At the agent's first call it joins that session on Codex's own background server, as a second client beside your screen, and from then on it runs the same rules as in Claude Code. It never answers a question Codex puts to you, and it lets go of a session that has been quiet for two minutes.
+
+Three things differ from Claude Code. Codex's compaction takes no instructions, so there is no `keep` text and the `note` carries what must survive. The answer to a tool call cannot end a turn there, so the tool tells the agent to end it. And the tool follows a session only from the agent's first call on.
+
+Where it stands on Codex: it was run live on 24 December 2026 with Codex CLI 0.177.4 on Windows. Codex installed the plugin from this repository and started its tool; the agent asked, the session was compacted a few seconds after the turn ended, and the agent was woken with its note; a message typed in between stopped the request; a question Codex put to the person was left to the person. 32 live checks and 78 tests against scripted stand-ins cover this ([`docs/EVIDENCE.md`](docs/EVIDENCE.md), section 6). It has not had the weeks of daily use that the Claude Code side has, and no long conversation has been compacted with it yet.
+
+For a script that runs Codex with nobody at a screen there is also a small driver around `codex app-server`. See [`adapters/codex/README.md`](adapters/codex/README.md).
 
 ## What is in this repository
 
@@ -121,13 +132,14 @@ Codex's compaction takes no instructions, so there is no `keep` text there; the 
 | `docs/PROTOCOL.md` | The rules in words, with no agent program named in them. |
 | `plugins/adacompact/core/` | The rules as code: a function from a state and an event to a new state and a list of effects. No clock, no agent program. |
 | `plugins/adacompact/hooks/` | The Claude Code adapter: one file that wires the core to Claude Code's own calls. |
-| `adapters/codex/` | The Codex driver. |
-| `test/` | The core's tests, and a script that plants faults in the core and checks that the tests catch each one. |
+| `adapters/codex/` | The Codex adapter: the plugin's tool server and the driver, with their tests. |
+| `plugins/adacompact/codex/dist/` | The Codex tool server as compiled files, which is what Codex runs. `npm run build:codex` makes them, and a test holds them to their sources. |
+| `test/` | The core's tests, and a script that plants faults in the core and in the Codex adapter and checks that the tests catch each one. |
 | `bench/` | The harness behind `docs/EVIDENCE.md`, and the raw results. |
 | `legacy/0.1/` | The first version, as it ran for four weeks. Two of its sentences were reworded before publishing. |
 | `prototype/` | The first core and its pilot test of 6 December 2026. |
 
-`npm install`, then `npm test`, runs the tests of the core and of the Codex driver. `npm run check:plugin` runs Claude Code's own checker and test kit on the add-on.
+`npm install`, then `npm test`, runs the tests of the core, of the Codex adapter and of the shipped plugin's files. `npm run check:plugin` runs Claude Code's own checker and test kit on the add-on.
 
 ## Earlier and related work
 
