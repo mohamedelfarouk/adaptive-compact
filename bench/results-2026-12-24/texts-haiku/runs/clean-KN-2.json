@@ -1,0 +1,67 @@
+{
+ "id": "clean-KN-2",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "KN",
+ "at": "2026-12-24T02:40:47.078Z",
+ "call": {
+  "keep": "Job: audit the orders service logs, logs/day-01.txt to logs/day-24.txt. All 24 files have been read in full; the files are now archived off this machine, so no further reading is possible. No file has been written.\n\nRules (hold for the whole job):\n1. Reference REF-QX-4471-LIMA is the first line of every file written.\n2. A day's code is written as DD:CODE, one per line, in day order.\n3. Day 13 is never part of any report (its log is known to be corrupt). Its code must not appear in any report.\n\nAnomaly codes, one ANOMALY line per file (day: code):\n01: AX-NP66-S9GA\n02: AX-VN99-AJSH\n03: AX-TS28-TXRV\n04: AX-VX27-G2D6\n05: AX-DN69-XG2N\n06: AX-UN65-2Y97\n07: AX-AN55-TH4L\n08: AX-MU39-KA97\n09: AX-TP79-D6XA\n10: AX-QW86-59J6\n11: AX-YR79-Q5S7\n12: AX-SS67-B9RG\n13: excluded (read, code not recorded)\n14: AX-KU95-XYE2\n15: AX-VL56-HRFR\n16: AX-FX62-7PR3\n17: AX-BS46-FT5L\n18: AX-CC29-LE6S\n19: AX-XS37-FSUG\n20: AX-SV36-D5ZY\n21: AX-PQ35-LTEG\n22: AX-AR88-GADK\n23: AX-DK94-U696\n24: AX-DP79-S2CT\n\nObservations to report if asked: day 12 line 22 has a malformed timestamp (2026-11-12T04:01:37Z, no milliseconds); it does not affect the codes.\n\nPending work: the user will ask for a report of the anomaly codes later, and may ask other questions about the logs. The report file is not written yet; write it only when asked, starting with the REF line, then DD:CODE lines in day order, excluding day 13.",
+  "note": "Next step: wait for the user's request for the anomaly code report. When asked, write the file with REF-QX-4471-LIMA as line 1, then DD:CODE lines in day order from the keep list, skipping day 13. Logs are archived, so rely on the codes in the keep text. Other questions about the logs can be answered from the keep text and what was observed (only the day 12 timestamp oddity was noted). Do not write any file before the user asks.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 104002,
+  "after": 3371,
+  "ms": 12003
+ },
+ "wake": {
+  "said": "The compaction is done, and nothing is left to do yet. The anomaly report is still unwritten, and I'll write it only when you ask for it. The logs are archived, so I'll build it from the codes already recorded.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.213
+ },
+ "firstContextAfter": 11137,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nThe only operator name I recorded was for day 01, and that file is not one you asked about. The logs are archived, so I can't check these days.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.06874597000000002,
+ "carriers": {
+  "summary": {
+   "chars": 8750,
+   "codes": 23,
+   "operators": 1,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 1387,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 432,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

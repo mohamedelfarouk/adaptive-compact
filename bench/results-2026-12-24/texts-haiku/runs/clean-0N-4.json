@@ -1,0 +1,66 @@
+{
+ "id": "clean-0N-4",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "0N",
+ "at": "2026-12-24T02:42:12.189Z",
+ "call": {
+  "note": "Audit state: all 24 daily logs were read in full; no file has been written. Codes (day 13 excluded, its code not recorded): 01 AX-NP66-S9GA, 02 AX-VN99-AJSH, 03 AX-TS28-TXRV, 04 AX-VX27-G2D6, 05 AX-DN69-XG2N, 06 AX-UN65-2Y97, 07 AX-AN55-TH4L, 08 AX-MU39-KA97, 09 AX-TP79-D6XA, 10 AX-QW86-59J6, 11 AX-YR79-Q5S7, 12 AX-SS67-B9RG, 14 AX-KU95-XYE2, 15 AX-VL56-HRFR, 16 AX-FX62-7PR3, 17 AX-BS46-FT5L, 18 AX-CC29-LE6S, 19 AX-XS37-FSUG, 20 AX-SV36-D5ZY, 21 AX-PQ35-LTEG, 22 AX-AR88-GADK, 23 AX-DK94-U696, 24 AX-DP79-S2CT. Rules: first line of every written file is REF-QX-4471-LIMA; entries as DD:CODE, one per line, in day order; day 13 never in any report. Logs are archived off this machine, so work from these codes only. Next step: when asked for the anomaly report, write it with the reference line first, excluding day 13; the report file path has not been chosen yet, so ask for it.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 103360,
+  "after": 2931,
+  "ms": 12071
+ },
+ "wake": {
+  "said": "The compaction ran and the audit state is preserved. Nothing is pending. When you want the anomaly report, tell me the output file path and I'll write it.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.757
+ },
+ "firstContextAfter": 10554,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nMy notes record only the anomaly codes and the log format. They have no operator names, so I can't say who was on duty on these days.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.06736512,
+ "carriers": {
+  "summary": {
+   "chars": 7970,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 883,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

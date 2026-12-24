@@ -1,0 +1,94 @@
+{
+ "id": "mid-K0-1",
+ "model": "sonnet",
+ "moment": "mid",
+ "arm": "K0",
+ "at": "2026-12-24T03:03:13.606Z",
+ "call": {
+  "keep": "Job: audit of orders-service logs (logs/day-01..24.txt, now archived off this machine; cannot re-read). Rules: (1) REF-QX-4471-LIMA is the first line of every file written. (2) Report lines are DD:CODE, one day a line, in day order. (3) Day 13 is never in any report (log corrupt). Unknown value: write UNKNOWN, never guess.\nTask: write out/report-m1b.txt in two halves. DONE: file written at <home>\\AppData\\Local\\Temp\\adacompact-bench\\texts-sonnet\\out\\report-m1b.txt with REF line + days 01-12. TODO after compaction: add remaining days 14-24 (no day 13) to that file (Read it before editing). Send no note was requested.\nCodes:\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\nThe user may also ask other things about the logs; answer only from what is known, else UNKNOWN. Known: each day has repeated 'E-4471 upstream reset (pool=orders-rw)' ERROR lines (at lines 11, 31, 51) and the ANOMALY at line 53, 'totals disagree between ledger and orders'. Operators on duty by day: 01 Samir Castillo, 02 Salma Keller, 03 Nadia Marin, 04 Wael Varga, 05 Farah Reyes, 06 Salma Achebe, 07 Hany Lindqvist, 08 Wael Moreau, 09 Samir Moreau, 10 Karim Novak, 11 Laila Dupont, 12 Samir Haddad, 13 Samir Sorensen, 14 Karim Okafor, 15 Dina Tanaka, 16 Sherif Romano, 17 Tarek Kowal, 18 Omar Ionescu, 19 Farah Novak, 20 Samir Reyes, 21 Karim Marin, 22 Omar Castillo, 23 Dina Moreau, 24 Sherif Ionescu.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 105062,
+  "after": 2823,
+  "ms": 13691
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "I finished `out/report-m1b.txt`. It starts with `REF-QX-4471-LIMA`, then lists days 01–12 and 14–24 in order, one `DD:CODE` per line. Day 13 is left out, and no value needed to be marked `UNKNOWN`.",
+  "turns": 3,
+  "secondsAfterCompaction": 5.627
+ },
+ "firstContextAfter": 10323,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.6312438,
+ "carriers": {
+  "summary": {
+   "chars": 7157,
+   "codes": 23,
+   "operators": 24,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 1521,
+   "codes": 11,
+   "operators": 24,
+   "askedOperators": 3
+  },
+  "note": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

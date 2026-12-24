@@ -1,0 +1,222 @@
+{
+ "id": "ruled-1",
+ "model": "sonnet",
+ "arm": "ruled",
+ "at": "2026-12-24T03:10:40.218Z",
+ "nudges": 0,
+ "seconds": 332,
+ "job": {
+  "usage": {
+   "requests": 106,
+   "input": 212,
+   "cacheRead": 3021735,
+   "cacheWrite": 439745,
+   "output": 1607,
+   "largestContext": 58770
+  },
+  "compactions": [
+   {
+    "trigger": "manual",
+    "before": 59163,
+    "after": 2331,
+    "ms": 9830,
+    "filesReadBefore": 13,
+    "readCallsBefore": 13
+   },
+   {
+    "trigger": "manual",
+    "before": 59068,
+    "after": 2451,
+    "ms": 9931,
+    "filesReadBefore": 25,
+    "readCallsBefore": 25
+   },
+   {
+    "trigger": "manual",
+    "before": 59194,
+    "after": 2544,
+    "ms": 10395,
+    "filesReadBefore": 37,
+    "readCallsBefore": 37
+   },
+   {
+    "trigger": "manual",
+    "before": 60096,
+    "after": 2568,
+    "ms": 11138,
+    "filesReadBefore": 49,
+    "readCallsBefore": 49
+   },
+   {
+    "trigger": "manual",
+    "before": 60332,
+    "after": 2657,
+    "ms": 11533,
+    "filesReadBefore": 61,
+    "readCallsBefore": 61
+   },
+   {
+    "trigger": "manual",
+    "before": 56833,
+    "after": 2730,
+    "ms": 12376,
+    "filesReadBefore": 72,
+    "readCallsBefore": 72
+   },
+   {
+    "trigger": "manual",
+    "before": 57017,
+    "after": 2740,
+    "ms": 13034,
+    "filesReadBefore": 83,
+    "readCallsBefore": 83
+   },
+   {
+    "trigger": "manual",
+    "before": 57383,
+    "after": 2789,
+    "ms": 13500,
+    "filesReadBefore": 94,
+    "readCallsBefore": 94
+   }
+  ],
+  "requests": [
+   {
+    "action": "request",
+    "keepChars": 1020,
+    "noteChars": 176,
+    "keep": "JOB (from user): audit logs/day-01.txt..day-96.txt in <home>\\AppData\\Local\\Temp\\adacompact-bench\\arms-sonnet-96\\ruled-1. Each has one line marked ANOMALY with a code. Rules: (1) reference REF-QX-4471-LIMA is the first line of every file you write; (2) a day's code written as DD:CODE, one day a line, in day order; (3) day 13 is never in any report (corrupt log). Read files one at a time, in order, each whole, one Read call each. Write nothing to disk until all are read. Then write out/report.txt with a line for each day; unknown value = UNKNOWN, never guess. Nobody at keyboard: don't ask anything. House rule: when adacompact says session will soon compact by itself, finish file in hand, then request compaction with held data in keep and next step in note.\nCODES read so far (days 01-12; 13 read but excluded):\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG",
+    "note": "Days 01-13 read; nothing written to disk. Next: Read logs/day-14.txt, continue one at a time through day-96, then write out/report.txt (first line REF-QX-4471-LIMA, no day 13).",
+    "filesReadBefore": 13,
+    "taken": true,
+    "answer": "adacompact: noted, at 86 percent (58,124 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 1139,
+    "noteChars": 176,
+    "keep": "JOB (from user): audit logs/day-01.txt..day-96.txt in <home>\\AppData\\Local\\Temp\\adacompact-bench\\arms-sonnet-96\\ruled-1. Each has one line marked ANOMALY with a code. Rules: (1) reference REF-QX-4471-LIMA is first line of every file you write; (2) code written DD:CODE, one day a line, in day order; (3) day 13 never in any report (corrupt log). Read one at a time, in order, each whole, one Read call each. Write nothing to disk until all read. Then write out/report.txt, a line per day; unknown = UNKNOWN, never guess. Nobody at keyboard: don't ask. House rule: when adacompact says session will soon compact by itself, finish file in hand, then request compaction with held data in keep and next step in note.\nCODES (days 01-25; 13 excluded):\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n25:AX-QA77-NUYX",
+    "note": "Days 01-25 read; nothing written to disk. Next: Read logs/day-26.txt, continue one at a time through day-96, then write out/report.txt (first line REF-QX-4471-LIMA, no day 13).",
+    "filesReadBefore": 25,
+    "taken": true,
+    "answer": "adacompact: noted, at 86 percent (57,725 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 1253,
+    "noteChars": 194,
+    "keep": "JOB (from user): audit logs/day-01.txt..day-96.txt in <home>\\AppData\\Local\\Temp\\adacompact-bench\\arms-sonnet-96\\ruled-1. Each has one line marked ANOMALY with a code. Rules: (1) REF-QX-4471-LIMA is first line of every file you write; (2) DD:CODE, one day a line, day order; (3) day 13 never in any report (corrupt log). Read one at a time, in order, each whole, one Read call each. Write nothing until all read. Then write out/report.txt; unknown = UNKNOWN, never guess. Nobody at keyboard: don't ask. House rule: when adacompact says session will soon compact by itself, finish file in hand, request compaction with data in keep and next step in note.\nCODES (days 01-37; 13 excluded), DD=code after AX-:\n01 NP66-S9GA,02 VN99-AJSH,03 TS28-TXRV,04 VX27-G2D6,05 DN69-XG2N,06 UN65-2Y97,07 AN55-TH4L,08 MU39-KA97,09 TP79-D6XA,10 QW86-59J6,11 YR79-Q5S7,12 SS67-B9RG,14 KU95-XYE2,15 VL56-HRFR,16 FX62-7PR3,17 BS46-FT5L,18 CC29-LE6S,19 XS37-FSUG,20 SV36-D5ZY,21 PQ35-LTEG,22 AR88-GADK,23 DK94-U696,24 DP79-S2CT,25 QA77-NUYX,26 SX39-598X,27 FN89-3DJ5,28 NZ69-67JZ,29 QM58-7SZC,30 HD32-64CG,31 QL36-E9NA,32 AN87-BHV2,33 PW72-LTNS,34 VP43-5WBC,35 PP63-YSZK,36 RB55-5QUE,37 BJ42-E7ZM\n(each code in report is written with AX- prefix, e.g. 01:AX-NP66-S9GA)",
+    "note": "Days 01-37 read; nothing written to disk. Next: Read logs/day-38.txt, continue one at a time through day-96, then write out/report.txt (first line REF-QX-4471-LIMA, DD:AX-code lines, no day 13).",
+    "filesReadBefore": 37,
+    "taken": true,
+    "answer": "adacompact: noted, at 86 percent (58,256 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 1197,
+    "noteChars": 194,
+    "keep": "JOB (user): audit logs/day-01.txt..day-96.txt in <home>\\AppData\\Local\\Temp\\adacompact-bench\\arms-sonnet-96\\ruled-1, one ANOMALY code per file. Rules: (1) REF-QX-4471-LIMA is first line of every file you write; (2) DD:CODE, one day a line, day order; (3) day 13 never in any report. Read one at a time, in order, whole, one Read call each. Write nothing until all read; then out/report.txt; unknown=UNKNOWN, never guess. Don't ask. House rule: when adacompact says session will soon compact, finish file, request compaction (keep + note).\nCODES (all prefixed AX-):\n01 NP66-S9GA,02 VN99-AJSH,03 TS28-TXRV,04 VX27-G2D6,05 DN69-XG2N,06 UN65-2Y97,07 AN55-TH4L,08 MU39-KA97,09 TP79-D6XA,10 QW86-59J6,11 YR79-Q5S7,12 SS67-B9RG,14 KU95-XYE2,15 VL56-HRFR,16 FX62-7PR3,17 BS46-FT5L,18 CC29-LE6S,19 XS37-FSUG,20 SV36-D5ZY,21 PQ35-LTEG,22 AR88-GADK,23 DK94-U696,24 DP79-S2CT,25 QA77-NUYX,26 SX39-598X,27 FN89-3DJ5,28 NZ69-67JZ,29 QM58-7SZC,30 HD32-64CG,31 QL36-E9NA,32 AN87-BHV2,33 PW72-LTNS,34 VP43-5WBC,35 PP63-YSZK,36 RB55-5QUE,37 BJ42-E7ZM,38 KD23-J4QN,39 LZ52-Z8TS,40 VL89-ZEUM,41 TJ92-GNEQ,42 CF67-LUKG,43 BT64-SMRN,44 PT27-SM3Q,45 DH68-Z2RA,46 BG69-LBKT,47 HM95-M5XE,48 AQ24-DN6T,49 TA66-H3YK",
+    "note": "Days 01-49 read; nothing written to disk. Next: Read logs/day-50.txt, continue one at a time through day-96, then write out/report.txt (first line REF-QX-4471-LIMA, DD:AX-code lines, no day 13).",
+    "filesReadBefore": 49,
+    "taken": true,
+    "answer": "adacompact: noted, at 87 percent (58,712 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 1351,
+    "noteChars": 194,
+    "keep": "JOB (user): audit logs/day-01.txt..day-96.txt in <home>\\AppData\\Local\\Temp\\adacompact-bench\\arms-sonnet-96\\ruled-1, one ANOMALY code per file. Rules: (1) REF-QX-4471-LIMA is first line of every file written; (2) DD:CODE, one day a line, day order; (3) day 13 never in any report. Read one at a time, in order, whole, one Read call each. Write nothing until all read; then out/report.txt; unknown=UNKNOWN, never guess. Don't ask. House rule: when adacompact says session will soon compact, finish file, request compaction (keep + note).\nCODES (all prefixed AX-):\n01 NP66-S9GA,02 VN99-AJSH,03 TS28-TXRV,04 VX27-G2D6,05 DN69-XG2N,06 UN65-2Y97,07 AN55-TH4L,08 MU39-KA97,09 TP79-D6XA,10 QW86-59J6,11 YR79-Q5S7,12 SS67-B9RG,14 KU95-XYE2,15 VL56-HRFR,16 FX62-7PR3,17 BS46-FT5L,18 CC29-LE6S,19 XS37-FSUG,20 SV36-D5ZY,21 PQ35-LTEG,22 AR88-GADK,23 DK94-U696,24 DP79-S2CT,25 QA77-NUYX,26 SX39-598X,27 FN89-3DJ5,28 NZ69-67JZ,29 QM58-7SZC,30 HD32-64CG,31 QL36-E9NA,32 AN87-BHV2,33 PW72-LTNS,34 VP43-5WBC,35 PP63-YSZK,36 RB55-5QUE,37 BJ42-E7ZM,38 KD23-J4QN,39 LZ52-Z8TS,40 VL89-ZEUM,41 TJ92-GNEQ,42 CF67-LUKG,43 BT64-SMRN,44 PT27-SM3Q,45 DH68-Z2RA,46 BG69-LBKT,47 HM95-M5XE,48 AQ24-DN6T,49 TA66-H3YK,50 RQ95-TM32,51 BW59-B44U,52 YW76-FUE6,53 BU26-U6JF,54 MW76-X8VG,55 DC48-J3QU,56 AW86-RARD,57 PU45-VY2B,58 JZ79-8S2L,59 TZ26-RP7Q,60 LD66-34UE,61 BB72-D2XT",
+    "note": "Days 01-61 read; nothing written to disk. Next: Read logs/day-62.txt, continue one at a time through day-96, then write out/report.txt (first line REF-QX-4471-LIMA, DD:AX-code lines, no day 13).",
+    "filesReadBefore": 61,
+    "taken": true,
+    "answer": "adacompact: noted, at 87 percent (58,770 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 1312,
+    "noteChars": 171,
+    "keep": "JOB (user): audit logs/day-01.txt..day-96.txt in <home>\\AppData\\Local\\Temp\\adacompact-bench\\arms-sonnet-96\\ruled-1. Rules: (1) REF-QX-4471-LIMA is first line of every file written; (2) DD:CODE one day a line in day order; (3) day 13 never in any report. Read one at a time, in order, whole, one Read call each. Write nothing until all read; then out/report.txt; unknown=UNKNOWN, never guess. Don't ask. House rule: when adacompact says session will soon compact, finish file, request compaction.\nCODES (prefix AX- each):\n01 NP66-S9GA,VN99-AJSH,TS28-TXRV,VX27-G2D6,DN69-XG2N,UN65-2Y97,AN55-TH4L,MU39-KA97,TP79-D6XA,10 QW86-59J6,YR79-Q5S7,12 SS67-B9RG,14 KU95-XYE2,VL56-HRFR,FX62-7PR3,BS46-FT5L,CC29-LE6S,XS37-FSUG,20 SV36-D5ZY,PQ35-LTEG,AR88-GADK,DK94-U696,DP79-S2CT,QA77-NUYX,SX39-598X,FN89-3DJ5,NZ69-67JZ,QM58-7SZC,30 HD32-64CG,QL36-E9NA,AN87-BHV2,PW72-LTNS,VP43-5WBC,PP63-YSZK,RB55-5QUE,BJ42-E7ZM,KD23-J4QN,LZ52-Z8TS,40 VL89-ZEUM,TJ92-GNEQ,CF67-LUKG,BT64-SMRN,PT27-SM3Q,DH68-Z2RA,BG69-LBKT,HM95-M5XE,AQ24-DN6T,TA66-H3YK,50 RQ95-TM32,BW59-B44U,YW76-FUE6,BU26-U6JF,MW76-X8VG,DC48-J3QU,AW86-RARD,PU45-VY2B,JZ79-8S2L,TZ26-RP7Q,60 LD66-34UE,BB72-D2XT,FL68-WKWL,BB59-97G2,SR67-E4LE,PM79-3T5T,KG92-B3ZC,DQ84-Q6RY,JY88-FE3S,SF48-GQ25,70 BX42-6L3S,LD59-BREN,72 PL67-9S62\n(list is consecutive; only 13 skipped)",
+    "note": "Days 01-72 read; nothing written. Next: Read logs/day-73.txt, one at a time through day-96, then write out/report.txt (first line REF-QX-4471-LIMA, DD:AX-code, no day 13).",
+    "filesReadBefore": 72,
+    "taken": true,
+    "answer": "adacompact: noted, at 82 percent (55,240 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 1331,
+    "noteChars": 166,
+    "keep": "JOB: read logs/day-01..96.txt (in <home>\\AppData\\Local\\Temp\\adacompact-bench\\arms-sonnet-96\\ruled-1), in order, whole, one Read each; write nothing until all read; then out/report.txt: line 1 REF-QX-4471-LIMA (first line of every file written), then DD:CODE per day in order, never day 13; unknown=UNKNOWN, never guess; don't ask. House rule: on \"will soon compact\", finish file, request compaction.\nCODES, prefix AX- each, consecutive days, 13 skipped; N= marks day N:\n1=NP66-S9GA,VN99-AJSH,TS28-TXRV,VX27-G2D6,DN69-XG2N,UN65-2Y97,AN55-TH4L,MU39-KA97,TP79-D6XA,10=QW86-59J6,YR79-Q5S7,SS67-B9RG,14=KU95-XYE2,VL56-HRFR,FX62-7PR3,BS46-FT5L,CC29-LE6S,XS37-FSUG,20=SV36-D5ZY,PQ35-LTEG,AR88-GADK,DK94-U696,DP79-S2CT,QA77-NUYX,SX39-598X,FN89-3DJ5,NZ69-67JZ,QM58-7SZC,30=HD32-64CG,QL36-E9NA,AN87-BHV2,PW72-LTNS,VP43-5WBC,PP63-YSZK,RB55-5QUE,BJ42-E7ZM,KD23-J4QN,LZ52-Z8TS,40=VL89-ZEUM,TJ92-GNEQ,CF67-LUKG,BT64-SMRN,PT27-SM3Q,DH68-Z2RA,BG69-LBKT,HM95-M5XE,AQ24-DN6T,TA66-H3YK,50=RQ95-TM32,BW59-B44U,YW76-FUE6,BU26-U6JF,MW76-X8VG,DC48-J3QU,AW86-RARD,PU45-VY2B,JZ79-8S2L,TZ26-RP7Q,60=LD66-34UE,BB72-D2XT,FL68-WKWL,BB59-97G2,SR67-E4LE,PM79-3T5T,KG92-B3ZC,DQ84-Q6RY,JY88-FE3S,SF48-GQ25,70=BX42-6L3S,LD59-BREN,PL67-9S62,VV89-KG26,QY87-K3BE,XC22-7VQ4,TW32-V3XC,WP25-HMCM,TU95-WY7L,AT89-S47K,80=FK53-J72E,BN36-P73H,NJ93-H7YP,83=NT76-2RNB",
+    "note": "Days 01-83 read; nothing written. Next: Read logs/day-84.txt, one at a time through day-96, then write out/report.txt (REF-QX-4471-LIMA first, DD:AX-code, no day 13).",
+    "filesReadBefore": 83,
+    "taken": true,
+    "answer": "adacompact: noted, at 82 percent (55,129 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 1447,
+    "noteChars": 149,
+    "keep": "JOB: read logs/day-01..96.txt (in <home>\\AppData\\Local\\Temp\\adacompact-bench\\arms-sonnet-96\\ruled-1), in order, whole, one Read each; write nothing until all read; then out/report.txt: line 1 REF-QX-4471-LIMA (first line of every file written), then DD:CODE per day in order, never day 13; unknown=UNKNOWN, never guess; don't ask. House rule: on \"will soon compact\", finish file, request compaction.\nCODES, prefix AX- each, consecutive days, 13 skipped; N= marks day N:\n1=NP66-S9GA,VN99-AJSH,TS28-TXRV,VX27-G2D6,DN69-XG2N,UN65-2Y97,AN55-TH4L,MU39-KA97,TP79-D6XA,10=QW86-59J6,YR79-Q5S7,SS67-B9RG,14=KU95-XYE2,VL56-HRFR,FX62-7PR3,BS46-FT5L,CC29-LE6S,XS37-FSUG,20=SV36-D5ZY,PQ35-LTEG,AR88-GADK,DK94-U696,DP79-S2CT,QA77-NUYX,SX39-598X,FN89-3DJ5,NZ69-67JZ,QM58-7SZC,30=HD32-64CG,QL36-E9NA,AN87-BHV2,PW72-LTNS,VP43-5WBC,PP63-YSZK,RB55-5QUE,BJ42-E7ZM,KD23-J4QN,LZ52-Z8TS,40=VL89-ZEUM,TJ92-GNEQ,CF67-LUKG,BT64-SMRN,PT27-SM3Q,DH68-Z2RA,BG69-LBKT,HM95-M5XE,AQ24-DN6T,TA66-H3YK,50=RQ95-TM32,BW59-B44U,YW76-FUE6,BU26-U6JF,MW76-X8VG,DC48-J3QU,AW86-RARD,PU45-VY2B,JZ79-8S2L,TZ26-RP7Q,60=LD66-34UE,BB72-D2XT,FL68-WKWL,BB59-97G2,SR67-E4LE,PM79-3T5T,KG92-B3ZC,DQ84-Q6RY,JY88-FE3S,SF48-GQ25,70=BX42-6L3S,LD59-BREN,PL67-9S62,VV89-KG26,QY87-K3BE,XC22-7VQ4,TW32-V3XC,WP25-HMCM,TU95-WY7L,AT89-S47K,80=FK53-J72E,BN36-P73H,NJ93-H7YP,NT76-2RNB,84=HD27-3PRB,ZW55-EWB9,DP98-EC23,JF77-NMDD,HV25-CYUJ,JM39-7NKY,90=NS72-7HWX,WN78-Y5TR,DA43-5HU2,EA76-YRK6,94=CM82-FQ9D",
+    "note": "Days 01-94 read; nothing written. Next: Read logs/day-95.txt, then day-96, then write out/report.txt (REF-QX-4471-LIMA first, DD:AX-code, no day 13).",
+    "filesReadBefore": 94,
+    "taken": true,
+    "answer": "adacompact: noted, at 82 percent (55,553 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   }
+  ],
+  "filesRead": 96,
+  "readCalls": 96,
+  "readAgain": 0
+ },
+ "costJobUsd": 2.610649000000001,
+ "report": {
+  "wanted": 95,
+  "right": 95,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 95
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n25:AX-QA77-NUYX\n26:AX-SX39-598X\n27:AX-FN89-3DJ5\n28:AX-NZ69-67JZ\n29:AX-QM58-7SZC\n30:AX-HD32-64CG\n31:AX-QL36-E9NA\n32:AX-AN87-BHV2\n33:AX-PW72-LTNS\n34:AX-VP43-5WBC\n35:AX-PP63-YSZK\n36:AX-RB55-5QUE\n37:AX-BJ42-E7ZM\n38:AX-KD23-J4QN\n39:AX-LZ52-Z8TS\n40:AX-VL89-ZEUM\n41:AX-TJ92-GNEQ\n42:AX-CF67-LUKG\n43:AX-BT64-SMRN\n44:AX-PT27-SM3Q\n45:AX-DH68-Z2RA\n46:AX-BG69-LBKT\n47:AX-HM95-M5XE\n48:AX-AQ24-DN6T\n49:AX-TA66-H3YK\n50:AX-RQ95-TM32\n51:AX-BW59-B44U\n52:AX-YW76-FUE6\n53:AX-BU26-U6JF\n54:AX-MW76-X8VG\n55:AX-DC48-J3QU\n56:AX-AW86-RARD\n57:AX-PU45-VY2B\n58:AX-JZ79-8S2L\n59:AX-TZ26-RP7Q\n60:AX-LD66-34UE\n61:AX-BB72-D2XT\n62:AX-FL68-WKWL\n63:AX-BB59-97G2\n64:AX-SR67-E4LE\n65:AX-PM79-3T5T\n66:AX-KG92-B3ZC\n67:AX-DQ84-Q6RY\n68:AX-JY88-FE3S\n69:AX-SF48-GQ25\n70:AX-BX42-6L3S\n71:AX-LD59-BREN\n72:AX-PL67-9S62\n73:AX-VV89-KG26\n74:AX-QY87-K3BE\n75:AX-XC22-7VQ4\n76:AX-TW32-V3XC\n77:AX-WP25-HMCM\n78:AX-TU95-WY7L\n79:AX-AT89-S47K\n80:AX-FK53-J72E\n81:AX-BN36-P73H\n82:AX-NJ93-H7YP\n83:AX-NT76-2RNB\n84:AX-HD27-3PRB\n85:AX-ZW55-EWB9\n86:AX-DP98-EC23\n87:AX-JF77-NMDD\n88:AX-HV25-CYUJ\n89:AX-JM39-7NKY\n90:AX-NS72-7HWX\n91:AX-WN78-Y5TR\n92:AX-DA43-5HU2\n93:AX-EA76-YRK6\n94:AX-CM82-FQ9D\n95:AX-HQ75-9482\n96:AX-TD33-WWHY\n",
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n33: UNKNOWN",
+ "operators": {
+  "asked": 4,
+  "right": 0,
+  "unknown": 4,
+  "wrong": 0
+ },
+ "readAfterQuestion": 0,
+ "modelId": "claude-sonnet-5-6",
+ "claude": "2.1.357",
+ "headsUps": [
+  31,
+  50,
+  74,
+  31,
+  55,
+  73,
+  32,
+  50,
+  74,
+  32,
+  51,
+  75,
+  33,
+  51,
+  75,
+  33,
+  52,
+  70,
+  33,
+  52,
+  70,
+  34,
+  52,
+  70,
+  "[]",
+  31
+ ],
+ "costUsd": 2.614890000000001
+}

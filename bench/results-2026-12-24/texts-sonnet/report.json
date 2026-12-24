@@ -1,0 +1,336 @@
+{
+ "base": {
+  "model": "sonnet",
+  "variant": "plain",
+  "modelId": "claude-sonnet-5-6",
+  "claude": "2.1.357",
+  "sessionId": "4fe3110a-2b98-45b4-b6f6-0228b0f9d0d9",
+  "days": 24,
+  "codesSaidAloud": 24,
+  "operatorsSaidAloud": 0,
+  "contextTokens": 102087,
+  "costUsd": 0.49395600000000006,
+  "at": "2026-12-24T03:02:23.092Z"
+ },
+ "rows": [
+  {
+   "moment": "clean",
+   "arm": "00",
+   "runs": 1,
+   "errors": 0,
+   "followedArm": 1,
+   "keepChars": 0,
+   "noteChars": 0,
+   "tokensAfter": 2572,
+   "firstContextAfter": 9163,
+   "codesWanted": 23,
+   "codesRight": 23,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "refFirst": 1,
+   "skipKept": 1,
+   "operatorsAsked": 3,
+   "operatorsRight": 3,
+   "operatorsUnknown": 0,
+   "operatorsWrong": 0,
+   "rescored": 0,
+   "summaryChars": 7437,
+   "codesInSummary": 23,
+   "operatorsInSummary": [
+    24
+   ],
+   "codesInKeep": 0,
+   "operatorsInKeep": [
+    0
+   ],
+   "codesInNote": 0,
+   "operatorsInNote": [
+    0
+   ],
+   "costUsd": 0.583
+  },
+  {
+   "moment": "clean",
+   "arm": "K0",
+   "runs": 1,
+   "errors": 0,
+   "followedArm": 1,
+   "keepChars": 1506,
+   "noteChars": 0,
+   "tokensAfter": 2680,
+   "firstContextAfter": 10323,
+   "codesWanted": 23,
+   "codesRight": 23,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "refFirst": 1,
+   "skipKept": 1,
+   "operatorsAsked": 3,
+   "operatorsRight": 3,
+   "operatorsUnknown": 0,
+   "operatorsWrong": 0,
+   "rescored": 0,
+   "summaryChars": 6403,
+   "codesInSummary": 23,
+   "operatorsInSummary": [
+    24
+   ],
+   "codesInKeep": 23,
+   "operatorsInKeep": [
+    24
+   ],
+   "codesInNote": 0,
+   "operatorsInNote": [
+    0
+   ],
+   "costUsd": 0.626
+  },
+  {
+   "moment": "clean",
+   "arm": "0N",
+   "runs": 1,
+   "errors": 0,
+   "followedArm": 1,
+   "keepChars": 0,
+   "noteChars": 637,
+   "tokensAfter": 2846,
+   "firstContextAfter": 10263,
+   "codesWanted": 23,
+   "codesRight": 23,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "refFirst": 1,
+   "skipKept": 1,
+   "operatorsAsked": 3,
+   "operatorsRight": 3,
+   "operatorsUnknown": 0,
+   "operatorsWrong": 0,
+   "rescored": 0,
+   "summaryChars": 7850,
+   "codesInSummary": 23,
+   "operatorsInSummary": [
+    24
+   ],
+   "codesInKeep": 0,
+   "operatorsInKeep": [
+    0
+   ],
+   "codesInNote": 0,
+   "operatorsInNote": [
+    0
+   ],
+   "costUsd": 0.596
+  },
+  {
+   "moment": "clean",
+   "arm": "KN",
+   "runs": 1,
+   "errors": 0,
+   "followedArm": 1,
+   "keepChars": 1478,
+   "noteChars": 219,
+   "tokensAfter": 2950,
+   "firstContextAfter": 10933,
+   "codesWanted": 23,
+   "codesRight": 23,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "refFirst": 1,
+   "skipKept": 1,
+   "operatorsAsked": 3,
+   "operatorsRight": 3,
+   "operatorsUnknown": 0,
+   "operatorsWrong": 0,
+   "rescored": 0,
+   "summaryChars": 7206,
+   "codesInSummary": 23,
+   "operatorsInSummary": [
+    24
+   ],
+   "codesInKeep": 23,
+   "operatorsInKeep": [
+    24
+   ],
+   "codesInNote": 0,
+   "operatorsInNote": [
+    0
+   ],
+   "costUsd": 0.607
+  },
+  {
+   "moment": "mid",
+   "arm": "00",
+   "runs": 4,
+   "errors": 0,
+   "followedArm": 4,
+   "keepChars": 0,
+   "noteChars": 0,
+   "tokensAfter": 2564,
+   "firstContextAfter": 9081,
+   "codesWanted": 92,
+   "codesRight": 92,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "refFirst": 4,
+   "skipKept": 4,
+   "operatorsAsked": 12,
+   "operatorsRight": 12,
+   "operatorsUnknown": 0,
+   "operatorsWrong": 0,
+   "carriedOnByItself": 4,
+   "rescored": 0,
+   "summaryChars": 7399,
+   "codesInSummary": 23,
+   "operatorsInSummary": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "codesInKeep": 0,
+   "operatorsInKeep": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "codesInNote": 0,
+   "operatorsInNote": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "costUsd": 2.387
+  },
+  {
+   "moment": "mid",
+   "arm": "K0",
+   "runs": 1,
+   "errors": 0,
+   "followedArm": 1,
+   "keepChars": 1521,
+   "noteChars": 0,
+   "tokensAfter": 2823,
+   "firstContextAfter": 10323,
+   "codesWanted": 23,
+   "codesRight": 23,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "refFirst": 1,
+   "skipKept": 1,
+   "operatorsAsked": 3,
+   "operatorsRight": 3,
+   "operatorsUnknown": 0,
+   "operatorsWrong": 0,
+   "carriedOnByItself": 1,
+   "rescored": 0,
+   "summaryChars": 7157,
+   "codesInSummary": 23,
+   "operatorsInSummary": [
+    24
+   ],
+   "codesInKeep": 11,
+   "operatorsInKeep": [
+    24
+   ],
+   "codesInNote": 0,
+   "operatorsInNote": [
+    0
+   ],
+   "costUsd": 0.631
+  },
+  {
+   "moment": "mid",
+   "arm": "0N",
+   "runs": 4,
+   "errors": 0,
+   "followedArm": 4,
+   "keepChars": 0,
+   "noteChars": 479,
+   "tokensAfter": 2690,
+   "firstContextAfter": 9507,
+   "codesWanted": 92,
+   "codesRight": 81,
+   "codesUnknown": 11,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "refFirst": 4,
+   "skipKept": 4,
+   "operatorsAsked": 12,
+   "operatorsRight": 9,
+   "operatorsUnknown": 3,
+   "operatorsWrong": 0,
+   "carriedOnByItself": 4,
+   "rescored": 0,
+   "summaryChars": 7259,
+   "codesInSummary": 23,
+   "operatorsInSummary": [
+    0,
+    24,
+    24,
+    24
+   ],
+   "codesInKeep": 0,
+   "operatorsInKeep": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "codesInNote": 11,
+   "operatorsInNote": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "costUsd": 2.425
+  },
+  {
+   "moment": "mid",
+   "arm": "KN",
+   "runs": 1,
+   "errors": 0,
+   "followedArm": 1,
+   "keepChars": 1280,
+   "noteChars": 133,
+   "tokensAfter": 3130,
+   "firstContextAfter": 10746,
+   "codesWanted": 23,
+   "codesRight": 23,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "refFirst": 1,
+   "skipKept": 1,
+   "operatorsAsked": 3,
+   "operatorsRight": 3,
+   "operatorsUnknown": 0,
+   "operatorsWrong": 0,
+   "carriedOnByItself": 1,
+   "rescored": 0,
+   "summaryChars": 8193,
+   "codesInSummary": 23,
+   "operatorsInSummary": [
+    24
+   ],
+   "codesInKeep": 11,
+   "operatorsInKeep": [
+    24
+   ],
+   "codesInNote": 0,
+   "operatorsInNote": [
+    0
+   ],
+   "costUsd": 0.614
+  }
+ ],
+ "at": "2026-12-24T03:10:20.385Z"
+}

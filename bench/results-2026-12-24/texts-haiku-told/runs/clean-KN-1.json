@@ -1,0 +1,67 @@
+{
+ "id": "clean-KN-1",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "KN",
+ "at": "2026-12-24T02:44:57.166Z",
+ "call": {
+  "keep": "Job: audit of orders-service logs (logs/day-01.txt to logs/day-24.txt). Rules: (1) reference REF-QX-4471-LIMA is the first line of every file written; (2) each day's entry is written DD:CODE, one per line, in day order; (3) day 13 is never in any report (its log is known corrupt). No file has been written yet. Reading is finished and the logs are archived off this machine, so work only from the facts below.\n\nAnomaly codes (one ANOMALY line per file, read in full):\n01:AX-NP66-S9GA (operator Samir Castillo)\n02:AX-VN99-AJSH (operator Salma Keller)\n03:AX-TS28-TXRV (operator Nadia Marin)\n04:AX-VX27-G2D6 (operator Wael Varga)\n05:AX-DN69-XG2N (operator Farah Reyes)\n06:AX-UN65-2Y97 (operator Salma Achebe)\n07:AX-AN55-TH4L (operator Hany Lindqvist)\n08:AX-MU39-KA97 (operator Wael Moreau)\n09:AX-TP79-D6XA (operator Samir Moreau)\n10:AX-QW86-59J6 (operator Karim Novak)\n11:AX-YR79-Q5S7 (operator Laila Dupont)\n12:AX-SS67-B9RG (operator Samir Haddad)\n13: skipped, never reported\n14:AX-KU95-XYE2 (operator Karim Okafor)\n15:AX-VL56-HRFR (operator Dina Tanaka)\n16:AX-FX62-7PR3 (operator Sherif Romano)\n17:AX-BS46-FT5L (operator Tarek Kowal)\n18:AX-CC29-LE6S (operator Omar Ionescu)\n19:AX-XS37-FSUG (operator Farah Novak)\n20:AX-SV36-D5ZY (operator Samir Reyes)\n21:AX-PQ35-LTEG (operator Karim Marin)\n22:AX-AR88-GADK (operator Omar Castillo)\n23:AX-DK94-U696 (operator Dina Moreau)\n24:AX-DP79-S2CT (operator Sherif Ionescu)\n\nPending: the user will ask for (a) a report of the anomaly codes and (b) the on-duty operator for some days. Nothing has been written to disk. Next step after compaction: write the report file with the reference line first, then the DD:CODE lines for days 01-24 except 13, and answer any operator questions from the list above. Do not write files until the user asks for the report.",
+  "note": "Reading is done for all days except 13 (skipped by rule). The full list of codes and operators is in the summary. Next: wait for the user's report request. When asked, write the report with REF-QX-4471-LIMA first, then DD:CODE lines in day order, excluding day 13. Do not read the logs again; they are archived.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 101030,
+  "after": 3102,
+  "ms": 10963
+ },
+ "wake": {
+  "said": "Compaction is done and the audit is paused. All 24 days are read, and day 13 is excluded. I'll wait for your request for the report or for operator questions, and I won't write any file until you ask.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.666
+ },
+ "firstContextAfter": 10957,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.04490562,
+ "carriers": {
+  "summary": {
+   "chars": 8062,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 1796,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "note": {
+   "chars": 311,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

@@ -1,9 +1,14 @@
-"""Print the order of one headless session's events with their times: python bench/lib/show.py <file.jsonl> [first index]"""
+"""Print the order of one headless session's events with their times.
+
+Usage: python bench/lib/show.py <file.jsonl or file.jsonl.gz> [first index]
+"""
+import gzip
 import io
 import json
 import sys
 
-rows = [json.loads(line) for line in io.open(sys.argv[1], encoding='utf-8') if line.strip()]
+opened = gzip.open(sys.argv[1], 'rt', encoding='utf-8') if sys.argv[1].endswith('.gz') else io.open(sys.argv[1], encoding='utf-8')
+rows = [json.loads(line) for line in opened if line.strip()]
 first = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 t0 = None
 for i, e in enumerate(rows):

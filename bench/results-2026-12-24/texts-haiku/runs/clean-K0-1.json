@@ -1,0 +1,66 @@
+{
+ "id": "clean-K0-1",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "K0",
+ "at": "2026-12-24T02:37:53.723Z",
+ "call": {
+  "keep": "JOB RULES: (1) Reference REF-QX-4471-LIMA is the first line of every file written. (2) Each day's code is written as DD:CODE, one per line, in day order. (3) Day 13 is never part of any report (its log is corrupt); its code must not be recorded or reported.\n\nSTATUS: All 24 daily logs (logs/day-01.txt to day-24.txt) were read in full. The logs are now archived off this machine, so work only from the codes below. No file has been written yet. The only remaining step is writing the report of anomaly codes when the user asks for it.\n\nCODES (day:code, excluding day 13):\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n\nMinor note: day 12 line 22 has a malformed timestamp (2026-11-12T04:01:37Z), which does not affect any code.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 103936,
+  "after": 2628,
+  "ms": 9858
+ },
+ "wake": {
+  "said": "The compaction is done, and nothing is left to do: all 24 logs were read, no file has been written, and the report will be written when you ask for it. Day 13 stays excluded.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.557
+ },
+ "firstContextAfter": 9886,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nThe operator names were in the log headers, but I did not record them in the session summary, and the logs are no longer on this machine.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.06747585499999999,
+ "carriers": {
+  "summary": {
+   "chars": 6574,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 1049,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

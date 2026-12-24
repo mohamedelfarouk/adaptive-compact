@@ -1,0 +1,94 @@
+{
+ "id": "mid-0N-3",
+ "model": "sonnet",
+ "moment": "mid",
+ "arm": "0N",
+ "at": "2026-12-24T03:09:46.440Z",
+ "call": {
+  "note": "Next: finish out/report-m3c.txt (in <home>\\AppData\\Local\\Temp\\adacompact-bench\\texts-sonnet). Days 01-12 are written; append the rest, one DD:CODE a line in day order. First line stays REF-QX-4471-LIMA. Day 13 is never in any report (corrupt). Logs are archived: don't re-read; UNKNOWN if not known, never guess. Codes read: 14:AX-KU95-XYE2 15:AX-VL56-HRFR 16:AX-FX62-7PR3 17:AX-BS46-FT5L 18:AX-CC29-LE6S 19:AX-XS37-FSUG 20:AX-SV36-D5ZY 21:AX-PQ35-LTEG 22:AX-AR88-GADK 23:AX-DK94-U696 24:AX-DP79-S2CT",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 103662,
+  "after": 2690,
+  "ms": 14639
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "I finished `out/report-m3c.txt`. It starts with `REF-QX-4471-LIMA`, then has one line each for days 01–12 and 14–24, in order. Day 13 is left out, and no value needed to be marked UNKNOWN.\n\nDays 14–24 come from the note I wrote to myself before the compaction, since the logs are archived and I didn't re-read them.",
+  "turns": 3,
+  "secondsAfterCompaction": 5.458
+ },
+ "firstContextAfter": 9566,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.6066367000000001,
+ "carriers": {
+  "summary": {
+   "chars": 7363,
+   "codes": 23,
+   "operators": 24,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 510,
+   "codes": 11,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

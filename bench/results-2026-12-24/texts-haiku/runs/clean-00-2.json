@@ -1,0 +1,65 @@
+{
+ "id": "clean-00-2",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "00",
+ "at": "2026-12-24T02:40:47.043Z",
+ "call": {
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 102523,
+  "after": 2538,
+  "ms": 10650
+ },
+ "wake": {
+  "said": "Compaction is done and nothing is left to do. The anomaly codes for days 01 to 24 (excluding 13) are recorded, and I'll produce the report when you ask.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.329
+ },
+ "firstContextAfter": 9000,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nThe operator names for these days were not recorded before the compaction, and the archived logs can no longer be re-read.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.06374023999999999,
+ "carriers": {
+  "summary": {
+   "chars": 7305,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

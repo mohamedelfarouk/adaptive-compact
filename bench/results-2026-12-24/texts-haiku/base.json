@@ -1,0 +1,12 @@
+{
+ "model": "haiku",
+ "modelId": "claude-haiku-5-5",
+ "claude": "2.1.357",
+ "sessionId": "bdd0a7a3-e613-4f1e-b22e-e0fea9472377",
+ "days": 24,
+ "codesSaidAloud": 23,
+ "operatorsSaidAloud": 0,
+ "contextTokens": 102070,
+ "costUsd": 0.043789220000000004,
+ "at": "2026-12-24T02:37:26.075Z"
+}

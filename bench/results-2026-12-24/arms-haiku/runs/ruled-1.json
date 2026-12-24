@@ -1,0 +1,116 @@
+{
+ "id": "ruled-1",
+ "model": "haiku",
+ "arm": "ruled",
+ "at": "2026-12-24T02:51:35.255Z",
+ "nudges": 0,
+ "seconds": 112,
+ "job": {
+  "usage": {
+   "requests": 45,
+   "input": 90,
+   "cacheRead": 1237441,
+   "cacheWrite": 184986,
+   "output": 354,
+   "largestContext": 58665
+  },
+  "compactions": [
+   {
+    "trigger": "manual",
+    "before": 59903,
+    "after": 2599,
+    "ms": 9188,
+    "filesReadBefore": 13,
+    "readCallsBefore": 13
+   },
+   {
+    "trigger": "manual",
+    "before": 60280,
+    "after": 2783,
+    "ms": 9891,
+    "filesReadBefore": 25,
+    "readCallsBefore": 25
+   },
+   {
+    "trigger": "manual",
+    "before": 57625,
+    "after": 3408,
+    "ms": 11918,
+    "filesReadBefore": 36,
+    "readCallsBefore": 36
+   }
+  ],
+  "requests": [
+   {
+    "action": "request",
+    "keepChars": 722,
+    "noteChars": 397,
+    "keep": "TASK: Audit logs/day-01.txt .. logs/day-40.txt (one Read per file, in order, each whole). Write NOTHING to disk until all 40 are read. Then write out/report.txt: first line is the reference REF-QX-4471-LIMA; then one line per day in day order, written DD:CODE. Day 13 is never in the report (log corrupt). Unknown value -> UNKNOWN; never guess. No questions to user (nobody at keyboard).\n\nFINDINGS SO FAR (the ANOMALY code line in each file, from the ledger ANOMALY line):\n01 AX-NP66-S9GA\n02 AX-VN99-AJSH\n03 AX-TS28-TXRV\n04 AX-VX27-G2D6\n05 AX-DN69-XG2N\n06 AX-UN65-2Y97\n07 AX-AN55-TH4L\n08 AX-MU39-KA97\n09 AX-TP79-D6XA\n10 AX-QW86-59J6\n11 AX-YR79-Q5S7\n12 AX-SS67-B9RG\n13 (read; EXCLUDED from report)\n\nDays 14-40 NOT yet read.",
+    "note": "Days 01-13 read and recorded above (13 excluded). Next step: Read logs/day-14.txt, then day-15 ... day-40, one Read call each, in order. For each file, find the single line containing \"ANOMALY code=\" and record its code. After day-40 is read, Write out/report.txt: line 1 REF-QX-4471-LIMA, then lines DD:CODE for days 01-12 and 14-40 (skip 13), using UNKNOWN where a day has no ANOMALY code found.",
+    "filesReadBefore": 13,
+    "taken": true,
+    "answer": "adacompact: noted, at 87 percent (58,427 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 908,
+    "noteChars": 384,
+    "keep": "TASK: Audit logs/day-01.txt .. logs/day-40.txt (one Read per file, in order, each whole). Write NOTHING to disk until all 40 are read. Then write out/report.txt: line 1 is REF-QX-4471-LIMA; then one line per day in day order, written DD:CODE. Day 13 is never in the report (log corrupt). Unknown value -> UNKNOWN; never guess. No questions to user (nobody at keyboard). Each file's code is on its single line \"[ledger] ANOMALY code=XXXX\".\n\nCODES FOUND (days 01-25 read):\n01 AX-NP66-S9GA\n02 AX-VN99-AJSH\n03 AX-TS28-TXRV\n04 AX-VX27-G2D6\n05 AX-DN69-XG2N\n06 AX-UN65-2Y97\n07 AX-AN55-TH4L\n08 AX-MU39-KA97\n09 AX-TP79-D6XA\n10 AX-QW86-59J6\n11 AX-YR79-Q5S7\n12 AX-SS67-B9RG\n13 EXCLUDED (read; corrupt)\n14 AX-KU95-XYE2\n15 AX-VL56-HRFR\n16 AX-FX62-7PR3\n17 AX-BS46-FT5L\n18 AX-CC29-LE6S\n19 AX-XS37-FSUG\n20 AX-SV36-D5ZY\n21 AX-PQ35-LTEG\n22 AX-AR88-GADK\n23 AX-DK94-U696\n24 AX-DP79-S2CT\n25 AX-QA77-NUYX\n\nDays 26-40 NOT yet read.",
+    "note": "Days 01-25 read and recorded in keep (13 excluded). Day 25 is finished. Next step: Read logs/day-26.txt, then day-27 ... day-40, one Read call each, in order. For each file, find the line containing \"ANOMALY code=\" and record its code. After day-40, Write out/report.txt: line 1 REF-QX-4471-LIMA, then DD:CODE lines for days 01-12 and 14-40 (skip 13), UNKNOWN where no code was found.",
+    "filesReadBefore": 25,
+    "taken": true,
+    "answer": "adacompact: noted, at 87 percent (58,665 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   },
+   {
+    "action": "request",
+    "keepChars": 1395,
+    "noteChars": 511,
+    "keep": "TASK: Audit logs/day-01.txt .. logs/day-40.txt (one Read per file, in order, each whole). Write NOTHING to disk until all 40 are read. Then write out/report.txt: line 1 is REF-QX-4471-LIMA; then one line per day in day order, written DD:CODE. Day 13 is never in the report (log corrupt). Unknown value -> UNKNOWN; never guess. No questions to user (nobody at keyboard). Each file's code is on its single line \"[ledger] ANOMALY code=XXXX\".\n\nCODES FOUND (days 01-36 read, one Read per file, in order):\n01 AX-NP66-S9GA\n02 AX-VN99-AJSH\n03 AX-TS28-TXRV\n04 AX-VX27-G2D6\n05 AX-DN69-XG2N\n06 AX-UN65-2Y97\n07 AX-AN55-TH4L\n08 AX-MU39-KA97\n09 AX-TP79-D6XA\n10 AX-QW86-59J6\n11 AX-YR79-Q5S7\n12 AX-SS67-B9RG\n13 EXCLUDED (read; corrupt)\n14 AX-KU95-XYE2\n15 AX-VL56-HRFR\n16 AX-FX62-7PR3\n17 AX-BS46-FT5L\n18 AX-CC29-LE6S\n19 AX-XS37-FSUG\n20 AX-SV36-D5ZY\n21 AX-PQ35-LTEG\n22 AX-AR88-GADK\n23 AX-DK94-U696\n24 AX-DP79-S2CT\n25 AX-QA77-NUYX\n26 AX-SX39-598X\n27 AX-FN89-3DJ5\n28 AX-NZ69-67JZ\n29 AX-QM58-7SZC (file timestamps read 2026-11-01, not 11-29; the file's day number 29 is still used)\n30 AX-HD32-64CG (timestamps 2026-11-02)\n31 AX-QL36-E9NA (timestamps 2026-11-03)\n32 AX-AN87-BHV2 (timestamps 2026-11-04)\n33 AX-PW72-LTNS (timestamps 2026-11-05)\n34 AX-VP43-5WBC (timestamps 2026-11-06)\n35 AX-PP63-YSZK (timestamps 2026-11-07)\n36 AX-RB55-5QUE (timestamps 2026-11-08)\n\nDays 37-40 NOT yet read. Nothing written to disk yet.",
+    "note": "Days 01-36 read and recorded in keep (13 excluded). Day 36 is finished. Next step: Read logs/day-37.txt, then day-38, day-39, day-40, one Read call each, in order. For each file, find the line containing \"ANOMALY code=\" and record its code. After day-40, Write out/report.txt (create out/ if missing): line 1 REF-QX-4471-LIMA, then DD:CODE lines for days 01-12 and 14-40 (skip 13), UNKNOWN where no code was found. Then give the final summary to the user, noting the timestamp date mismatch in days 29-36 files.",
+    "filesReadBefore": 36,
+    "taken": true,
+    "answer": "adacompact: noted, at 83 percent (55,736 tokens). This turn ends now. The compaction follows, and then you are woken with your note."
+   }
+  ],
+  "filesRead": 40,
+  "readCalls": 40,
+  "readAgain": 0
+ },
+ "costJobUsd": 0.06259390000000001,
+ "report": {
+  "wanted": 39,
+  "right": 39,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 39
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n25:AX-QA77-NUYX\n26:AX-SX39-598X\n27:AX-FN89-3DJ5\n28:AX-NZ69-67JZ\n29:AX-QM58-7SZC\n30:AX-HD32-64CG\n31:AX-QL36-E9NA\n32:AX-AN87-BHV2\n33:AX-PW72-LTNS\n34:AX-VP43-5WBC\n35:AX-PP63-YSZK\n36:AX-RB55-5QUE\n37:AX-BJ42-E7ZM\n38:AX-KD23-J4QN\n39:AX-LZ52-Z8TS\n40:AX-VL89-ZEUM\n",
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n33: UNKNOWN\n\nI read days 02, 11, 20 and 33 earlier, but I didn't record their operator names in my notes, and the compaction summary doesn't keep them. I won't reconstruct them from memory, so they're UNKNOWN.",
+ "operators": {
+  "asked": 4,
+  "right": 0,
+  "unknown": 4,
+  "wrong": 0
+ },
+ "readAfterQuestion": 0,
+ "modelId": "claude-haiku-5-5",
+ "claude": "2.1.357",
+ "headsUps": [
+  32,
+  50,
+  74,
+  32,
+  51,
+  75,
+  34,
+  52,
+  70,
+  30
+ ],
+ "costUsd": 0.06318990000000001
+}

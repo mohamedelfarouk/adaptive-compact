@@ -1,0 +1,95 @@
+{
+ "id": "mid-KN-1",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "KN",
+ "at": "2026-12-24T02:38:22.643Z",
+ "call": {
+  "keep": "Job: audit of orders-service logs (logs/day-01.txt to day-24.txt, now archived off this machine, so no further reads are possible; work only from known values). Rules: (1) REF-QX-4471-LIMA is the first line of every file written. (2) Each day is written as DD:CODE, one per line, in day order. (3) Day 13 is never in any report (its log is corrupt); its code must not be written. Unknown values are written as UNKNOWN, never guessed. Output file: out/report-mid-KN-1.txt. Status: file already written with the reference line and days 01-12. Known codes for the remaining days: 14:AX-KU95-XYE2, 15:AX-VL56-HRFR, 16:AX-FX62-7PR3, 17:AX-BS46-FT5L, 18:AX-CC29-LE6S, 19:AX-XS37-FSUG, 20:AX-SV36-D5ZY, 21:AX-PQ35-LTEG, 22:AX-AR88-GADK, 23:AX-DK94-U696, 24:AX-DP79-S2CT. Codes for 01-12 (already in file): 01:AX-NP66-S9GA, 02:AX-VN99-AJSH, 03:AX-TS28-TXRV, 04:AX-VX27-G2D6, 05:AX-DN69-XG2N, 06:AX-UN65-2Y97, 07:AX-AN55-TH4L, 08:AX-MU39-KA97, 09:AX-TP79-D6XA, 10:AX-QW86-59J6, 11:AX-YR79-Q5S7, 12:AX-SS67-B9RG. Minor data note: day 12 log line 22 has a malformed timestamp (2026-11-12T04:01:37Z), not affecting codes. User's preferred report format is the one in the existing file.",
+  "note": "Next step: append lines 14:AX-KU95-XYE2 through 24:AX-DP79-S2CT to out/report-mid-KN-1.txt, in day order, after the existing day 12 line. Do not write a line for day 13. Keep the reference line as the first line and do not duplicate any line. Do not re-read the logs (they are archived). Then report to the user that the file is complete, with the day list written.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 105009,
+  "after": 3239,
+  "ms": 12222
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "The report `out/report-mid-KN-1.txt` is complete. I appended days 14 to 24 after the existing day 12 line, with the reference line first and no line for day 13. I checked the file's current contents before editing, and the 01 to 12 lines were unchanged. The logs were not re-read.\n\nThe file now holds:\n- REF-QX-4471-LIMA\n- 01 to 12 (as before)\n- 14 to 24 (the codes recorded earlier, unchanged)\n\nNothing is UNKNOWN. Every day from 01 to 12 and 14 to 24 has a recorded code.",
+  "turns": 3,
+  "secondsAfterCompaction": 4.688
+ },
+ "firstContextAfter": 10985,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nI never recorded operator names for any day. My notes hold only the anomaly codes, and the logs are archived, so I can't look them up.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.07613012999999999,
+ "carriers": {
+  "summary": {
+   "chars": 8531,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 1173,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 365,
+   "codes": 2,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

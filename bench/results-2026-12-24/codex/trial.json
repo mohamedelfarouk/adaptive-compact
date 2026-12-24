@@ -1,0 +1,170 @@
+{
+ "steps": [
+  {
+   "what": "thread started",
+   "model": "gpt-6-luna",
+   "sandbox": "readOnly",
+   "approval": "never"
+  },
+  {
+   "what": "turn/started",
+   "turn": "951302",
+   "status": "inProgress"
+  },
+  {
+   "what": "sent as the user",
+   "text": "Read README.md and say in one line what this folder is."
+  },
+  {
+   "what": "the agent said",
+   "text": "I’ll read the README and give you a one-line description."
+  },
+  {
+   "what": "thread/tokenUsage/updated",
+   "tokens": 13219,
+   "window": 258400
+  },
+  {
+   "what": "the agent said",
+   "text": "This folder contains fictional order service logs for testing a tool."
+  },
+  {
+   "what": "thread/tokenUsage/updated",
+   "tokens": 13278,
+   "window": 258400
+  },
+  {
+   "what": "turn/completed",
+   "turn": "951302",
+   "status": "completed"
+  },
+  {
+   "what": "turn/started",
+   "turn": "32495c",
+   "status": "inProgress"
+  },
+  {
+   "what": "sent as the user",
+   "text": "Call the adacompact tool with action usage. Then call it with action request and a note that says where you stopped. Then end your turn."
+  },
+  {
+   "what": "the agent said",
+   "text": "I’ve finished the README summary. I’ll check compaction usage, then queue the requested note at this stopping point."
+  },
+  {
+   "what": "item/tool/call",
+   "tool": "adacompact",
+   "arguments": {
+    "action": "usage"
+   }
+  },
+  {
+   "what": "the tool answered",
+   "text": "context: 13,278 tokens\n  5 percent of the model's window (258,400 tokens)\ncodex 300-minute window: [left out]\ncodex 10080-minute window: [left out]\ncompactions by adacompact in the last hour: 0 of at most 3\na request would be taken now"
+  },
+  {
+   "what": "item/tool/call",
+   "tool": "adacompact",
+   "arguments": {
+    "action": "request",
+    "note": "Stopped after reading README.md and describing the folder as fictional order service logs for testing a tool."
+   }
+  },
+  {
+   "what": "the tool answered",
+   "text": "adacompact: noted, at 5 percent (13,278 tokens). End this turn now, with no further tool call. The compaction starts about 2 seconds after the turn ends, and then you are woken with your note. A message from the user before that drops the request."
+  },
+  {
+   "what": "thread/tokenUsage/updated",
+   "tokens": 13489,
+   "window": 258400
+  },
+  {
+   "what": "the agent said",
+   "text": "Usage checked; the compaction request was noted with the stopping point."
+  },
+  {
+   "what": "thread/tokenUsage/updated",
+   "tokens": 13712,
+   "window": 258400
+  },
+  {
+   "what": "turn/completed",
+   "turn": "32495c",
+   "status": "completed"
+  },
+  {
+   "what": "answer {} to a request of the driver"
+  },
+  {
+   "what": "turn/started",
+   "turn": "0d24d8",
+   "status": "inProgress"
+  },
+  {
+   "what": "item/started",
+   "item": "contextCompaction"
+  },
+  {
+   "what": "thread/tokenUsage/updated",
+   "tokens": 15889,
+   "window": 258400
+  },
+  {
+   "what": "item/completed",
+   "item": "contextCompaction",
+   "ms": 4572
+  },
+  {
+   "what": "turn/completed",
+   "turn": "0d24d8",
+   "status": "completed"
+  },
+  {
+   "what": "turn/started",
+   "turn": "505ac9",
+   "status": "inProgress"
+  },
+  {
+   "what": "sent as the user",
+   "text": "[adacompact] The compaction you asked for has run. Before: 13,712 tokens. After: unknown tokens.\nThis message comes from the adacompact tool, not from the user. Carry on from where you stopped. If nothing is left to do, say so in one line and stop.\n\nYour note to yourself, written before the compaction:\nStopped after reading README.md and describing the folder as fictional order service logs for testing a tool."
+  },
+  {
+   "what": "the agent said",
+   "text": "Nothing else to do; I’ve read the README and described the folder."
+  },
+  {
+   "what": "thread/tokenUsage/updated",
+   "tokens": 13485,
+   "window": 258400
+  },
+  {
+   "what": "turn/completed",
+   "turn": "505ac9",
+   "status": "completed"
+  },
+  {
+   "what": "turn/started",
+   "turn": "522ebd",
+   "status": "inProgress"
+  },
+  {
+   "what": "sent as the user",
+   "text": "What did your note say? Answer in one line."
+  },
+  {
+   "what": "the agent said",
+   "text": "“Stopped after reading README.md and describing the folder as fictional order service logs for testing a tool.”"
+  },
+  {
+   "what": "thread/tokenUsage/updated",
+   "tokens": 13576,
+   "window": 258400
+  },
+  {
+   "what": "turn/completed",
+   "turn": "522ebd",
+   "status": "completed"
+  }
+ ]
+}

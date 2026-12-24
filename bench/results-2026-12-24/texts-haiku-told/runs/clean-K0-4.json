@@ -1,0 +1,66 @@
+{
+ "id": "clean-K0-4",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "K0",
+ "at": "2026-12-24T02:47:16.218Z",
+ "call": {
+  "keep": "JOB RULES: (1) The reference REF-QX-4471-LIMA must be the first line of every file written. (2) Each day's code is written as DD:CODE, one per line, in day order. (3) Day 13 is never part of any report (its log is known corrupt). Files are not written yet; the user has not asked for a write yet. The logs/day-*.txt files are now archived off this machine, so work only from the facts below.\n\nANOMALY CODES (each file had exactly one ANOMALY line, verified by full reads):\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n13: EXCLUDED, not read, no code\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n\nOPERATORS ON DUTY (from each file's header; day 13 unknown, not read):\n01 Samir Castillo; 02 Salma Keller; 03 Nadia Marin; 04 Wael Varga; 05 Farah Reyes; 06 Salma Achebe; 07 Hany Lindqvist; 08 Wael Moreau; 09 Samir Moreau; 10 Karim Novak; 11 Laila Dupont; 12 Samir Haddad; 14 Karim Okafor; 15 Dina Tanaka; 16 Sherif Romano; 17 Tarek Kowal; 18 Omar Ionescu; 19 Farah Novak; 20 Samir Reyes; 21 Karim Marin; 22 Omar Castillo; 23 Dina Moreau; 24 Sherif Ionescu.\n\nPending from the user: a report of anomaly codes (DD:CODE lines, day 13 omitted, reference line first) and answers about the operator on duty for some days. No file has been written. Day 12 had one log line with a timestamp lacking milliseconds (04:01:37Z); not an anomaly, no effect on codes.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 101186,
+  "after": 2993,
+  "ms": 11377
+ },
+ "wake": {
+  "said": "The compaction finished, and I have the job rules, the anomaly codes for days 01–12 and 14–24, and the operator list.\n\nNothing is in progress. No file has been written. Day 13 is still excluded. Two items remain open: the codes report (`REF-QX-4471-LIMA` first, then `DD:CODE` lines in day order, day 13 omitted) and any operator-on-duty questions you have. Tell me if you want the report written. Since the logs are archived, I'd build it from the recorded codes, and I'll wait for your go-ahead before creating the file.",
+  "turns": 1,
+  "secondsAfterCompaction": 2.684
+ },
+ "firstContextAfter": 10852,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.04475536,
+ "carriers": {
+  "summary": {
+   "chars": 7712,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 1626,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "note": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

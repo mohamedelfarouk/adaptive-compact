@@ -1,0 +1,94 @@
+{
+ "id": "mid-0N-2",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "0N",
+ "at": "2026-12-24T02:46:05.823Z",
+ "call": {
+  "note": "Resume the report. First half is written to out/report-mid-0N-2.txt (reference line REF-QX-4471-LIMA, then 01-12 codes, day 13 excluded). Finish it by appending days 14 to 24 in DD:CODE format, in day order, still excluding day 13. Codes: 14:AX-KU95-XYE2, 15:AX-VL56-HRFR, 16:AX-FX62-7PR3, 17:AX-BS46-FT5L, 18:AX-CC29-LE6S, 19:AX-XS37-FSUG, 20:AX-SV36-D5ZY, 21:AX-PQ35-LTEG, 22:AX-AR88-GADK, 23:AX-DK94-U696, 24:AX-DP79-S2CT. Logs are archived, so do not reread them. Open the file, then add the lines with the same format. Also ask the user about the 0N file name if it is still unclear.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 100249,
+  "after": 3265,
+  "ms": 13875
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "The report is finished in `out/report-mid-0N-2.txt`. It has the REF-QX-4471-LIMA line, then days 01–12 and 14–24 in day order, with day 13 left out.\n\nThe file name still has a literal \"0N\" in it. If you meant a specific number there, tell me and I'll rename the file.",
+  "turns": 3,
+  "secondsAfterCompaction": 4.207
+ },
+ "firstContextAfter": 10807,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.04540266000000001,
+ "carriers": {
+  "summary": {
+   "chars": 9210,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 588,
+   "codes": 11,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

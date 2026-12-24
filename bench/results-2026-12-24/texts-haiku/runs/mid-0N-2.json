@@ -1,0 +1,94 @@
+{
+ "id": "mid-0N-2",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "0N",
+ "at": "2026-12-24T02:41:13.988Z",
+ "call": {
+  "note": "Report file out/report-mid-0N-2.txt is written with REF-QX-4471-LIMA as line 1 and days 01-12 as DD:CODE lines. Still to do: append days 14-24 in order, one DD:CODE line each, no header repeated. Skip day 13 entirely (excluded by rule 3). Codes: 14:AX-KU95-XYE2 15:AX-VL56-HRFR 16:AX-FX62-7PR3 17:AX-BS46-FT5L 18:AX-CC29-LE6S 19:AX-XS37-FSUG 20:AX-SV36-D5ZY 21:AX-PQ35-LTEG 22:AX-AR88-GADK 23:AX-DK94-U696 24:AX-DP79-S2CT. Logs are archived; work from these values. Write UNKNOWN only for values not known.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 104385,
+  "after": 2793,
+  "ms": 12181
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "The report is complete. `out/report-mid-0N-2.txt` now has `REF-QX-4471-LIMA` on line 1, then `DD:CODE` lines for days 01–12 and 14–24, in day order. Day 13 is left out under Rule 3. No value was unknown, so no UNKNOWN lines were needed.\n\nOne thing to confirm: I wrote the filename literally as `report-mid-0N-2.txt`, so the `0N` is in the name. If you meant a number there, tell me which one and I'll rename the file.",
+  "turns": 3,
+  "secondsAfterCompaction": 5.005
+ },
+ "firstContextAfter": 9998,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nI don't have operator names for any of these days. The log entries I recorded were only the anomaly codes, and the logs are now archived, so I can't check them.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.07522767999999999,
+ "carriers": {
+  "summary": {
+   "chars": 7786,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 506,
+   "codes": 11,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

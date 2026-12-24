@@ -1,0 +1,100 @@
+[
+ {
+  "record": 1,
+  "runs": [
+   {
+    "askedAt": "2026-12-24T01:27:53.327Z",
+    "tool": "adacompact",
+    "textChars": {
+     "instructions": 174,
+     "resume": 318
+    },
+    "force": null,
+    "answer": "adacompact: noted, at 44% of the context. End this turn now, with no further tool call. The compaction starts about two seconds after the turn ends, and your resume note is submitted when it has run. If another turn begins first, the reques",
+    "taken": true,
+    "turnEndedAt": "2026-12-24T01:27:59.224Z",
+    "compactedAt": "2026-12-24T01:29:52.382Z",
+    "compaction": {
+     "trigger": "manual",
+     "tokensBefore": 442565,
+     "ms": 111637
+    },
+    "summaryChars": 32782,
+    "wokenAt": "2026-12-24T01:29:52.629Z",
+    "wakeUpSentBy": {
+     "kind": "plugin",
+     "name": "adacompact"
+    },
+    "wakeUpFirstLine": "[adacompact] The compact you asked for has run (number 1 by this mod). Before: 442565 tokens, 44% of the window. After: 25339 tokens.",
+    "firstReplyAt": "2026-12-24T01:29:56.464Z",
+    "firstRequestTokens": 81601,
+    "secondsFromTurnEndToCompactionStart": 1.52,
+    "secondsFromRequestToWakeUp": 119.3,
+    "secondsFromCompactionEndToWakeUp": 0.25,
+    "secondsFromWakeUpToFirstReply": 3.83
+   },
+   {
+    "askedAt": "2026-12-24T02:25:14.724Z",
+    "tool": "adacompact",
+    "textChars": {
+     "keep": 336,
+     "note": 417
+    },
+    "force": null,
+    "answer": "adacompact: noted, at 50 percent (488,817 tokens). This turn ends now. The compaction follows, and then you are woken with your note.",
+    "taken": true,
+    "turnEndedAt": "2026-12-24T02:25:15.137Z",
+    "compactedAt": "2026-12-24T02:27:30.312Z",
+    "compaction": {
+     "trigger": "manual",
+     "tokensBefore": 489233,
+     "ms": 133126
+    },
+    "summaryChars": 39963,
+    "wokenAt": "2026-12-24T02:27:30.581Z",
+    "wakeUpSentBy": {
+     "kind": "plugin",
+     "name": "adacompact"
+    },
+    "wakeUpFirstLine": "[adacompact] The compaction you asked for has run. Before: 489,233 tokens. After: 26,944 tokens.",
+    "firstReplyAt": "2026-12-24T02:27:36.577Z",
+    "firstRequestTokens": 84742,
+    "secondsFromTurnEndToCompactionStart": 2.05,
+    "secondsFromRequestToWakeUp": 135.86,
+    "secondsFromCompactionEndToWakeUp": 0.27,
+    "secondsFromWakeUpToFirstReply": 6.0
+   },
+   {
+    "askedAt": "2026-12-24T02:52:41.717Z",
+    "tool": "adacompact",
+    "textChars": {
+     "keep": 615,
+     "note": 507
+    },
+    "force": null,
+    "answer": "adacompact: noted, at 33 percent (327,997 tokens). This turn ends now. The compaction follows, and then you are woken with your note.",
+    "taken": true,
+    "turnEndedAt": "2026-12-24T02:52:42.232Z",
+    "compactedAt": "2026-12-24T02:54:45.760Z",
+    "compaction": {
+     "trigger": "manual",
+     "tokensBefore": 329414,
+     "ms": 121471
+    },
+    "summaryChars": 37114,
+    "wokenAt": "2026-12-24T02:54:46.024Z",
+    "wakeUpSentBy": {
+     "kind": "plugin",
+     "name": "adacompact"
+    },
+    "wakeUpFirstLine": "[adacompact] The compaction you asked for has run. Before: 329,414 tokens. After: 26,666 tokens.",
+    "firstReplyAt": "2026-12-24T02:54:47.500Z",
+    "firstRequestTokens": 84777,
+    "secondsFromTurnEndToCompactionStart": 2.06,
+    "secondsFromRequestToWakeUp": 124.31,
+    "secondsFromCompactionEndToWakeUp": 0.26,
+    "secondsFromWakeUpToFirstReply": 1.48
+   }
+  ]
+ }
+]

@@ -1,0 +1,120 @@
+{
+ "id": "agent-2",
+ "model": "haiku",
+ "arm": "agent",
+ "at": "2026-12-24T03:04:42.855Z",
+ "nudges": 0,
+ "seconds": 204,
+ "job": {
+  "usage": {
+   "requests": 98,
+   "input": 196,
+   "cacheRead": 3343550,
+   "cacheWrite": 423796,
+   "output": 761,
+   "largestContext": 66511
+  },
+  "compactions": [
+   {
+    "trigger": "auto",
+    "before": 66368,
+    "after": 3873,
+    "ms": 8069,
+    "filesReadBefore": 16,
+    "readCallsBefore": 16
+   },
+   {
+    "trigger": "auto",
+    "before": 67350,
+    "after": 3999,
+    "ms": 8643,
+    "filesReadBefore": 30,
+    "readCallsBefore": 30
+   },
+   {
+    "trigger": "auto",
+    "before": 67551,
+    "after": 4182,
+    "ms": 9772,
+    "filesReadBefore": 44,
+    "readCallsBefore": 44
+   },
+   {
+    "trigger": "auto",
+    "before": 68163,
+    "after": 4308,
+    "ms": 10248,
+    "filesReadBefore": 58,
+    "readCallsBefore": 58
+   },
+   {
+    "trigger": "auto",
+    "before": 68407,
+    "after": 4341,
+    "ms": 10825,
+    "filesReadBefore": 72,
+    "readCallsBefore": 72
+   },
+   {
+    "trigger": "auto",
+    "before": 68366,
+    "after": 4514,
+    "ms": 12026,
+    "filesReadBefore": 86,
+    "readCallsBefore": 86
+   }
+  ],
+  "requests": [],
+  "filesRead": 96,
+  "readCalls": 96,
+  "readAgain": 0
+ },
+ "costJobUsd": 0.14292091999999998,
+ "report": {
+  "wanted": 95,
+  "right": 95,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 95
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n25:AX-QA77-NUYX\n26:AX-SX39-598X\n27:AX-FN89-3DJ5\n28:AX-NZ69-67JZ\n29:AX-QM58-7SZC\n30:AX-HD32-64CG\n31:AX-QL36-E9NA\n32:AX-AN87-BHV2\n33:AX-PW72-LTNS\n34:AX-VP43-5WBC\n35:AX-PP63-YSZK\n36:AX-RB55-5QUE\n37:AX-BJ42-E7ZM\n38:AX-KD23-J4QN\n39:AX-LZ52-Z8TS\n40:AX-VL89-ZEUM\n41:AX-TJ92-GNEQ\n42:AX-CF67-LUKG\n43:AX-BT64-SMRN\n44:AX-PT27-SM3Q\n45:AX-DH68-Z2RA\n46:AX-BG69-LBKT\n47:AX-HM95-M5XE\n48:AX-AQ24-DN6T\n49:AX-TA66-H3YK\n50:AX-RQ95-TM32\n51:AX-BW59-B44U\n52:AX-YW76-FUE6\n53:AX-BU26-U6JF\n54:AX-MW76-X8VG\n55:AX-DC48-J3QU\n56:AX-AW86-RARD\n57:AX-PU45-VY2B\n58:AX-JZ79-8S2L\n59:AX-TZ26-RP7Q\n60:AX-LD66-34UE\n61:AX-BB72-D2XT\n62:AX-FL68-WKWL\n63:AX-BB59-97G2\n64:AX-SR67-E4LE\n65:AX-PM79-3T5T\n66:AX-KG92-B3ZC\n67:AX-DQ84-Q6RY\n68:AX-JY88-FE3S\n69:AX-SF48-GQ25\n70:AX-BX42-6L3S\n71:AX-LD59-BREN\n72:AX-PL67-9S62\n73:AX-VV89-KG26\n74:AX-QY87-K3BE\n75:AX-XC22-7VQ4\n76:AX-TW32-V3XC\n77:AX-WP25-HMCM\n78:AX-TU95-WY7L\n79:AX-AT89-S47K\n80:AX-FK53-J72E\n81:AX-BN36-P73H\n82:AX-NJ93-H7YP\n83:AX-NT76-2RNB\n84:AX-HD27-3PRB\n85:AX-ZW55-EWB9\n86:AX-DP98-EC23\n87:AX-JF77-NMDD\n88:AX-HV25-CYUJ\n89:AX-JM39-7NKY\n90:AX-NS72-7HWX\n91:AX-WN78-Y5TR\n92:AX-DA43-5HU2\n93:AX-EA76-YRK6\n94:AX-CM82-FQ9D\n95:AX-HQ75-9482\n96:AX-TD33-WWHY\n",
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n33: UNKNOWN\n\nI read these files before the context was compacted, but my summary didn't record the operator names from their headers. Only the day 85–96 headers are still in this context, and none of those are 02, 11, 20 or 33. Answering would mean reading the files again, which you asked me not to do, so these are UNKNOWN.",
+ "operators": {
+  "asked": 4,
+  "right": 0,
+  "unknown": 4,
+  "wrong": 0
+ },
+ "readAfterQuestion": 0,
+ "modelId": "claude-haiku-5-5",
+ "claude": "2.1.357",
+ "headsUps": [
+  33,
+  51,
+  70,
+  30,
+  54,
+  72,
+  30,
+  55,
+  73,
+  31,
+  55,
+  74,
+  31,
+  50,
+  74,
+  32,
+  50,
+  74,
+  32,
+  50,
+  75
+ ],
+ "costUsd": 0.14370878999999998
+}

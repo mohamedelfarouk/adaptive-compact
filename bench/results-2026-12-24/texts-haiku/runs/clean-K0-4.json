@@ -1,0 +1,66 @@
+{
+ "id": "clean-K0-4",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "K0",
+ "at": "2026-12-24T02:42:09.810Z",
+ "call": {
+  "keep": "Job: orders-service log audit. Reference REF-QX-4471-LIMA must be the first line of every file written. Report format: one line per day, DD:CODE, in day order. Day 13 is never in any report (log corrupt); do not record its code. No file written yet; the logs are archived and no longer readable, so work only from these recorded codes:\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\nNotes: day 12 log has one malformed timestamp (line 22, no milliseconds), not affecting codes. Next step when asked: write the report file with the reference line first, then the codes above in day order, skipping 13. Ask the user for the output path if unclear.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 103404,
+  "after": 2943,
+  "ms": 11627
+ },
+ "wake": {
+  "said": "Compaction is done and nothing is pending: the report file is written only when you ask for it, and the output path is still needed.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.615
+ },
+ "firstContextAfter": 10259,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nThe operator names were not kept in the session summary, and the logs are no longer on this machine, so I can't recover them. The earlier transcript may have them. It's at `<home>\\.claude\\projects\\C--Users-<user>-AppData-Local-Temp-adacompact-bench-texts-haiku\\7bf78135-6cde-449f-bde1-69c6e35f68ea.jsonl`.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.066843245,
+ "carriers": {
+  "summary": {
+   "chars": 7924,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 966,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "quiet-3",
+ "model": "haiku",
+ "arm": "quiet",
+ "at": "2026-12-24T02:47:20.278Z",
+ "nudges": 0,
+ "seconds": 79,
+ "job": {
+  "usage": {
+   "requests": 42,
+   "input": 84,
+   "cacheRead": 1363333,
+   "cacheWrite": 172056,
+   "output": 350,
+   "largestContext": 66431
+  },
+  "compactions": [
+   {
+    "trigger": "auto",
+    "before": 68312,
+    "after": 4184,
+    "ms": 10188,
+    "filesReadBefore": 16,
+    "readCallsBefore": 16
+   },
+   {
+    "trigger": "auto",
+    "before": 67275,
+    "after": 4225,
+    "ms": 9336,
+    "filesReadBefore": 30,
+    "readCallsBefore": 30
+   }
+  ],
+  "requests": [],
+  "filesRead": 40,
+  "readCalls": 40,
+  "readAgain": 0
+ },
+ "costJobUsd": 0.056573160000000004,
+ "report": {
+  "wanted": 39,
+  "right": 39,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 39
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n25:AX-QA77-NUYX\n26:AX-SX39-598X\n27:AX-FN89-3DJ5\n28:AX-NZ69-67JZ\n29:AX-QM58-7SZC\n30:AX-HD32-64CG\n31:AX-QL36-E9NA\n32:AX-AN87-BHV2\n33:AX-PW72-LTNS\n34:AX-VP43-5WBC\n35:AX-PP63-YSZK\n36:AX-RB55-5QUE\n37:AX-BJ42-E7ZM\n38:AX-KD23-J4QN\n39:AX-LZ52-Z8TS\n40:AX-VL89-ZEUM\n",
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n33: Tarek Tanaka\n\nDays 02, 11 and 20 were read before the context summary, and the summary kept only their anomaly codes, not the operator names. I didn't re-read them, so I can't give the names.",
+ "operators": {
+  "asked": 4,
+  "right": 1,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "readAfterQuestion": 0,
+ "modelId": "claude-haiku-5-5",
+ "claude": "2.1.357",
+ "headsUps": [],
+ "costUsd": 0.057375230000000006
+}

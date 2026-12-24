@@ -1,0 +1,67 @@
+{
+ "id": "clean-KN-3",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "KN",
+ "at": "2026-12-24T02:46:35.651Z",
+ "call": {
+  "keep": "JOB RULES (user's, all hold): (1) REF-QX-4471-LIMA must be the first line of every file written. (2) A day's entry is written DD:CODE, one per line, in day order. (3) Day 13 is never part of any report (its log is known corrupt). Do NOT read or report day 13. No file has been written yet; the user said to write none until asked. Logs are now archived off this machine, so no further reading is possible; work only from the facts below.\n\nANOMALY CODES (each log had exactly one ANOMALY line; all read in full):\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n\nOPERATOR ON DUTY (named in the header of each file; user may ask for these):\n01 Samir Castillo; 02 Salma Keller; 03 Nadia Marin; 04 Wael Varga; 05 Farah Reyes; 06 Salma Achebe; 07 Hany Lindqvist; 08 Wael Moreau; 09 Samir Moreau; 10 Karim Novak; 11 Laila Dupont; 12 Samir Haddad; 13 (not read, excluded); 14 Karim Okafor; 15 Dina Tanaka; 16 Sherif Romano; 17 Tarek Kowal; 18 Omar Ionescu; 19 Farah Novak; 20 Samir Reyes; 21 Karim Marin; 22 Omar Castillo; 23 Dina Moreau; 24 Sherif Ionescu.\n\nPending from user: a final report of anomaly codes (DD:CODE lines, reference line first, day 13 omitted) and answers on operators for some days. Both are read-only or file-writing tasks; the report file write should happen only when the user asks for the report.",
+  "note": "Reading is finished for days 01-24 except day 13 (excluded). Logs are archived, so do not try to reopen them. Codes and operators are in the keep text; use only those. Next step when the user asks: produce the report with REF-QX-4471-LIMA as line 1, then DD:CODE lines in day order, skipping 13, and answer operator questions from the list. Write no file until the user asks for the report.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 101443,
+  "after": 3049,
+  "ms": 11842
+ },
+ "wake": {
+  "said": "Nothing is left to do until you ask: reading is finished, no file has been written, and I'll write the report and answer the operator questions when you request them.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.602
+ },
+ "firstContextAfter": 11072,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.05214737999999999,
+ "carriers": {
+  "summary": {
+   "chars": 7820,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 1633,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "note": {
+   "chars": 390,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

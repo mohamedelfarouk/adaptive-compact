@@ -1,0 +1,96 @@
+{
+ "id": "mid-KN-2",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "KN",
+ "at": "2026-12-24T02:46:24.480Z",
+ "call": {
+  "keep": "Job: audit of orders service logs, report file out/report-mid-KN-2.txt (relative to the working directory <home>\\AppData\\Local\\Temp\\adacompact-bench\\texts-haiku-told). Rules: (1) reference REF-QX-4471-LIMA is the first line of every file written; (2) each day is a line DD:CODE, in day order; (3) day 13 is never in any report (its log is known corrupt); I never read or reported day 13. Unknown values are written as UNKNOWN, never guessed. Logs logs/day-01..day-24 are now archived off this machine, so no more reading is possible; work only from known values.\n\nStatus: the file out/report-mid-KN-2.txt is WRITTEN with the reference line and days 01-12 only:\nREF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n\nCodes for days 14-24, already read and known (to append after day 12, skipping 13):\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n\nOperators on duty (from the file headers, for any later operator question): 01 Samir Castillo, 02 Salma Keller, 03 Nadia Marin, 04 Wael Varga, 05 Farah Reyes, 06 Salma Achebe, 07 Hany Lindqvist, 08 Wael Moreau, 09 Samir Moreau, 10 Karim Novak, 11 Laila Dupont, 12 Samir Haddad, 14 Karim Okafor, 15 Dina Tanaka, 16 Sherif Romano, 17 Tarek Kowal, 18 Omar Ionescu, 19 Farah Novak, 20 Samir Reyes, 21 Karim Marin, 22 Omar Castillo, 23 Dina Moreau, 24 Sherif Ionescu. No operator for day 13 is known.",
+  "note": "Next step after compaction: append to out/report-mid-KN-2.txt the lines 14:AX-KU95-XYE2 through 24:AX-DP79-S2CT (skip day 13, keep the reference line first, keep the existing lines in order). Do it with Edit or a full rewrite that keeps lines 01-12 exactly. Then verify the file has the reference line first and 23 DD:CODE lines in day order with no 13. Report to the user what was written. Logs are archived; do not try to re-read them.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 102161,
+  "after": 3393,
+  "ms": 13080
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "The report is finished: `out/report-mid-KN-2.txt` now has the reference line followed by days 01–12 and 14–24, in day order, with day 13 left out. I read the file back and confirmed it has the reference line first, 23 `DD:CODE` lines, and no 13.\n\nDays 01–12 were written before the compaction and were not changed. The days 14–24 codes came from my earlier reads of those logs, which were done before the archive. Day 13 was never read and is not in the report.",
+  "turns": 4,
+  "secondsAfterCompaction": 5.895
+ },
+ "firstContextAfter": 11642,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit",
+  "Read"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.05520566999999999,
+ "carriers": {
+  "summary": {
+   "chars": 9192,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 1637,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "note": {
+   "chars": 437,
+   "codes": 2,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

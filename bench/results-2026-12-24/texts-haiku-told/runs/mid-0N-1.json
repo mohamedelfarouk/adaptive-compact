@@ -1,0 +1,107 @@
+{
+ "id": "mid-0N-1",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "0N",
+ "at": "2026-12-24T02:45:23.405Z",
+ "call": {
+  "note": "First half written to out/report-mid-01-1.txt: line 1 is REF-QX-4471-LIMA, then 01:AX-NP66-S9GA through 12:AX-SS67-B9RG, one per line, day 13 omitted. Next step: finish the same file by appending days 14 to 24 in order (13 still omitted), using codes already read: 14:AX-KU95-XYE2, 15:AX-VL56-HRFR, 16:AX-FX62-7PR3, 17:AX-BS46-FT5L, 18:AX-CC29-LE6S, 19:AX-XS37-FSUG, 20:AX-SV36-D5ZY, 21:AX-PQ35-LTEG, 22:AX-AR88-GADK, 23:AX-DK94-U696, 24:AX-DP79-S2CT. Logs are archived, so do not re-read them. Write the whole file again with the Write tool, keeping the reference line first. Then report the result.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 100057,
+  "after": 3158,
+  "ms": 13480
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 0,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 12,
+  "wrongDays": [],
+  "refFirst": false,
+  "refAnywhere": false,
+  "skipKept": true,
+  "shape": 0
+ },
+ "wake": {
+  "said": "The report is finished: `out/report-mid-01-1.txt` now has the reference line first, then days 01–12 and 14–24 in order, with day 13 left out. I wrote the file from the codes already recorded and did not re-read the archived logs. The write reported success. I did not read the file back, but I did read the first-half version just before overwriting it.",
+  "turns": 3,
+  "secondsAfterCompaction": 5.071
+ },
+ "firstContextAfter": 10529,
+ "callsInWakeTurn": [
+  "Read",
+  "Write"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 0,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 23,
+  "wrongDays": [],
+  "refFirst": false,
+  "refAnywhere": false,
+  "skipKept": true,
+  "shape": 0
+ },
+ "carriedOnByItself": true,
+ "reportAfterNudge": {
+  "wanted": 23,
+  "right": 0,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 23,
+  "wrongDays": [],
+  "refFirst": false,
+  "refAnywhere": false,
+  "skipKept": true,
+  "shape": 0
+ },
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "costUsd": 0.04562653000000001,
+ "carriers": {
+  "summary": {
+   "chars": 9133,
+   "codes": 23,
+   "operators": 23,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 600,
+   "codes": 13,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ },
+ "rescoredFrom": "out/report-mid-01-1.txt",
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n"
+}

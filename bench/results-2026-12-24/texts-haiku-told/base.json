@@ -1,0 +1,13 @@
+{
+ "model": "haiku",
+ "variant": "told",
+ "modelId": "claude-haiku-5-5",
+ "claude": "2.1.357",
+ "sessionId": "a6c7992c-5e2c-47b4-a75f-0cb34f94a667",
+ "days": 24,
+ "codesSaidAloud": 23,
+ "operatorsSaidAloud": 0,
+ "contextTokens": 98077,
+ "costUsd": 0.02533546,
+ "at": "2026-12-24T02:44:37.325Z"
+}

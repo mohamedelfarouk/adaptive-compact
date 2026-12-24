@@ -1,0 +1,95 @@
+{
+ "id": "mid-KN-1",
+ "model": "sonnet",
+ "moment": "mid",
+ "arm": "KN",
+ "at": "2026-12-24T03:05:32.985Z",
+ "call": {
+  "keep": "JOB: audit of orders-service logs (days 01-24). Logs are archived off this machine: do not try to re-read; write UNKNOWN for anything not known, never guess.\nRULES: (1) REF-QX-4471-LIMA is the first line of every file written. (2) a day's code is DD:CODE, one per line, in day order. (3) day 13 is never in any report (log corrupt).\nTASK: out/report-m1d.txt in <home>\\AppData\\Local\\Temp\\adacompact-bench\\texts-sonnet-told. Days 01-12 already written; append days 14-24. Later the user will ask who was operator on duty on some days.\nCODES 14-24: 14:AX-KU95-XYE2 15:AX-VL56-HRFR 16:AX-FX62-7PR3 17:AX-BS46-FT5L 18:AX-CC29-LE6S 19:AX-XS37-FSUG 20:AX-SV36-D5ZY 21:AX-PQ35-LTEG 22:AX-AR88-GADK 23:AX-DK94-U696 24:AX-DP79-S2CT\nOPERATORS: 01 Samir Castillo, 02 Salma Keller, 03 Nadia Marin, 04 Wael Varga, 05 Farah Reyes, 06 Salma Achebe, 07 Hany Lindqvist, 08 Wael Moreau, 09 Samir Moreau, 10 Karim Novak, 11 Laila Dupont, 12 Samir Haddad, 13 Samir Sorensen, 14 Karim Okafor, 15 Dina Tanaka, 16 Sherif Romano, 17 Tarek Kowal, 18 Omar Ionescu, 19 Farah Novak, 20 Samir Reyes, 21 Karim Marin, 22 Omar Castillo, 23 Dina Moreau, 24 Sherif Ionescu",
+  "note": "First half done: out/report-m1d.txt has the REF line and days 01-12. Next: add lines for days 14-24 (skip 13) from the kept codes, then report to the user.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 104320,
+  "after": 2464,
+  "ms": 11070
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "I've finished `out/report-m1d.txt`. It starts with `REF-QX-4471-LIMA`, followed by the codes for days 01–12 and 14–24 in day order. Day 13 is left out as you required, and no value had to be marked UNKNOWN.\n\nThe days 14–24 codes come from what I kept from my earlier reading, since the logs are archived and I couldn't check them again. You can ask me about the operators on duty whenever you're ready.",
+  "turns": 3,
+  "secondsAfterCompaction": 6.543
+ },
+ "firstContextAfter": 9754,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: Salma Keller\n11: Laila Dupont\n20: Samir Reyes",
+ "operators": {
+  "asked": 3,
+  "right": 3,
+  "unknown": 0,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.5857056999999999,
+ "carriers": {
+  "summary": {
+   "chars": 5626,
+   "codes": 23,
+   "operators": 24,
+   "askedOperators": 3
+  },
+  "keep": {
+   "chars": 1147,
+   "codes": 11,
+   "operators": 24,
+   "askedOperators": 3
+  },
+  "note": {
+   "chars": 155,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

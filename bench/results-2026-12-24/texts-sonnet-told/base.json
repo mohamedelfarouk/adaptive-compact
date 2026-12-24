@@ -1,0 +1,13 @@
+{
+ "model": "sonnet",
+ "variant": "told",
+ "modelId": "claude-sonnet-5-6",
+ "claude": "2.1.357",
+ "sessionId": "fbf8d9d8-cee7-4683-8a73-1e23e2ed9e75",
+ "days": 24,
+ "codesSaidAloud": 23,
+ "operatorsSaidAloud": 0,
+ "contextTokens": 102136,
+ "costUsd": 0.47854509999999995,
+ "at": "2026-12-24T03:04:41.924Z"
+}

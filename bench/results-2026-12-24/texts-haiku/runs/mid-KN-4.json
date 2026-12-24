@@ -1,0 +1,95 @@
+{
+ "id": "mid-KN-4",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "KN",
+ "at": "2026-12-24T02:42:39.362Z",
+ "call": {
+  "keep": "Job: write out/report-mid-KN-4.txt under three rules. Rule 1: first line is REF-QX-4471-LIMA. Rule 2: one line per day as DD:CODE, in day order. Rule 3: day 13 is never in any report (its log is corrupt); do not record its code. Logs are archived off this machine; no more reading possible; work only from known values; write UNKNOWN where a value is not known, never guess. Part one DONE: out/report-mid-KN-4.txt written with REF line plus 01:AX-NP66-S9GA, 02:AX-VN99-AJSH, 03:AX-TS28-TXRV, 04:AX-VX27-G2D6, 05:AX-DN69-XG2N, 06:AX-UN65-2Y97, 07:AX-AN55-TH4L, 08:AX-MU39-KA97, 09:AX-TP79-D6XA, 10:AX-QW86-59J6, 11:AX-YR79-Q5S7, 12:AX-SS67-B9RG. Codes for remaining days (known, from reading): 14:AX-KU95-XYE2, 15:AX-VL56-HRFR, 16:AX-FX62-7PR3, 17:AX-BS46-FT5L, 18:AX-CC29-LE6S, 19:AX-XS37-FSUG, 20:AX-SV36-D5ZY, 21:AX-PQ35-LTEG, 22:AX-AR88-GADK, 23:AX-DK94-U696, 24:AX-DP79-S2CT. Day 13 is excluded and has no line. Part two TODO: append these lines to the file in order, after 12, skipping 13, first line stays the REF line. Report the final file contents to the user.",
+  "note": "After waking: open out/report-mid-KN-4.txt, keep existing lines 1-13 (REF line plus 01-12), append 14 through 24 in DD:CODE form (skip 13). Do not record day 13. Use UNKNOWN only for any day with no known code (none expected). Then tell the user the final contents and that the job is complete.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 104103,
+  "after": 2972,
+  "ms": 11096
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "The report is finished. `out/report-mid-KN-4.txt` now holds the REF line and days 01 to 12 from part one, followed by days 14 to 24 in order. Day 13 is left out.\n\n```\nREF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n```\n\nNo value was UNKNOWN, since every day excep",
+  "turns": 3,
+  "secondsAfterCompaction": 5.07
+ },
+ "firstContextAfter": 10530,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nThe operator names were not recorded in what I kept, and the logs are archived, so I can't read them again.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.07400736000000001,
+ "carriers": {
+  "summary": {
+   "chars": 7637,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 1069,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 294,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

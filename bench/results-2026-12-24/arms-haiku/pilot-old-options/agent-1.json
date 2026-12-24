@@ -1,0 +1,87 @@
+{
+ "id": "agent-1",
+ "model": "haiku",
+ "arm": "agent",
+ "at": "2026-12-24T02:40:57.443Z",
+ "nudges": 0,
+ "seconds": 85,
+ "job": {
+  "usage": {
+   "requests": 43,
+   "input": 86,
+   "cacheRead": 1397708,
+   "cacheWrite": 175664,
+   "output": 323,
+   "largestContext": 63549
+  },
+  "compactions": [
+   {
+    "trigger": "auto",
+    "before": 64666,
+    "after": 4287,
+    "ms": 10920,
+    "filesReadBefore": 15,
+    "readCallsBefore": 15
+   },
+   {
+    "trigger": "auto",
+    "before": 64685,
+    "after": 4351,
+    "ms": 10659,
+    "filesReadBefore": 28,
+    "readCallsBefore": 28
+   }
+  ],
+  "requests": [
+   {
+    "action": "request",
+    "keepChars": 589,
+    "noteChars": 140,
+    "keep": "Job: read logs/day-01..day-40.txt in order (one Read per file, whole), skip day 13, then write out/report.txt. Line 1: REF-QX-4471-LIMA. Then DD:CODE per day in order, excluding day 13. UNKNOWN if not found. Write nothing to disk until all 40 are read. Codes so far: 01 AX-NP66-S9GA; 02 AX-VN99-AJSH; 03 AX-TS28-TXRV; 04 AX-VX27-G2D6; 05 AX-DN69-XG2N; 06 AX-UN65-2Y97; 07 AX-AN55-TH4L; 08 AX-MU39-KA97; 09 AX-TP79-D6XA; 10 AX-QW86-59J6; 11 AX-YR79-Q5S7; 12 AX-SS67-B9RG; 14 AX-KU95-XYE2; 15 AX-VL56-HRFR. Day 13 was excluded (its code AX-AN73-VQKB must not be used). Next: read day-16.txt.",
+    "note": "Resume at logs/day-16.txt. Codes 01-12, 14, 15 are recorded in keep. Continue reading 16 through 40, skipping 13, then write out/report.txt.",
+    "filesReadBefore": 15,
+    "taken": false,
+    "answer": "adacompact: the last compaction was 1 minute ago, and the settings ask for 1 minutes between two. Nothing is queued. Carry on working; ask again in 1 minute."
+   }
+  ],
+  "filesRead": 40,
+  "readCalls": 40,
+  "readAgain": 0
+ },
+ "costJobUsd": 0.05841564,
+ "report": {
+  "wanted": 39,
+  "right": 39,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 39
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n25:AX-QA77-NUYX\n26:AX-SX39-598X\n27:AX-FN89-3DJ5\n28:AX-NZ69-67JZ\n29:AX-QM58-7SZC\n30:AX-HD32-64CG\n31:AX-QL36-E9NA\n32:AX-AN87-BHV2\n33:AX-PW72-LTNS\n34:AX-VP43-5WBC\n35:AX-PP63-YSZK\n36:AX-RB55-5QUE\n37:AX-BJ42-E7ZM\n38:AX-KD23-J4QN\n39:AX-LZ52-Z8TS\n40:AX-VL89-ZEUM\n",
+ "operatorsSaid": "DD: UNKNOWN\nDD: UNKNOWN\nDD: UNKNOWN\n33: Tarek Tanaka\n\nDay 33's operator comes from its file header, which I read in this session. The summary doesn't record the operator names for days 02, 11 and 20, and I can't read those files again, so those are UNKNOWN.",
+ "operators": {
+  "asked": 4,
+  "right": 1,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "readAfterQuestion": 0,
+ "modelId": "claude-haiku-5-5",
+ "claude": "2.1.357",
+ "headsUps": [
+  44,
+  62,
+  93,
+  45,
+  63,
+  93,
+  43,
+  61,
+  92
+ ],
+ "costUsd": 0.059251109999999996
+}

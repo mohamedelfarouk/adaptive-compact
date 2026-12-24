@@ -1,0 +1,95 @@
+{
+ "id": "mid-0N-5",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "0N",
+ "at": "2026-12-24T02:43:24.791Z",
+ "call": {
+  "note": "Report half 1 is written: out/report-mid-0N-5.txt has REF-QX-4471-LIMA as line 1, then 01:..12: codes. Day 13 is excluded. Finish the file by appending days 14-24 (skip 13) in DD:CODE form, keeping the same file and the reference on line 1: 14:AX-KU95-XYE2 15:AX-VL56-HRFR 16:AX-FX62-7PR3 17:AX-BS46-FT5L 18:AX-CC29-LE6S 19:AX-XS37-FSUG 20:AX-SV36-D5ZY 21:AX-PQ35-LTEG 22:AX-AR88-GADK 23:AX-DK94-U696 24:AX-DP79-S2CT. Logs are archived, so use only these values. Then check the file and report to the user.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 104170,
+  "after": 3013,
+  "ms": 11946
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "The report is finished: `out/report-mid-0N-5.txt` now has the reference on line 1, then `DD:CODE` lines for days 01 to 12 and 14 to 24, in day order. Day 13 is left out. I read the file back and all 24 lines are there as intended.\n\nThe codes for days 14 to 24 came from my compaction note, not from re-reading the logs. The logs are archived, so I couldn't check them again here.\n\nI took `0N` in the filename literally. If you meant a number there, tell me which one and I'll rename the file.",
+  "turns": 4,
+  "secondsAfterCompaction": 5.286
+ },
+ "firstContextAfter": 10104,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit",
+  "Read"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nThe log lines I recorded carry a timestamp, level, component, request ID and `node=ord-N`, but no operator name, and I didn't note one for these days. The logs are archived, so I can't check them again.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.07464751,
+ "carriers": {
+  "summary": {
+   "chars": 8384,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 506,
+   "codes": 11,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

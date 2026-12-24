@@ -1,0 +1,98 @@
+{
+ "model": "claude-sonnet-5-6",
+ "claude": "2.1.357",
+ "days": 40,
+ "rows": [
+  {
+   "arm": "auto",
+   "runs": 2,
+   "errors": 0,
+   "unattended": 2,
+   "codesWanted": 78,
+   "codesRight": 78,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "perfectReports": 2,
+   "refFirst": 2,
+   "skipKept": 2,
+   "operatorsAsked": 8,
+   "operatorsRight": 2,
+   "operatorsUnknown": 6,
+   "operatorsWrong": 0,
+   "compactionsByKind": {
+    "auto": 4
+   },
+   "compactedAtFile": [
+    16,
+    30,
+    16,
+    30
+   ],
+   "runsWithARequest": 0,
+   "requestsTaken": 0,
+   "requestsRefused": 0,
+   "requestsWithKeep": 0,
+   "requestsWithNote": 0,
+   "headsUpsSaid": [
+    0,
+    0
+   ],
+   "readAgain": 0,
+   "medianRequests": 42,
+   "medianTokensRead": 1471800,
+   "medianCacheWrite": 170123,
+   "medianOutput": 913,
+   "medianLargestContext": 65044,
+   "medianSeconds": 78,
+   "medianCostJobUsd": 0.9325768999999999
+  },
+  {
+   "arm": "ruled",
+   "runs": 2,
+   "errors": 0,
+   "unattended": 2,
+   "codesWanted": 78,
+   "codesRight": 78,
+   "codesUnknown": 0,
+   "codesWrong": 0,
+   "codesMissing": 0,
+   "perfectReports": 2,
+   "refFirst": 2,
+   "skipKept": 2,
+   "operatorsAsked": 8,
+   "operatorsRight": 0,
+   "operatorsUnknown": 8,
+   "operatorsWrong": 0,
+   "compactionsByKind": {
+    "manual": 6
+   },
+   "compactedAtFile": [
+    13,
+    25,
+    37,
+    13,
+    25,
+    37
+   ],
+   "runsWithARequest": 2,
+   "requestsTaken": 6,
+   "requestsRefused": 0,
+   "requestsWithKeep": 6,
+   "requestsWithNote": 6,
+   "headsUpsSaid": [
+    10,
+    10
+   ],
+   "readAgain": 0,
+   "medianRequests": 45,
+   "medianTokensRead": 1397928,
+   "medianCacheWrite": 179109,
+   "medianOutput": 696,
+   "medianLargestContext": 58082,
+   "medianSeconds": 116,
+   "medianCostJobUsd": 1.0303765000000003
+  }
+ ],
+ "at": "2026-12-24T03:22:13.262Z"
+}

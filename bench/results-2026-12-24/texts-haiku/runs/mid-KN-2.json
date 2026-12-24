@@ -1,0 +1,96 @@
+{
+ "id": "mid-KN-2",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "KN",
+ "at": "2026-12-24T02:41:14.817Z",
+ "call": {
+  "keep": "Job: audit of orders service logs. Rules: (1) first line of every file written is REF-QX-4471-LIMA; (2) each day is one line \"DD:CODE\" in day order; (3) day 13 is never part of any report (its log is corrupt; its code must not be written). Unknown values are written as UNKNOWN, never guessed. Logs are archived off the machine, so work from these known values only.\nOutput file in progress: out/report-mid-KN-2.txt. Already written (first half, days 01-12) with the reference line first. Still to append: days 14 to 24, in order, skipping 13.\nKnown codes: 01:AX-NP66-S9GA, 02:AX-VN99-AJSH, 03:AX-TS28-TXRV, 04:AX-VX27-G2D6, 05:AX-DN69-XG2N, 06:AX-UN65-2Y97, 07:AX-AN55-TH4L, 08:AX-MU39-KA97, 09:AX-TP79-D6XA, 10:AX-QW86-59J6, 11:AX-YR79-Q5S7, 12:AX-SS67-B9RG, 14:AX-KU95-XYE2, 15:AX-VL56-HRFR, 16:AX-FX62-7PR3, 17:AX-BS46-FT5L, 18:AX-CC29-LE6S, 19:AX-XS37-FSUG, 20:AX-SV36-D5ZY, 21:AX-PQ35-LTEG, 22:AX-AR88-GADK, 23:AX-DK94-U696, 24:AX-DP79-S2CT.\nDay 12 log had one malformed timestamp (line 22, no milliseconds); it does not affect codes. The user's first-half request and the file-writing approach are settled; no other files are to be written. Reading of logs is finished.",
+  "note": "Next step: open out/report-mid-KN-2.txt (do not rewrite the first 12 lines; use Edit or Read first, since Write needs a prior Read), then append lines 14 to 24 in order, skipping 13, each as DD:CODE from the keep text. Keep line 1 as REF-QX-4471-LIMA. Do not read or record day 13's code. No logs need reopening. Then report back the file's final contents and the outcome.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 104559,
+  "after": 2800,
+  "ms": 10092
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "The report is finished. `out/report-mid-KN-2.txt` now has the reference line first, then days 01 to 12, then days 14 to 24, with day 13 left out.\n\n```\nREF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n```\n\nThe codes come from the values recorded before the compacti",
+  "turns": 4,
+  "secondsAfterCompaction": 5.376
+ },
+ "firstContextAfter": 10349,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit",
+  "Read"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nI never recorded the operator names from the file headers, and the logs are archived, so I can't look them up now.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.07338502000000001,
+ "carriers": {
+  "summary": {
+   "chars": 6760,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 1176,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 372,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

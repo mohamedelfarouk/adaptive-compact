@@ -1,0 +1,94 @@
+{
+ "id": "mid-0N-1",
+ "model": "sonnet",
+ "moment": "mid",
+ "arm": "0N",
+ "at": "2026-12-24T03:03:16.762Z",
+ "call": {
+  "note": "Report job: out/report-m1c.txt (in the working directory) is half done: it holds the reference line and days 01-12. Next step: finish it with days 14-24 (day 13 is never included), one DD:CODE line per day in day order, keeping the first line. Logs are archived, so work only from what you know; write UNKNOWN for any value you don't know, never guess.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 103870,
+  "after": 2503,
+  "ms": 12896
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "I finished `out/report-m1c.txt`, but days 14–24 are all marked `UNKNOWN`. The file has the reference line, the codes for days 01–12, and no line for day 13.\n\nI read those later logs earlier, but their codes didn't carry through the compaction, and my note to myself didn't record them. You said the logs are archived and not to guess, so I didn't fill them in.\n\nTo recover them, you could:\n- **Restore the logs:** bring back `day-14.txt` to `day-24.txt` and I'll read them again.\n- **Use the chat history:** I reported each day's code when I read it, so you can copy them from your scrollback or let ",
+  "turns": 3,
+  "secondsAfterCompaction": 7.803
+ },
+ "firstContextAfter": 8851,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 12,
+  "unknown": 11,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 12,
+  "unknown": 11,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:UNKNOWN\n15:UNKNOWN\n16:UNKNOWN\n17:UNKNOWN\n18:UNKNOWN\n19:UNKNOWN\n20:UNKNOWN\n21:UNKNOWN\n22:UNKNOWN\n23:UNKNOWN\n24:UNKNOWN\n",
+ "costUsd": 0.6075950000000002,
+ "carriers": {
+  "summary": {
+   "chars": 6782,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 352,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

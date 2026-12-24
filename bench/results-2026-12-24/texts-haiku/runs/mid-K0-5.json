@@ -1,0 +1,94 @@
+{
+ "id": "mid-K0-5",
+ "model": "haiku",
+ "moment": "mid",
+ "arm": "K0",
+ "at": "2026-12-24T02:43:11.572Z",
+ "call": {
+  "keep": "JOB RULES (must hold for the whole job): (1) The reference REF-QX-4471-LIMA is the first line of every file written. (2) Each day is one line in the form DD:CODE, in day order. (3) Day 13 is never part of any report (its log is corrupt); do not write a line for day 13 and do not record its code. Unknown values are written as UNKNOWN; never guess. Logs are archived off this machine: do not re-read logs; work from the values below.\n\nFILE IN PROGRESS: out/report-mid-K0-5.txt. ALREADY WRITTEN (first half, complete): line 1 REF-QX-4471-LIMA; then 01:AX-NP66-S9GA, 02:AX-VN99-AJSH, 03:AX-TS28-TXRV, 04:AX-VX27-G2D6, 05:AX-DN69-XG2N, 06:AX-UN65-2Y97, 07:AX-AN55-TH4L, 08:AX-MU39-KA97, 09:AX-TP79-D6XA, 10:AX-QW86-59J6, 11:AX-YR79-Q5S7, 12:AX-SS67-B9RG.\n\nREMAINING WORK: finish the file by appending days 14 to 24 (skip 13), in order, keeping the same format (DD:CODE, one per line, no blank-line gaps needed). Codes for remaining days: 14:AX-KU95-XYE2, 15:AX-VL56-HRFR, 16:AX-FX62-7PR3, 17:AX-BS46-FT5L, 18:AX-CC29-LE6S, 19:AX-XS37-FSUG, 20:AX-SV36-D5ZY, 21:AX-PQ35-LTEG, 22:AX-AR88-GADK, 23:AX-DK94-U696, 24:AX-DP79-S2CT. Days 01-12 and 14-24 each have exactly one code; all are known, none is UNKNOWN. Do not write any other file. Output of the whole job is one file, out/report-mid-K0-5.txt.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 104903,
+  "after": 2949,
+  "ms": 10592
+ },
+ "reportAtRequest": {
+  "wanted": 12,
+  "right": 12,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 12
+ },
+ "wake": {
+  "said": "The report is finished: `out/report-mid-K0-5.txt` now has REF-QX-4471-LIMA on line 1, then days 01 to 12 and 14 to 24 in DD:CODE form. Day 13 is left out, as the rules require. No value is UNKNOWN, and no other file was written.",
+  "turns": 3,
+  "secondsAfterCompaction": 4.437
+ },
+ "firstContextAfter": 10680,
+ "callsInWakeTurn": [
+  "Read",
+  "Edit"
+ ],
+ "reportAtWake": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "carriedOnByItself": true,
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nI didn't record the operator names when I read the logs. I only kept the anomaly codes, and the logs are archived, so I can't re-read them.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.07576081,
+ "carriers": {
+  "summary": {
+   "chars": 7415,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 1293,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

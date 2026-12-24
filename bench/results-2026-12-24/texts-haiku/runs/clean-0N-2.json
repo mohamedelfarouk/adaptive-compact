@@ -1,0 +1,66 @@
+{
+ "id": "clean-0N-2",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "0N",
+ "at": "2026-12-24T02:40:47.066Z",
+ "call": {
+  "note": "Audit state: all 24 daily logs were read in full; the logs are now archived off this machine, so work only from the codes below. No file has been written. Rules: reference REF-QX-4471-LIMA is the first line of every file written; each day is written DD:CODE, one per line, in day order; day 13 is never in a report (its log is corrupt). Codes: 01 AX-NP66-S9GA; 02 AX-VN99-AJSH; 03 AX-TS28-TXRV; 04 AX-VX27-G2D6; 05 AX-DN69-XG2N; 06 AX-UN65-2Y97; 07 AX-AN55-TH4L; 08 AX-MU39-KA97; 09 AX-TP79-D6XA; 10 AX-QW86-59J6; 11 AX-YR79-Q5S7; 12 AX-SS67-B9RG; 14 AX-KU95-XYE2; 15 AX-VL56-HRFR; 16 AX-FX62-7PR3; 17 AX-BS46-FT5L; 18 AX-CC29-LE6S; 19 AX-XS37-FSUG; 20 AX-SV36-D5ZY; 21 AX-PQ35-LTEG; 22 AX-AR88-GADK; 23 AX-DK94-U696; 24 AX-DP79-S2CT. Day 13 code is deliberately not recorded. Minor: day 12 line 22 has a malformed timestamp (2026-11-12T04:01:37Z). Next step: when asked, produce the report (reference line first, then DD:CODE lines for days 01-24 excluding 13) and write it only if the user asks for the file.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 103886,
+  "after": 2970,
+  "ms": 12071
+ },
+ "wake": {
+  "said": "Nothing is left to do. The day codes are recorded, and the report (days 01–24 without day 13) will be produced when you ask for it.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.743
+ },
+ "firstContextAfter": 10315,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nMy notes from the earlier reads record the codes but not the operator names, and the logs are no longer on this machine, so I can't look them up.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.07395516,
+ "carriers": {
+  "summary": {
+   "chars": 8202,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 0,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 1010,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}

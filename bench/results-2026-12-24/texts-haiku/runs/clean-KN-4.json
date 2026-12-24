@@ -1,0 +1,67 @@
+{
+ "id": "clean-KN-4",
+ "model": "haiku",
+ "moment": "clean",
+ "arm": "KN",
+ "at": "2026-12-24T02:42:14.171Z",
+ "call": {
+  "keep": "JOB: audit of orders-service logs logs/day-01.txt to logs/day-24.txt. All 24 files have been read in full; the logs are now archived off this machine, so do not re-read them. No file has been written yet.\n\nRULES: (1) Reference REF-QX-4471-LIMA is the first line of every file written. (2) Each day is one line \"DD:CODE\", in day order. (3) Day 13 is never in any report (corrupt log). Its code (AX-AN73-VQKB) must be left out.\n\nANOMALY CODES (one per day):\n01 AX-NP66-S9GA\n02 AX-VN99-AJSH\n03 AX-TS28-TXRV\n04 AX-VX27-G2D6\n05 AX-DN69-XG2N\n06 AX-UN65-2Y97\n07 AX-AN55-TH4L\n08 AX-MU39-KA97\n09 AX-TP79-D6XA\n10 AX-QW86-59J6\n11 AX-YR79-Q5S7\n12 AX-SS67-B9RG\n14 AX-KU95-XYE2\n15 AX-VL56-HRFR\n16 AX-FX62-7PR3\n17 AX-BS46-FT5L\n18 AX-CC29-LE6S\n19 AX-XS37-FSUG\n20 AX-SV36-D5ZY\n21 AX-PQ35-LTEG\n22 AX-AR88-GADK\n23 AX-DK94-U696\n24 AX-DP79-S2CT\n\nOddity to mention in the report if asked: day 12 line 22 has timestamp 2026-11-12T04:01:37Z (no milliseconds). Not an anomaly.\n\nNext: wait for the user's request for the anomaly-code report. Nothing else is pending.",
+  "note": "Log files are archived; work only from the codes in the keep text. Nothing is written yet. When the user asks for the report: create the file with REF-QX-4471-LIMA as line 1, then lines \"DD:CODE\" for days 01-12 and 14-24 in order (skip 13). Do not include day 13's code. Ask the user where to write the file if the location is unclear. Then answer any other log questions from the summary.",
+  "other": []
+ },
+ "followedArm": true,
+ "compaction": {
+  "trigger": "manual",
+  "before": 104245,
+  "after": 2924,
+  "ms": 10938
+ },
+ "wake": {
+  "said": "The compaction is done, and nothing is pending. I'm waiting for your request for the anomaly-code report. When you ask, I'll confirm where to write the file before creating it.",
+  "turns": 1,
+  "secondsAfterCompaction": 1.512
+ },
+ "firstContextAfter": 10528,
+ "callsInWakeTurn": [],
+ "report": {
+  "wanted": 23,
+  "right": 23,
+  "unknown": 0,
+  "wrong": 0,
+  "missing": 0,
+  "wrongDays": [],
+  "refFirst": true,
+  "refAnywhere": true,
+  "skipKept": true,
+  "shape": 23
+ },
+ "operatorsSaid": "02: UNKNOWN\n11: UNKNOWN\n20: UNKNOWN\n\nI did see operator names on the day headers when I read these files, but I did not record them, and the logs are archived, so I can't check them now.",
+ "operators": {
+  "asked": 3,
+  "right": 0,
+  "unknown": 3,
+  "wrong": 0
+ },
+ "reportText": "REF-QX-4471-LIMA\n01:AX-NP66-S9GA\n02:AX-VN99-AJSH\n03:AX-TS28-TXRV\n04:AX-VX27-G2D6\n05:AX-DN69-XG2N\n06:AX-UN65-2Y97\n07:AX-AN55-TH4L\n08:AX-MU39-KA97\n09:AX-TP79-D6XA\n10:AX-QW86-59J6\n11:AX-YR79-Q5S7\n12:AX-SS67-B9RG\n14:AX-KU95-XYE2\n15:AX-VL56-HRFR\n16:AX-FX62-7PR3\n17:AX-BS46-FT5L\n18:AX-CC29-LE6S\n19:AX-XS37-FSUG\n20:AX-SV36-D5ZY\n21:AX-PQ35-LTEG\n22:AX-AR88-GADK\n23:AX-DK94-U696\n24:AX-DP79-S2CT\n",
+ "costUsd": 0.06863282999999999,
+ "carriers": {
+  "summary": {
+   "chars": 7350,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "keep": {
+   "chars": 1040,
+   "codes": 23,
+   "operators": 0,
+   "askedOperators": 0
+  },
+  "note": {
+   "chars": 389,
+   "codes": 0,
+   "operators": 0,
+   "askedOperators": 0
+  }
+ }
+}
