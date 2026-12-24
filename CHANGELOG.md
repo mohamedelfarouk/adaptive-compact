@@ -25,6 +25,10 @@ program, with a protocol in words beside it (`docs/PROTOCOL.md`) and one thin ad
   because Claude Code refuses the add-on's direct compaction call there.
 - **Where the session compacts by itself is read where it is used:** before each answer of the tool, at every
   reading in a session's first two minutes, and once a minute after that. Claude Code settles that point some seconds into a session.
+- **A temporary Codex conversation is named as one.** Codex keeps no record of such a conversation and hands it
+  to no second client. The tool said that the server could not be reached and to ask again later; it now says
+  that it cannot follow this conversation. Found on 24 December 2026, when Codex itself was asked to test the
+  plugin.
 - **Codex.** The same plugin folder installs in the Codex CLI (`codex plugin add adacompact@adacompact`). There the
   tool is a small program that Codex starts; at the agent's first call it joins that session on Codex's background
   server as a second client and runs the same core. It never answers a question put to the person, and it lets go

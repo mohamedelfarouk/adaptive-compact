@@ -39,6 +39,11 @@ const callerOf = (params) => {
 exports.callerOf = callerOf;
 class NotHere extends Error {
 }
+/** A conversation Codex keeps no record of on disk (a temporary one): the server cannot hand it to a second client. */
+class NotSaved extends Error {
+}
+/** What Codex 0.180 answers when a second client asks to join a conversation that has no record. */
+const hasNoRecord = (error) => /no rollout found/i.test(short(error));
 const createServer = (options) => {
     const log = options.log ?? (() => undefined);
     const after = options.after ?? ((ms, run) => void setTimeout(run, ms));
@@ -109,7 +114,7 @@ const createServer = (options) => {
             if (status === 'active' && released.has(threadId)) {
                 // A session this program let go of goes on: it is joined again, as at its first call.
                 void joinedTo(threadId).then(() => log(`${texts_1.NAME}: session ${threadId} goes on, so the tool joined it again`), (error) => {
-                    if (!(error instanceof NotHere))
+                    if (!(error instanceof NotHere) && !(error instanceof NotSaved))
                         log(`${texts_1.NAME}: ${short(error)}`);
                 });
                 return;
@@ -210,7 +215,7 @@ const createServer = (options) => {
         }
         catch (error) {
             ready.delete(threadId);
-            throw error;
+            throw hasNoRecord(error) ? new NotSaved() : error;
         }
         return joined;
     };
@@ -238,9 +243,12 @@ const createServer = (options) => {
             joined = await joinedTo(threadId);
         }
         catch (error) {
-            if (!(error instanceof NotHere))
-                log(`${texts_1.NAME}: ${short(error)}`);
-            return reply(false, error instanceof NotHere ? words_1.words.notHere : words_1.words.noServer(short(error)));
+            if (error instanceof NotHere)
+                return reply(false, words_1.words.notHere);
+            if (error instanceof NotSaved)
+                return reply(false, words_1.words.notSaved);
+            log(`${texts_1.NAME}: ${short(error)}`);
+            return reply(false, words_1.words.noServer(short(error)));
         }
         let input = params.arguments;
         if (typeof input === 'string') {

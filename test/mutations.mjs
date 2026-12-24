@@ -75,6 +75,7 @@ const CORE_FAULTS = [
 const SERVER_FAULTS = [
   ['Codex: a call that names no conversation is not refused at once', "    const { threadId, turnId } = callerOf(params)\n    if (threadId === undefined) return reply(false, words.noThread)\n", "    const { threadId = '', turnId } = callerOf(params)\n"],
   ['Codex: a thread the reached server does not hold is joined', '    if (!(await isLoaded(made, threadId))) throw new NotHere()\n', ''],
+  ['Codex: a conversation with no record is answered as a server that cannot be reached', '      throw hasNoRecord(error) ? new NotSaved() : error\n', '      throw error\n'],
   ['Codex: an approval question is answered by the tool', '    made.peer.onRequest(() => new Promise<never>(() => undefined))\n', "    made.peer.onRequest(async () => ({ decision: 'accept' }))\n"],
   ['Codex: a helper agent may ask', "      joined.isSubagent = typeof thread.parentThreadId === 'string'\n", ''],
   ['Codex: the tool is listed although everything is switched off', 'return { tools: isOff ? [] : [mcpTool(settings)] }', 'return { tools: [mcpTool(settings)] }'],

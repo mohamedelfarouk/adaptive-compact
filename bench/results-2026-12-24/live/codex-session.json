@@ -1,0 +1,24 @@
+{
+ "host": "codex",
+ "compactionsAfterARequest": 1,
+ "runs": [
+  {
+   "askedAt": "2026-12-24T20:34:43.830Z",
+   "answer": "adacompact: noted, at 46 percent (120,852 tokens). End this turn now, with no further tool call. The compaction starts about 2 seconds after the turn ends, and then you are woken with your note. A message from the user before that drops the request.",
+   "window": 258400,
+   "tokensBefore": 121591,
+   "turnEndedAt": "2026-12-24T20:34:49.599Z",
+   "compactionStartedAt": "2026-12-24T20:34:52.572Z",
+   "compactedAt": "2026-12-24T20:35:43.749Z",
+   "contextWindowNumber": 13,
+   "tokensAfterByHost": 30873,
+   "wokenAt": "2026-12-24T20:35:46.892Z",
+   "firstRequestAfterCompactionTokens": 25601,
+   "turnAfterWakeUpEndedAt": "2026-12-24T20:36:58.162Z",
+   "secondsFromTurnEndToCompactionStart": 2.97,
+   "compactionSeconds": 51.18,
+   "secondsFromCompactionEndToWakeUp": 3.14,
+   "secondsOfWorkInTheTurnAfterTheWakeUp": 71.27
+  }
+ ]
+}

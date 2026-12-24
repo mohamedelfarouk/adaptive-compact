@@ -74,6 +74,8 @@ codex plugin marketplace add mohamedelfarouk/adaptive-compact
 codex plugin add adacompact@adacompact
 ```
 
+A conversation that was open while you installed does not get the tool. Exit it, give Codex about a minute to unload it, and resume it (`codex resume <id>`). A new conversation has the tool at once.
+
 **One sentence for your project's instructions** (`CLAUDE.md`, `AGENTS.md`). Without it agents seldom ask. In general words (the exact sentence that was measured is in `docs/EVIDENCE.md`):
 
 > When the adacompact tool tells you that the session will soon compact by itself, finish the step in hand, write your state down, then ask adacompact for a compaction, with what you hold in mind in "keep" and your next step in "note". You are woken afterwards and carry on.
@@ -120,9 +122,9 @@ After three requests in a row that did not run, the tool closes for an hour. Tha
 
 ## On Codex
 
-The rules are the same. Three things differ. Codex's compaction takes no instructions, so there is no `keep` text and the `note` carries what must survive. The answer to a tool call cannot end a turn there, so the tool tells the agent to end it. And the tool is a small Node program that Codex starts: at the agent's first call it joins your session on Codex's own background server, as a second client beside your screen. It never answers a question Codex puts to you, and it lets go of a session that has been quiet for two minutes.
+The rules are the same. Three things differ. Codex's compaction takes no instructions, so there is no `keep` text and the `note` carries what must survive. The answer to a tool call cannot end a turn there, so the tool tells the agent to end it. And the tool is a small Node program that Codex starts: at the agent's first call it joins your session on Codex's own background server, as a second client beside your screen. It never answers a question Codex puts to you, and it lets go of a session that has been quiet for two minutes. It does not work in a temporary conversation: Codex keeps no record of one, so no second client can join it, and the tool says so.
 
-It was run live on 24 December 2026 with Codex CLI 0.177.4. Codex installed the plugin from this repository and started its tool; the agent asked, the session was compacted a few seconds after the turn ended, and the agent was woken with its note; a message typed in between stopped the request; a question Codex put to the person was left to the person. What it has not had: daily use, a long conversation, and a person at Codex's own screen (a client of Codex's server stood in the person's place).
+It was run live on 24 December 2026, with Codex CLI 0.177.4 and 0.180.0. In throwaway sessions Codex installed the plugin from this repository and started its tool; the agent asked, the session was compacted a few seconds after the turn ended, and the agent was woken with its note; a message typed in between stopped the request; a question Codex put to the person was left to the person. The same evening it compacted a real conversation of mine, eleven days old, from Codex's own screen: asked at 46 percent of the window, compacted in 51 seconds, woken, and the agent went on with its note. What it has not had is daily use.
 
 The details, and a small driver for scripts that run Codex with nobody at a screen, are in [`adapters/codex/README.md`](adapters/codex/README.md).
 

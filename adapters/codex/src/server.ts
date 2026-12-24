@@ -96,6 +96,12 @@ export const callerOf = (params: Record<string, unknown>): { threadId?: string; 
 
 class NotHere extends Error {}
 
+/** A conversation Codex keeps no record of on disk (a temporary one): the server cannot hand it to a second client. */
+class NotSaved extends Error {}
+
+/** What Codex 0.180 answers when a second client asks to join a conversation that has no record. */
+const hasNoRecord = (error: unknown): boolean => /no rollout found/i.test(short(error))
+
 /** A thread this program follows. `rest` counts the looks at it, so that an old timer knows it is old. */
 type Joined = { readonly follower: Follower; isSubagent: boolean; rest: number }
 
@@ -170,7 +176,7 @@ export const createServer = (options: ServerOptions): Server => {
         void joinedTo(threadId).then(
           () => log(`${NAME}: session ${threadId} goes on, so the tool joined it again`),
           (error: unknown) => {
-            if (!(error instanceof NotHere)) log(`${NAME}: ${short(error)}`)
+            if (!(error instanceof NotHere) && !(error instanceof NotSaved)) log(`${NAME}: ${short(error)}`)
           },
         )
         return
@@ -261,7 +267,7 @@ export const createServer = (options: ServerOptions): Server => {
       }
     } catch (error) {
       ready.delete(threadId)
-      throw error
+      throw hasNoRecord(error) ? new NotSaved() : error
     }
     return joined
   }
@@ -286,8 +292,10 @@ export const createServer = (options: ServerOptions): Server => {
     try {
       joined = await joinedTo(threadId)
     } catch (error) {
-      if (!(error instanceof NotHere)) log(`${NAME}: ${short(error)}`)
-      return reply(false, error instanceof NotHere ? words.notHere : words.noServer(short(error)))
+      if (error instanceof NotHere) return reply(false, words.notHere)
+      if (error instanceof NotSaved) return reply(false, words.notSaved)
+      log(`${NAME}: ${short(error)}`)
+      return reply(false, words.noServer(short(error)))
     }
     let input = params.arguments
     if (typeof input === 'string') {

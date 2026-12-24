@@ -122,6 +122,19 @@ test('a session the server reached does not hold is never joined', async () => {
   assert.equal(made.plugin.follower(THREAD), undefined)
 })
 
+test('a conversation Codex keeps no record of is said plainly, and is not followed', async () => {
+  const made = plugged()
+  // What Codex 0.180 answered a second client in a temporary conversation (seen on 24 December 2026).
+  made.server.answers['thread/resume'] = params => ({ error: { code: -32600, message: `no rollout found for thread id ${String(params.threadId)}` } })
+  const out = said(await made.codex.call({ action: 'request', note: NOTE }))
+  assert.deepEqual(out, { text: words.notSaved, isError: true })
+  assert.equal(made.server.sent('thread/compact/start').length, 0)
+  assert.equal(made.plugin.follower(THREAD), undefined)
+  // Another failure of the same step is still said as it is.
+  made.server.answers['thread/resume'] = () => ({ error: { code: -32603, message: 'the server is closing' } })
+  assert.match(said(await made.codex.call({ action: 'usage' })).text, /could not reach the Codex background server \(.*the server is closing/)
+})
+
 test('the list of held threads is read page by page', async () => {
   const made = plugged()
   made.server.answers['thread/loaded/list'] = params =>

@@ -28,6 +28,10 @@ export const words = {
     `${NAME}: this session does not run on the Codex background server this tool can reach, so the tool can neither follow nor ` +
     'compact it. A one-shot "codex exec" run and a session started with --no-daemon are such sessions. Carry on working without it.',
 
+  notSaved:
+    `${NAME}: Codex keeps no record of this conversation on disk (it is a temporary one), so the tool can neither follow nor ` +
+    'compact it. Carry on working without it.',
+
   noServer: (why: string): string =>
     `${NAME}: the tool could not reach the Codex background server (${why}). Nothing is queued; carry on working and ask again later.`,
 

@@ -20,6 +20,8 @@ exports.words = {
         'It is built for Codex CLI 0.177 or later. Carry on working without it.',
     notHere: `${texts_1.NAME}: this session does not run on the Codex background server this tool can reach, so the tool can neither follow nor ` +
         'compact it. A one-shot "codex exec" run and a session started with --no-daemon are such sessions. Carry on working without it.',
+    notSaved: `${texts_1.NAME}: Codex keeps no record of this conversation on disk (it is a temporary one), so the tool can neither follow nor ` +
+        'compact it. Carry on working without it.',
     noServer: (why) => `${texts_1.NAME}: the tool could not reach the Codex background server (${why}). Nothing is queued; carry on working and ask again later.`,
     failed: `${texts_1.NAME}: the tool failed on its own error. Nothing is queued; carry on working.`,
 };
