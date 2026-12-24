@@ -77,6 +77,8 @@ export type Setup = {
   readonly tuning: Tuning
   /** The host can end the turn from the tool's own answer. */
   readonly endsTurn: boolean
+  /** The host's compaction takes a text of what the summary must keep. Where it cannot, a request with "keep" is refused. */
+  readonly takesKeep: boolean
 }
 
 /** Who sent a message: a person (or the program driving the session), something else, or this tool. */
@@ -229,6 +231,7 @@ export type ReplyCode =
   | 'unknown-field'
   | 'bad-text'
   | 'too-long'
+  | 'no-keep'
   | 'busy'
   | 'closed'
   | 'too-many'

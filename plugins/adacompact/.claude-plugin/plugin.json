@@ -60,6 +60,18 @@
       "description": "The least time since the last compaction of any kind before the agent may ask again.",
       "default": 20
     },
+    "minPercent": {
+      "type": "number",
+      "title": "Too early below (percent)",
+      "description": "A request is refused as too early while the context is under this share of the size where the session compacts by itself.",
+      "default": 20
+    },
+    "minSavingTokens": {
+      "type": "number",
+      "title": "Smallest gain worth a compaction (tokens)",
+      "description": "A request is refused, and no line is said, while a compaction would free fewer tokens than this.",
+      "default": 40000
+    },
     "keepMaxChars": {
       "type": "number",
       "title": "Longest keep text (characters)",

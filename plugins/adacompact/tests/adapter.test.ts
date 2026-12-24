@@ -15,6 +15,8 @@ const call = (input: Record<string, unknown>) => ({ tool: TOOL, ...input }) as n
 
 type World = {
   tokens: number | undefined
+  /** Where the session compacts by itself, as Claude Code says it at this moment. */
+  autoAt: number
   compactions: (string | undefined)[]
   prompts: string[]
   logs: string[]
@@ -23,7 +25,7 @@ type World = {
 
 /** Everything of Claude Code the adapter calls, answered from memory. */
 const world = (on: On, tokens: number | undefined = 160000): World => {
-  const w: World = { tokens, compactions: [], prompts: [], logs: [], statuses: [] }
+  const w: World = { tokens, autoAt: 367000, compactions: [], prompts: [], logs: [], statuses: [] }
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('session.info', () => ({ value: { state: { status: 'idle' } } }) as never)
   on('session.usage', (_, e) => ({
@@ -32,7 +34,7 @@ const world = (on: On, tokens: number | undefined = 160000): World => {
       context: {
         ...(w.tokens === undefined ? {} : { tokens: w.tokens, percent: Math.floor(w.tokens / 10000) }),
         window: 1000000,
-        ...(e?.breakdown === undefined ? {} : { breakdown: { isAutoCompactEnabled: true, autoCompactThreshold: 367000, rawMaxTokens: 400000 } }),
+        ...(e?.breakdown === undefined ? {} : { breakdown: { isAutoCompactEnabled: true, autoCompactThreshold: w.autoAt, rawMaxTokens: 400000 } }),
       },
       rateLimits: [{ kind: 'five_hour', percentUsed: 12, resetsAt: new Date(START + 3600000).toISOString() }],
     },
@@ -163,6 +165,65 @@ test('usage reads Claude Code: the context against the point where it compacts b
       'a request would be taken now',
     ].join('\n'),
   )
+})
+
+test('the point where the session compacts by itself is read again for the tool: what was read as the session started is not trusted', async ($, on) => {
+  mock.clock(on, { now: START })
+  mock.session(on)
+  const w = world(on)
+  w.autoAt = 967000
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  w.autoAt = 367000
+  await $.turn.start({ text: 'go on', turnId: 't1' })
+  const answer = await $.tool.call(call({ action: 'usage' }))
+  expect(String(answer.result)).toContain('43 percent of the point where this session compacts by itself (367,000 tokens)')
+})
+
+test('in the first two minutes of a session that point is read at every reading, so a mark is said as soon as Claude Code knows it', async ($, on) => {
+  const clock = mock.clock(on, { now: START })
+  const session = mock.session(on)
+  const w = world(on, 225000)
+  w.autoAt = 967000
+  on('tool.call', { tool: 'Read' }, () => ({ result: { type: 'text', file: { filePath: '/a', content: 'x', numLines: 1, startLine: 1, totalLines: 1 } } }) as never)
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await $.turn.start({ text: 'go on', turnId: 't1' })
+  await $.tool.call({ tool: 'Read', file_path: '/a' })
+  await clock.settle()
+  expect(session.appended().length).toBe(0)
+
+  w.autoAt = 367000
+  await $.tool.call({ tool: 'Read', file_path: '/a' })
+  await clock.settle()
+  const told = session.appended().map(row => JSON.stringify(row.message.content))
+  expect(told.length).toBe(1)
+  expect(told[0]).toContain('(225,000 of 367,000 tokens)')
+})
+
+test('in an older session that point is read again once the last reading is a minute old', async ($, on) => {
+  const clock = mock.clock(on, { now: START })
+  const session = mock.session(on)
+  const w = world(on, 225000)
+  w.autoAt = 967000
+  on('tool.call', { tool: 'Read' }, () => ({ result: { type: 'text', file: { filePath: '/a', content: 'x', numLines: 1, startLine: 1, totalLines: 1 } } }) as never)
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await clock.advance(121000)
+  await $.turn.start({ text: 'go on', turnId: 't1' })
+  await $.tool.call({ tool: 'Read', file_path: '/a' })
+  await clock.settle()
+  w.autoAt = 367000
+  await $.tool.call({ tool: 'Read', file_path: '/a' })
+  await clock.settle()
+  expect(session.appended().length).toBe(0)
+
+  await clock.advance(61000)
+  await $.tool.call({ tool: 'Read', file_path: '/a' })
+  await clock.settle()
+  const told = session.appended().map(row => JSON.stringify(row.message.content))
+  expect(told.length).toBe(1)
+  expect(told[0]).toContain('(225,000 of 367,000 tokens)')
 })
 
 test('with requests switched off in the settings, a request is refused', { options: { requests: false } }, async ($, on) => {

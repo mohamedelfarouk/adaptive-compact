@@ -27,10 +27,11 @@ export const reading = (tokens: number | undefined, autoAt: number | null = 3670
   ...(autoAt === null ? {} : { autoAt }),
 })
 
-export const setupWith = (settings: Partial<Settings> = {}, more: { tuning?: Partial<Tuning>; endsTurn?: boolean } = {}): Setup => ({
+export const setupWith = (settings: Partial<Settings> = {}, more: { tuning?: Partial<Tuning>; endsTurn?: boolean; takesKeep?: boolean } = {}): Setup => ({
   settings: { ...defaultSettings, ...settings },
   tuning: { ...defaultTuning, ...more.tuning },
   endsTurn: more.endsTurn ?? false,
+  takesKeep: more.takesKeep ?? true,
 })
 
 type Timeless<E> = E extends unknown ? Omit<E, 'now'> : never

@@ -445,7 +445,7 @@ const turnEnded = (state: State, event: Extract<Event, { type: 'turn-ended' }>, 
 const ALLOWED_FIELDS = ['action', 'keep', 'note', 'force']
 
 const tool = (state: State, event: Extract<Event, { type: 'tool' }>, setup: Setup): Step => {
-  const { settings, tuning, endsTurn } = setup
+  const { settings, tuning, endsTurn, takesKeep } = setup
   const { now, reading } = event
   const refuse = (code: ReplyCode, text: string): Step => ({ state, effects: [reply(false, code, text)] })
 
@@ -483,7 +483,7 @@ const tool = (state: State, event: Extract<Event, { type: 'tool' }>, setup: Setu
   if (!settings.requests) return refuse('switched-off', texts.switchedOff)
 
   const unknown = Object.keys(input).filter(name => !ALLOWED_FIELDS.includes(name))
-  if (unknown.length > 0) return refuse('unknown-field', texts.unknownField(unknown))
+  if (unknown.length > 0) return refuse('unknown-field', texts.unknownField(unknown, takesKeep))
   for (const field of ['keep', 'note'] as const) {
     if (input[field] !== undefined && input[field] !== null && typeof input[field] !== 'string') {
       return refuse('bad-text', texts.badText(field))
@@ -491,6 +491,7 @@ const tool = (state: State, event: Extract<Event, { type: 'tool' }>, setup: Setu
   }
   const keep = typeof input.keep === 'string' ? input.keep.trim() : ''
   const note = typeof input.note === 'string' ? input.note.trim() : ''
+  if (keep !== '' && !takesKeep) return refuse('no-keep', texts.noKeep)
   if (keep.length > settings.keepMaxChars) return refuse('too-long', texts.tooLong('keep', keep.length, settings.keepMaxChars))
   if (note.length > settings.noteMaxChars) return refuse('too-long', texts.tooLong('note', note.length, settings.noteMaxChars))
 

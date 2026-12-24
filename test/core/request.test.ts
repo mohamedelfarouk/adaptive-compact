@@ -69,6 +69,28 @@ test('where the host can end the turn from the answer, the answer says so and as
   assert.equal(refusal.endsTurn, false, 'a refusal never ends the turn')
 })
 
+test('where the compaction of the host takes no keep text, a request with one is refused and told where to put it', () => {
+  const run = new Run(setupWith({}, { takesKeep: false }))
+  run.startTurn('person')
+  const refusal = run.ask({ keep: 'the table of results', note: 'carry on with step 3' })
+  assert.deepEqual([refusal.ok, refusal.code], [false, 'no-keep'])
+  assert.equal(
+    refusal.text,
+    'adacompact: the compaction of this program takes no "keep" text. Nothing is queued. Put what must survive in the ' +
+      '"note", which is given back to you word for word, and ask again.',
+  )
+  assert.equal(run.state.phase, 'idle', 'nothing is queued')
+  const taken = run.ask({ note: 'the table of results is in out/results.md; carry on with step 3' })
+  assert.deepEqual([taken.ok, taken.code], [true, 'queued'])
+  assert.equal(run.state.request?.keep, undefined)
+  const unknown = new Run(setupWith({}, { takesKeep: false }))
+  unknown.startTurn('person')
+  assert.equal(
+    unknown.ask({ resume: 'x' }).text,
+    'adacompact: unknown field "resume". A request takes "note" and "force" only. Nothing is queued; ask again with those.',
+  )
+})
+
 test('both texts are optional: a bare request is taken', () => {
   const run = new Run()
   run.startTurn('person')

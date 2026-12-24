@@ -48,12 +48,14 @@ export type Fill = {
 
 export const texts = {
   /** The tool's description: always in the agent's context, so it is kept small. */
-  description: (endsTurn: boolean, mayRequest: boolean): string =>
+  description: (endsTurn: boolean, mayRequest: boolean, takesKeep = true): string =>
     mayRequest
       ? 'Compacts this conversation at a moment you choose and wakes you afterwards, so the work goes on with nobody ' +
         'at the keyboard. action "usage": how full the context is. action "request": ask for a compaction' +
         (endsTurn ? '; this turn ends at once and the compaction follows. ' : ' that runs when this turn ends. ') +
-        'Optional "keep": what the summary must keep. Optional "note": a short note given back to you afterwards. ' +
+        (takesKeep
+          ? 'Optional "keep": what the summary must keep. Optional "note": a short note given back to you afterwards. '
+          : 'Optional "note": a short note given back to you afterwards, word for word. ') +
         'Ask only at a stopping point, with your state written down and nothing running in the background. ' +
         'action "cancel": drop a waiting request.'
       : 'Reads how full the context of this conversation is (action "usage"). Compaction requests are switched off ' +
@@ -85,9 +87,12 @@ export const texts = {
   switchedOff:
     `${NAME}: compaction requests are switched off in this session's settings. Carry on working; ` +
     'action "usage" still reads the context.',
-  unknownField: (names: readonly string[]): string =>
+  unknownField: (names: readonly string[], takesKeep = true): string =>
     `${NAME}: unknown ${names.length === 1 ? 'field' : 'fields'} ${names.map(name => `"${name}"`).join(', ')}. ` +
-    'A request takes "keep", "note" and "force" only. Nothing is queued; ask again with those.',
+    `A request takes ${takesKeep ? '"keep", ' : ''}"note" and "force" only. Nothing is queued; ask again with those.`,
+  noKeep:
+    `${NAME}: the compaction of this program takes no "keep" text. Nothing is queued. Put what must survive in the ` +
+    '"note", which is given back to you word for word, and ask again.',
   badText: (field: string): string => `${NAME}: "${field}" must be text. Nothing is queued; ask again.`,
   tooLong: (field: string, length: number, cap: number): string =>
     `${NAME}: "${field}" is ${count(length)} characters, over the cap of ${count(cap)}. Nothing is queued. ` +

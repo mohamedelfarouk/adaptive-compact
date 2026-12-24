@@ -55,13 +55,32 @@ type Live = {
   isMainTurnRunning: boolean
   /** Where Claude Code compacts by itself, read with the context breakdown and kept between readings. */
   autoAt: number | undefined
+  /** When that was last read, on the engine's clock. Unset: the next reading reads it first. */
+  ceilingAt: number | undefined
+  /** When this session started here, on the same clock. */
+  startedAt: number | undefined
   /** How the last compaction of the main conversation went, as the session.compact hook heard it. */
   heard: Compacted | undefined
 }
 
+/**
+ * How long a reading of that point is trusted. It moves: what Claude Code says as a session starts is
+ * not yet what holds some seconds into the first turn (seen on 2.1.357: 967,000 tokens, then 367,000).
+ * So a young session reads it at every reading, and an older one once a minute.
+ */
+const CEILING_FRESH_MS = 60_000
+const YOUNG_SESSION_MS = 120_000
+
+const isCeilingStale = (live: Live, now: number): boolean =>
+  live.ceilingAt === undefined ||
+  now - live.ceilingAt >= CEILING_FRESH_MS ||
+  live.startedAt === undefined ||
+  now - live.startedAt < YOUNG_SESSION_MS
+
 /** Read where Claude Code compacts by itself. A local estimate: it sends no request. */
 const readCeiling = async ($: EngineInterface, live: Live): Promise<void> => {
   try {
+    live.ceilingAt = await $.clock.now()
     const { context } = await $.session.usage({ breakdown: 'summary' })
     const breakdown = context.breakdown
     if (breakdown === undefined) return
@@ -81,6 +100,7 @@ const hostOf = ($: EngineInterface, live: Live): Host => ({
     void $.clock.after(ms, run)
   },
   reading: async (): Promise<Reading> => {
+    if (isCeilingStale(live, await $.clock.now())) await readCeiling($, live)
     const { context } = await $.session.usage()
     return { tokens: context.tokens, window: context.window, autoAt: live.autoAt }
   },
@@ -129,9 +149,9 @@ const hostOf = ($: EngineInterface, live: Live): Host => ({
 
 export const register: Register = (on, options) => {
   const { settings, problems } = settingsFrom(options)
-  const setup: Setup = { settings, tuning: defaultTuning, endsTurn: true }
+  const setup: Setup = { settings, tuning: defaultTuning, endsTurn: true, takesKeep: true }
   const isOff = !settings.requests && !settings.headsUp && !settings.net && !settings.resumeAfterLimit
-  const live: Live = { status: 'idle', isMainTurnRunning: false, autoAt: undefined, heard: undefined }
+  const live: Live = { status: 'idle', isMainTurnRunning: false, autoAt: undefined, ceilingAt: undefined, startedAt: undefined, heard: undefined }
   /** Made when the session starts, with the engine as that hook was handed it; the timers work through it. */
   let tool: Tool | undefined
 
@@ -171,6 +191,7 @@ export const register: Register = (on, options) => {
     })
 
     await readCeiling($, live)
+    live.startedAt = live.ceilingAt
     await made.loaded()
     if (problems.length > 0) $.ui.log(texts.logProblems(problems))
     return next(e)
@@ -240,6 +261,8 @@ export const register: Register = (on, options) => {
   on('tool.run', { tool: OWN_TOOL }, async ($, e) => {
     if (tool === undefined) return { deny: 'adacompact: the session has not started yet. Ask again in your next turn.' }
     const { tool: _tool, agentId, tool_use_id: _id, ...input } = e as unknown as Record<string, unknown>
+    // The agent decides on this answer, so the point is read fresh for it.
+    await readCeiling($, live)
     const answer = await tool.called(input, agentId !== undefined)
     if (!answer.ok) return { deny: answer.text }
     return answer.endsTurn ? { result: answer.text, isEnd: true } : { result: answer.text }

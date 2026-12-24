@@ -40,11 +40,12 @@ A request is refused, with the reason and what to do next, when:
 1. the caller is not the main conversation;
 2. requests are switched off in the person's settings;
 3. `keep` or `note` is over its cap (the cap and the length given are named), or a field is not known;
-4. a compaction is already on its way;
-5. the tool is closed after too many failures (rule L3);
-6. the rate limit says no (rules L1 and L2);
-7. it is not worth it (rules W1 and W2), unless `force` is given and the person allows it;
-8. the tool does not know the running turn (it was loaded in the middle of it).
+4. `keep` is given on a host whose compaction takes no text: the agent is told to put what must survive in the `note`, which is given back word for word;
+5. a compaction is already on its way;
+6. the tool is closed after too many failures (rule L3);
+7. the rate limit says no (rules L1 and L2);
+8. it is not worth it (rules W1 and W2), unless `force` is given and the person allows it;
+9. the tool does not know the running turn (it was loaded in the middle of it).
 
 A second request in the same turn replaces the first.
 
@@ -93,7 +94,7 @@ The tool tells; it does not act. In each cycle (from one compaction to the next)
 | high | `rangeHigh` | 60 | the fill; if a stopping point is near, it is a reasonable moment |
 | last | `lastCall` | 90 | the fill; the host will soon compact by itself, at a moment it does not choose |
 
-The words are fixed (`core/texts.ts`) and state the numbers. A line is not said while a compaction would gain less than `minSavingTokens`. When several marks are passed at once, only the highest is said. The line is added to the end of the conversation, so nothing already sent to the model changes. `headsUp` (on) switches the lines off.
+The words are fixed (`core/texts.ts`) and state the numbers. They tell and do not instruct: whether the agent acts on a line is left to the agent and to the standing instructions of its project (the measurements in `docs/EVIDENCE.md` show how much that matters). A line is not said while a compaction would gain less than `minSavingTokens`. When several marks are passed at once, only the highest is said. The line is added to the end of the conversation, so nothing already sent to the model changes. `headsUp` (on) switches the lines off.
 
 ## The net (off)
 
@@ -109,15 +110,18 @@ One plain record (`State` in `core/types.ts`), kept by the host with the convers
 
 ## What an adapter must give
 
-| The core needs | Claude Code |
-| --- | --- |
-| the context's size and the ceiling | `$.session.usage` |
-| the start and the end of each main turn, with how it ended | `turn.start`, `turn.complete` |
-| who sent a message (a person, or not) | `prompt.submit` with its origin |
-| a way to compact, with instructions | `$.session.compact` |
-| a way to submit a message that starts a turn | `$.prompt.submit` |
-| a way to add a line the agent reads | `$.session.append` |
-| a timer and a clock | `$.clock` |
-| a place for the record | `$.state` |
+| The core needs | Claude Code (`plugins/adacompact/hooks/`) | Codex app server (`adapters/codex/`) |
+| --- | --- | --- |
+| the context's size and the ceiling | `$.session.usage`; the ceiling is read again before each answer of the tool and at least once a minute, because Claude Code settles it some seconds into a session | `thread/tokenUsage/updated`; the ceiling is the model's window, the server does not say where it compacts by itself |
+| the start and the end of each main turn, with how it ended | `turn.start`, `turn.complete` | `turn/started`, `turn/completed` |
+| who sent a message (a person, or not) | `prompt.submit` with its origin | the driver sends the person's messages itself, so it knows |
+| a way to compact, with instructions | `$.session.compact`; in a headless session Claude Code refuses that call and the adapter runs the `/compact` command | `thread/compact/start`, which takes no instructions: `takesKeep` is false and a request with `keep` is refused |
+| a way to submit a message that starts a turn | `$.prompt.submit` | `turn/start` |
+| a way to add a line the agent reads | `$.session.append` | `thread/inject_items` |
+| a way to end the turn with the tool's answer | the answer carries `isEnd` | none: `endsTurn` is false and the answer tells the agent to end its turn |
+| a timer and a clock | `$.clock` | the driver's own |
+| a place for the record | `$.state`, kept with the transcript | one file a thread, where the person names a folder |
 
 A host that lacks one of these says so in its adapter's page, and the rule that needs it is switched off there, never worked around.
+
+Two things an adapter cannot change are said here once. A session that ends when its turn ends (a one-shot `claude -p "..."`) has nothing after a request: the tool needs a session that stays open. And a message the host has already queued goes before the wake-up: if the report of a background job arrives while the host is compacting, it starts the next turn and the wake-up follows that turn. This is why the tool's description tells the agent to ask only when nothing is running in the background.

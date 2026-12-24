@@ -198,6 +198,14 @@ test("the tool's description stays small, since it is always in the agent's cont
   )
   assert.equal(texts.description(true, true).length < 600, true)
   assert.equal(
+    texts.description(false, true, false),
+    'Compacts this conversation at a moment you choose and wakes you afterwards, so the work goes on with nobody ' +
+      'at the keyboard. action "usage": how full the context is. action "request": ask for a compaction that runs when ' +
+      'this turn ends. Optional "note": a short note given back to you afterwards, word for word. ' +
+      'Ask only at a stopping point, with your state written down and nothing running in the background. ' +
+      'action "cancel": drop a waiting request.',
+  )
+  assert.equal(
     texts.description(true, false),
     "Reads how full the context of this conversation is (action \"usage\"). Compaction requests are switched off in this session's settings.",
   )

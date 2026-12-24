@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import { texts } from '../../plugins/adacompact/core/texts'
-import type { Limit } from '../../plugins/adacompact/core/types'
+import type { Limit, State } from '../../plugins/adacompact/core/types'
 import { HOUR, MINUTE, reading, Run, setupWith } from './helpers'
 
 /* PROTOCOL.md, "The net (off)" and "After a usage limit (off)": both are off unless the person turns them on. */
@@ -152,6 +152,35 @@ test('any turn that begins before the reset cancels the plan', () => {
     run.send({ type: 'timer', id: 'limit', token, isBusy: false, limits: [] })
     assert.equal(run.of('submit').length, 0, `cancelled by a turn of ${String(by)}`)
   }
+})
+
+test('a burst of turns that each die on the same full limit leaves one plan and one line (seen in real use: background reports arriving after the stop)', () => {
+  const run = new Run(setupWith({ resumeAfterLimit: true, headsUp: false }))
+  const resetsAt = run.now + 4 * HOUR
+  const stillFull = (): Limit[] => [{ kind: 'five_hour', percentUsed: 100, resetsAt }]
+  run.startTurn('person')
+  run.endTurn('error', reading(160000), stillFull())
+  const stale: number[] = [run.state.limitTimer]
+  const plannedFor = (state: State): number | undefined => state.limitWake?.at
+  // Eleven more turns in two minutes, each started by something that is not a person, each stopped by the same limit.
+  for (let turn = 0; turn < 11; turn += 1) {
+    run.pass(11000)
+    run.startTurn('other')
+    assert.equal(run.state.limitWake, undefined, 'a turn that begins cancels the plan in force')
+    run.endTurn('error', reading(160000), stillFull())
+    assert.equal(plannedFor(run.state), resetsAt + 90000, 'and its own stop plans it again, for the same reset')
+    stale.push(run.state.limitTimer)
+  }
+  const inForce = stale.pop()
+  assert.equal(run.of('submit').length, 0)
+  run.pass(resetsAt + 90000 - run.now)
+  // Every wait that was started comes back; only the last one counts.
+  for (const token of stale) run.send({ type: 'timer', id: 'limit', token, isBusy: false, limits: [] })
+  assert.equal(run.of('submit').length, 0, 'a cancelled wait submits nothing')
+  run.send({ type: 'timer', id: 'limit', token: inForce ?? -1, isBusy: false, limits: [{ kind: 'five_hour', percentUsed: 0, resetsAt: resetsAt + 5 * HOUR }] })
+  assert.equal(run.of('submit').length, 1, 'one line, once')
+  assert.equal(run.state.counts.limitWakes, 1)
+  assert.equal(run.state.limitWakes.length, 1, 'the daily count holds lines sent, not plans made')
 })
 
 test("a person's message alone cancels it too", () => {
