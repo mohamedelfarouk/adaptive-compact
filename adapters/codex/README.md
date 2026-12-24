@@ -1,6 +1,6 @@
 # adacompact for Codex
 
-*The adapter for the OpenAI Codex CLI, first version. Tested offline against a scripted server only.*
+*The adapter for the OpenAI Codex CLI, first version. Tested against a scripted server (17 tests) and in one small live trial on 24 December 2026 with Codex CLI 0.177.4.*
 
 ## What this is
 
@@ -44,6 +44,18 @@ until nothing runs, then stops the server.
   percentages are of the window.
 - The compaction runs as a turn of its own on the server; the driver keeps it away from the core, which
   sees only the turns of the conversation.
+
+## What the live trial showed
+
+Three short messages on the model `gpt-6-luna`, in a read-only sandbox (`bench/results-2026-12-24/codex/trial.json`):
+
+- The tool is offered and called; its arguments arrive as an object.
+- `thread/compact/start` answers `{}` and then runs as a turn of its own (`turn/started`, one `contextCompaction` item, `turn/completed`). In the trial the item took 4.6 seconds.
+- One token reading arrives while the item is open (the summary's own request) and none after it, so the size after the compaction is not known until the next turn. The wake-up then says that it was not reported.
+- The wake-up (`turn/start`) started the next turn, and the agent later gave its note back word for word.
+- The thread's status returned to idle after every turn.
+
+Not exercised live: a line added during a turn (`thread/inject_items`), Codex's own automatic compaction, a failed compaction, and a message from the person during the compaction. The scripted tests cover them as the driver understands the protocol.
 
 ## Files
 

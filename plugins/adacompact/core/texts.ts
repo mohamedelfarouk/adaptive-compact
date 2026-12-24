@@ -8,6 +8,10 @@ import type { Limit, Mark, Settings } from './types'
 
 export const NAME = 'adacompact'
 
+/** A size for a sentence: "1,234,567 tokens", or that the host did not report one. */
+const size = (value: number | undefined): string =>
+  value === undefined || !Number.isFinite(value) ? 'not reported' : `${count(value)} tokens`
+
 /** 1234567 -> "1,234,567" */
 export const count = (value: number | undefined): string => {
   if (value === undefined || !Number.isFinite(value)) return 'unknown'
@@ -118,7 +122,7 @@ export const texts = {
   // ---- the wake-up ----
 
   ran: (before: number | undefined, after: number | undefined): string =>
-    `The compaction you asked for has run. Before: ${count(before)} tokens. After: ${count(after)} tokens.`,
+    `The compaction you asked for has run. Before: ${size(before)}. After: ${size(after)}.`,
   declined: (why: string): string => `The compaction you asked for did NOT run: ${why}. The conversation is as it was.`,
   failed: (why: string): string =>
     `The compaction you asked for did NOT run: the host reported an error (${why}). The conversation is as it was.`,

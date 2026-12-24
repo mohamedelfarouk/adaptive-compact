@@ -42,7 +42,7 @@ test('sizes the host did not report are said to be unknown, not guessed', () => 
   const run = new Run()
   run.askAndStart()
   run.send({ type: 'compacted' })
-  assert.match(run.lastOf('submit')?.text ?? '', /Before: unknown tokens\. After: unknown tokens\./)
+  assert.match(run.lastOf('submit')?.text ?? '', /Before: not reported\. After: not reported\./)
 })
 
 test('the wake-up is confirmed when the host takes it, or when the turn it starts begins', () => {

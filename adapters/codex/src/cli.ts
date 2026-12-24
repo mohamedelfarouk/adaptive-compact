@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { createInterface } from 'node:readline'
 
 import { createDriver } from './adapter'
@@ -116,7 +116,12 @@ const main = async (): Promise<void> => {
   await quiet()
   isEnding = true
   child.stdin.end()
-  child.kill()
+  // On Windows the child is the shell that started codex: stopping it alone would leave the server running
+  // and this program waiting on its output.
+  if (process.platform === 'win32' && child.pid !== undefined) {
+    spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' })
+  } else child.kill()
+  process.exit(0)
 }
 
 if (require.main === module) {
