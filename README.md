@@ -122,7 +122,7 @@ Codex's compaction takes no instructions, so there is no `keep` text there; the 
 | `adapters/codex/` | The Codex driver. |
 | `test/` | The core's tests, and a script that plants faults in the core and checks that the tests catch each one. |
 | `bench/` | The harness behind `docs/EVIDENCE.md`, and the raw results. |
-| `legacy/0.1/` | The first version, as it ran for four weeks. |
+| `legacy/0.1/` | The first version, as it ran for four weeks. Two of its sentences were reworded before publishing. |
 | `prototype/` | The first core and its pilot test of 6 December 2026. |
 
 `npm install`, then `npm test`, runs the tests of the core and of the Codex driver. `npm run check:plugin` runs Claude Code's own checker and test kit on the add-on.

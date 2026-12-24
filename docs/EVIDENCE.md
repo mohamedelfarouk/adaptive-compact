@@ -4,6 +4,8 @@
 
 Versions: adacompact 0.2.0, Claude Code 2.1.357, 24 December 2026. Models: Claude Haiku 5.5 for the bulk, Claude Sonnet 5.6 as a cross-check.
 
+The raw event files under `bench/results-2026-12-24/` are kept as the sessions wrote them, with three things taken out by `bench/lib/keep.mjs`: this machine's folder paths, its user's name, and the figures of the account the runs were made on (how full its usage windows were, and when its login runs out). No number on this page uses what was taken out.
+
 ## 1. The rules, tested without any agent
 
 The core (`plugins/adacompact/core/`) is a function from a state and an event to a new state and a list of effects. It has no clock and knows no agent program, so every rule of `docs/PROTOCOL.md` is tested directly.

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Copies the raw files of a test run from bench/out (not committed) into bench/results-<day>/ (committed),
-// with what belongs to this machine taken out: the home folder's path, the user's name, any email address.
+// with what belongs to this machine and to its account taken out: the home folder's path, the user's name, any
+// email address, and from the event files the account's own figures (how full its usage windows were, when they
+// turn, when the login runs out; see scrub.mjs).
 // Event files (.jsonl) are kept compressed (.jsonl.gz): they are large and rarely read. Logs (.log) are left behind.
 // Usage: node bench/lib/keep.mjs <folder under bench/out> <day, as 2026-12-24>
 
@@ -8,6 +10,7 @@ import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'n
 import { homedir, userInfo } from 'node:os'
 import { join, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { withoutAccountLines } from './scrub.mjs'
 
 const [, , NAME, DAY] = process.argv
 if (NAME === undefined || DAY === undefined) {
@@ -42,7 +45,7 @@ const copy = (source, target) => {
     else if (name.endsWith('.log')) continue
     else {
       const text = scrub(readFileSync(path, 'utf8'))
-      if (name.endsWith('.jsonl')) writeFileSync(join(target, `${name}.gz`), gzipSync(text, { level: 9 }))
+      if (name.endsWith('.jsonl')) writeFileSync(join(target, `${name}.gz`), gzipSync(withoutAccountLines(text), { level: 9 }))
       else writeFileSync(join(target, name), text)
       files += 1
     }
