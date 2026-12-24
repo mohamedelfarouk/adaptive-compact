@@ -1,0 +1,32 @@
+# --- Private local overlay + working files (never in history) ---
+AGENTS.local.md
+CLAUDE.local.md
+_PLAN.md
+_SESSION_NOTES.md
+NEW-PROJECT.md
+docs/HANDOFF-*.md
+docs/private/
+.claude/settings.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Secrets ---
+.env
+
+# --- Node / TypeScript ---
+node_modules/
+build/
+*.tsbuildinfo
+
+# --- Test runs: the made-up projects and the sessions' raw streams are rebuilt by the harness ---
+bench/world/
+bench/out/
+prototype/bench/world/
+prototype/bench/out/
+
+# --- Types that Claude Code lays beside a loaded add-on ---
+plugins/*/.claude-plugin/types/

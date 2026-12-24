@@ -1,0 +1,7 @@
+Adaptive Compaction (adacompact)
+Copyright 2026 Mohamed ElFarouk (Mohamed Amr)
+
+An add-on for coding agents: the agent asks for a compaction of its own conversation at a stopping point
+it chooses, and is woken afterwards.
+
+Under the Apache License 2.0, any copy or derived work you distribute must carry this notice.
