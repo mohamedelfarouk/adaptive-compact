@@ -9,7 +9,7 @@ adacompact 0.2.0, 24 December 2026, with Claude Code 2.1.357 and Codex CLI 0.177
 | The question | The answer | What it rests on |
 | --- | --- | --- |
 | Does it work in real use? | Yes, for a month | 53 compactions ran at the agents' request. None failed, and every wake-up was answered. |
-| Does version 0.2.0 work in real use? | Yes, on its first day | 13 compactions: in the session that built it, in one of the long sessions, and in a real Codex conversation |
+| Does version 0.2.0 work in real use? | Yes, on its first day | 14 compactions: in the session that built it, in one of the long sessions, and in a real Codex conversation |
 | Do its rules hold? | Yes | 223 tests pass, and they caught 83 of 83 faults planted in the code |
 | Does it run in both programs? | Yes | Scripted sessions with a real model: 27 of 27 checks in Claude Code, 32 of 32 in Codex |
 | Does it make the work better? | No | On a measured job the result was right with it and without it |
@@ -31,11 +31,11 @@ Two long Claude Code sessions of the author's have done daily work with the firs
 
 Two wake-ups came late, by 6 and 18 minutes, because a background job's report was queued ahead of them. All of it is one person's work on one machine, with nothing to compare it against.
 
-Version 0.2.0 ran 13 compactions on 24 December, its first day. Five of them are among the 53.
+Version 0.2.0 ran 14 compactions on 24 December, its first day. Five of them are among the 53.
 
 | Where | Runs | Size of the last one | Compacted in | Woken after |
 | --- | --- | --- | --- | --- |
-| The Claude Code session that built it | 11 | 448,372 tokens | 154 s | 0.6 s |
+| The Claude Code session that built it | 12 | 432,605 tokens | 136 s | 0.5 s |
 | One of the two long sessions above | 1 | 669,710 tokens | 164 s | 2.7 s |
 | A real Codex conversation | 1 | 121,591 tokens | 51 s | 3.1 s |
 

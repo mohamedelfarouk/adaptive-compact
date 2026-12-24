@@ -10,7 +10,7 @@ Version 0.2.0, December 2026. It is not in any plugin directory yet.
 
 **In real use.** The first version, one file, has run since 28 November 2026 in two long Claude Code sessions of mine that do daily work. Up to 24 December, counting the session that built this version too, the agents compacted their own conversations 53 times. No compaction failed. Every wake-up arrived and was answered, and the agent then worked on for a median of 25 minutes before anybody typed or it compacted again. When the agent asked, a person had last typed a median of 35 minutes before, and in 11 cases more than two hours before. Two wake-ups came minutes late; the limits below say why.
 
-**This version.** 0.2.0 is that idea rebuilt for other people: the limits are settings, your message always comes first, and it also runs in the Codex CLI. Its rules sit in a core that is tested without any agent program. Of the 53 compactions above, 48 ran with the first version and 5 with this one. This version has one day of real use: 13 compactions on 24 December, in the session that built it, in one of the two long sessions, and once in a Codex conversation.
+**This version.** 0.2.0 is that idea rebuilt for other people: the limits are settings, your message always comes first, and it also runs in the Codex CLI. Its rules sit in a core that is tested without any agent program. Of the 53 compactions above, 48 ran with the first version and 5 with this one. This version has one day of real use: 14 compactions on 24 December, in the session that built it, in one of the two long sessions, and once in a Codex conversation.
 
 What was checked, how, and what was not is in [`docs/EVIDENCE.md`](docs/EVIDENCE.md). What each default rests on is in [`docs/DEFAULTS.md`](docs/DEFAULTS.md).
 

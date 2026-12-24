@@ -38,11 +38,11 @@ The two replaced requests happened because the agent did not end its turn as tol
 
 ## Version 0.2.0, run by run
 
-Version 0.2.0 has been in real use since 24 December 2026. Up to the night of that day it ran 13 compactions in three places. Each was asked by the agent and followed by a wake-up and a reply.
+Version 0.2.0 has been in real use since 24 December 2026. On that day it ran 14 compactions in three places. Each was asked by the agent and followed by a wake-up and a reply.
 
 ### In the session that built it
 
-Eleven compactions with version 0.2.0, with nobody typing. Runs 2 to 6 are the five that the month's table counts; runs 7 to 12 came after its cut. Run 1 is the last run of the first version in that session, for comparison. `build-session.json` holds the times, made by `bench/lib/live.py`.
+Twelve compactions with version 0.2.0, with nobody typing. Runs 2 to 6 are the five that the month's table counts; runs 7 to 13 came after its cut. Run 1 is the last run of the first version in that session, for comparison. `build-session.json` holds the times, made by `bench/lib/live.py`.
 
 | Run | Build | Size before, tokens (and the share the tool named) | Keep / note, characters | Turn ended after | Compaction | Wake-up entered after its end | First request after the compaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -58,8 +58,9 @@ Eleven compactions with version 0.2.0, with nobody typing. Runs 2 to 6 are the f
 | 10 | 0.2.0 | 467,626 (48 percent) | 1,493 / 941 | 0.5 s (by the tool's answer) | 150.4 s | 0.43 s | 89,044 |
 | 11 | 0.2.0 | 397,781 (40 percent) | 3,491 / 995 | 0.7 s (by the tool's answer) | 145.3 s | 0.62 s | 88,705 |
 | 12 | 0.2.0 | 448,372 (46 percent) | 5,413 / 837 | 0.5 s (by the tool's answer) | 153.8 s | 0.63 s | 89,130 |
+| 13 | 0.2.0 | 432,605 (44 percent) | 4,962 / 699 | 0.8 s (by the tool's answer) | 136.1 s | 0.46 s | 88,942 |
 
-**The turn's end.** In the first version the agent had to end its own turn, which took 5.9 seconds there. In 0.2.0 the tool's answer ends it, in about half a second.
+**The turn's end.** In the first version the agent had to end its own turn, which took 5.9 seconds there. In 0.2.0 the tool's answer ends it, in under a second.
 
 **Runs 3 and 4: asked while a background job ran.** The tool's description tells the agent not to do that. In run 3 nothing came of it.
 
@@ -69,7 +70,7 @@ Nothing was lost and nothing was sent twice. The agent was woken by the report a
 
 **Before run 10: one refusal.** The tool refused one request: its keep text was 1,556 characters, over the cap of 1,500 that the build loaded in that session still had (the cap is 12,000 now; [`../DEFAULTS.md`](../DEFAULTS.md) gives the ground). The agent shortened the text and asked again nine seconds later, and that request is run 10. The file holds the refused request too.
 
-**Runs 11 and 12: longer keep texts.** Run 11 was the first after that session had loaded the build with the caps of 12,000 and 5,000 characters. Its keep text was 3,491 characters and run 12's was 5,413. The build before would have refused both.
+**Runs 11 to 13: longer keep texts.** Run 11 was the first after that session had loaded the build with the caps of 12,000 and 5,000 characters. Its keep text was 3,491 characters, run 12's was 5,413 and run 13's was 4,962. The build before would have refused all three.
 
 ### In one of the two long sessions
 
