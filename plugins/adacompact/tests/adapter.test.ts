@@ -124,6 +124,27 @@ test('the agent is told when the context passes a mark, in a line added to the c
   expect(w.compactions).toEqual([])
 })
 
+test('in the middle of a turn the context is read after each tool call, and a mark passed there is said at once', async ($, on) => {
+  const clock = mock.clock(on, { now: START })
+  const session = mock.session(on)
+  const w = world(on, 100000)
+  on('tool.call', { tool: 'Read' }, () => ({ result: { type: 'text', file: { filePath: '/a', content: 'x', numLines: 1, startLine: 1, totalLines: 1 } } }) as never)
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await $.turn.start({ text: 'go on', turnId: 't1' })
+  await $.tool.call({ tool: 'Read', file_path: '/a' })
+  await clock.settle()
+  expect(session.appended().length).toBe(0)
+
+  w.tokens = 225000
+  await $.tool.call({ tool: 'Read', file_path: '/a' })
+  await clock.settle()
+  const told = session.appended().map(row => JSON.stringify(row.message.content))
+  expect(told.length).toBe(1)
+  expect(told[0]).toContain('adacompact: the context is at 61 percent of the point where this session compacts by itself (225,000 of 367,000 tokens).')
+  expect(w.compactions).toEqual([])
+})
+
 test('usage reads Claude Code: the context against the point where it compacts by itself, and the limits', async ($, on) => {
   mock.clock(on, { now: START })
   mock.session(on)

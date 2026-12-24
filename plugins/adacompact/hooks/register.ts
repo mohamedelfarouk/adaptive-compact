@@ -1,7 +1,7 @@
 import type { EngineInterface, PromptOrigin, Register, TurnCompleteReason } from 'claude-code'
 
 import { stateFrom } from '../core/machine'
-import { createTool, type Host, type Tool } from '../core/runner'
+import { createTool, type Compacted, type Host, type Tool } from '../core/runner'
 import { defaultTuning, settingsFrom } from '../core/settings'
 import { texts } from '../core/texts'
 import type { Limit, Reading, Sender, Setup, State, TurnEnd } from '../core/types'
@@ -17,8 +17,6 @@ import type { SavedRecord } from '../types'
 /** The tool as Claude Code lists it. A pattern, because the name is not among the tools known when the types were written. */
 const OWN_TOOL = /^mcp__adacompact__adacompact$/
 const RECORD = { plugin: 'adacompact', key: 'record' } as const
-/** How often the context is read while a turn runs. The reading itself is free. */
-const MEASURE_EVERY_MS = 20000
 
 /** Who is behind a prompt. Anything that is not known to be a machine counts as a person. */
 const senderOf = (origin: PromptOrigin): Sender => {
@@ -42,12 +40,23 @@ const senderOf = (origin: PromptOrigin): Sender => {
 const endOf = (reason: TurnCompleteReason): TurnEnd =>
   reason === 'answer' ? 'answer' : reason === 'aborted' ? 'interrupted' : reason === 'error' ? 'error' : 'other'
 
+/** The hooks only watch: whatever goes wrong inside the add-on must never reach the session's own work. */
+const quietly = async (run: () => Promise<unknown>): Promise<void> => {
+  try {
+    await run()
+  } catch {
+    // Nothing to do: the session goes on without this add-on's part.
+  }
+}
+
 /** What the hooks learn between two calls of the core, shared with the host below. */
 type Live = {
   status: 'busy' | 'waiting' | 'idle'
   isMainTurnRunning: boolean
   /** Where Claude Code compacts by itself, read with the context breakdown and kept between readings. */
   autoAt: number | undefined
+  /** How the last compaction of the main conversation went, as the session.compact hook heard it. */
+  heard: Compacted | undefined
 }
 
 /** Read where Claude Code compacts by itself. A local estimate: it sends no request. */
@@ -84,9 +93,21 @@ const hostOf = ($: EngineInterface, live: Live): Host => ({
   },
   isBusy: () => live.isMainTurnRunning || live.status !== 'idle',
   compact: async keep => {
-    const out = await $.session.compact(keep === undefined ? {} : { instructions: keep })
-    if (out.skip !== undefined) return { declined: out.skip }
-    return { before: out.tokensBefore, after: out.tokensAfter }
+    try {
+      const out = await $.session.compact(keep === undefined ? {} : { instructions: keep })
+      if (out.skip !== undefined) return { declined: out.skip }
+      return { before: out.tokensBefore, after: out.tokensAfter }
+    } catch (error) {
+      // In a headless session (claude -p, the SDK) Claude Code refuses this call and names the way that
+      // works there: "compaction here runs inside a turn (a /compact prompt)". So the same compaction is
+      // run as the /compact command, with the keep text on its line.
+      if (!/headless/i.test(String(error instanceof Error ? error.message : error))) throw error
+      live.heard = undefined
+      const ran = await $.command.run({ command: 'compact', args: keep === undefined ? '' : keep.replace(/\s*\r?\n\s*/g, ' ') })
+      if (live.heard !== undefined) return live.heard
+      const said = ran.text === undefined ? '' : `: ${ran.text.slice(0, 160)}`
+      return { declined: `the /compact command ran and the conversation was not compacted${said}` }
+    }
   },
   submit: async text => {
     const out = await $.prompt.submit({ text })
@@ -110,7 +131,7 @@ export const register: Register = (on, options) => {
   const { settings, problems } = settingsFrom(options)
   const setup: Setup = { settings, tuning: defaultTuning, endsTurn: true }
   const isOff = !settings.requests && !settings.headsUp && !settings.net && !settings.resumeAfterLimit
-  const live: Live = { status: 'idle', isMainTurnRunning: false, autoAt: undefined }
+  const live: Live = { status: 'idle', isMainTurnRunning: false, autoAt: undefined, heard: undefined }
   /** Made when the session starts, with the engine as that hook was handed it; the timers work through it. */
   let tool: Tool | undefined
 
@@ -152,11 +173,6 @@ export const register: Register = (on, options) => {
     await readCeiling($, live)
     await made.loaded()
     if (problems.length > 0) $.ui.log(texts.logProblems(problems))
-    if (!isOff) {
-      $.clock.every(MEASURE_EVERY_MS, () => {
-        if (live.isMainTurnRunning) void made.measure()
-      })
-    }
     return next(e)
   })
 
@@ -167,14 +183,16 @@ export const register: Register = (on, options) => {
 
   // Who sent a message, before it enters: a person's message always wins over a waiting request.
   on('prompt.submit', async ($, e, next) => {
-    if (tool !== undefined) await tool.message(senderOf(e.origin), e.turnId !== undefined)
+    const made = tool
+    if (made !== undefined) await quietly(() => made.message(senderOf(e.origin), e.turnId !== undefined))
     return next(e)
   })
 
   on('turn.start', async ($, e, next) => {
     if (e.agentId !== undefined) return next(e)
     live.isMainTurnRunning = true
-    if (tool !== undefined) await tool.turnStarted(e.turnId)
+    const made = tool
+    if (made !== undefined) await quietly(() => made.turnStarted(e.turnId))
     return next(e)
   })
 
@@ -182,9 +200,10 @@ export const register: Register = (on, options) => {
     const done = await next(e)
     if (e.agentId !== undefined) return done
     live.isMainTurnRunning = false
-    if (tool !== undefined) {
+    const made = tool
+    if (made !== undefined) {
       await readCeiling($, live)
-      await tool.turnEnded(e.turnId, endOf(e.reason))
+      await quietly(() => made.turnEnded(e.turnId, endOf(e.reason)))
     }
     return done
   })
@@ -192,13 +211,27 @@ export const register: Register = (on, options) => {
   // Every compaction of the main conversation is heard here: a person's /compact, Claude Code's own, another add-on's.
   on('session.compact', async ($, e, next) => {
     const out = await next(e)
-    if (tool === undefined || e.agentId !== undefined || e.trigger === 'precompute' || out.skip !== undefined) return out
+    if (e.agentId !== undefined || e.trigger === 'precompute') return out
+    live.heard = out.skip !== undefined ? { declined: out.skip } : { before: out.tokensBefore, after: out.tokensAfter }
+    const made = tool
+    if (made === undefined || out.skip !== undefined) return out
     // While this add-on's own compaction runs, this is that same compaction: its result reaches the core by the call itself.
-    if (tool.state().phase !== 'compacting') {
-      await tool.hostCompacted(e.trigger === 'manual' ? 'person' : e.trigger === 'auto' ? 'host' : 'other')
+    if (made.state().phase !== 'compacting') {
+      await quietly(() => made.hostCompacted(e.trigger === 'manual' ? 'person' : e.trigger === 'auto' ? 'host' : 'other'))
     }
     return out
   })
+
+  // The context grows with each tool result, so it is read after each tool call of the main conversation.
+  // The hook only watches: the call goes on unchanged, and the reading is not waited for.
+  if (settings.headsUp) {
+    on('tool.call', async ($, e, next) => {
+      const out = await next(e)
+      const made = tool
+      if (e.agentId === undefined && made !== undefined) void quietly(() => made.measure())
+      return out
+    }).catch(($, e, next) => next(e))
+  }
 
   // The add-on's own tool needs no permission prompt: it changes nothing outside the conversation, and
   // what it may do is the person's own settings.
