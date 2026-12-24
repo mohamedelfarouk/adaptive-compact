@@ -40,7 +40,7 @@ Machine- and owner-specific rules (workspace boundary with absolute paths, priva
 - **Interfaces are protected.** Once a part is accepted, its interface file and the tests that pin it join the list below. They are not edited to make new code pass; neither is an existing test's assertion. If new code fights existing infrastructure, the bug is in the new code.
 - **Fail loud.** Invalid settings are refused when loaded, with a sentence that says what to change. A value declared locked is pinned by a test.
 - **No stub that pretends.** Unfinished behaviour raises an error. A feature counts as working only when a test proves its wiring is really called.
-- **Tests run on real small things.** The core's tests run the real core. The adapter's tests run against the agent's own test kit. A live run in a real session is recorded in `docs/EVIDENCE.md` with its date and version.
+- **Tests run on real small things.** The core's tests run the real core. The adapter's tests run against the agent's own test kit. A live run in a real session is recorded under `docs/evidence/` with its date and version, and `docs/EVIDENCE.md` stays the one short page over it: one small table and a few sentences a part.
 - **Never assume a format.** An agent's event names, result shapes and limits are checked in its documentation or in a test run before code depends on them.
 
 **Protected files:** none yet: a file is added here when its part is accepted by the owner.

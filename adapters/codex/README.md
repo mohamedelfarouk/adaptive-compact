@@ -2,7 +2,7 @@
 
 *The adapter for the OpenAI Codex CLI. It has two roads: a plugin for a session a person opened, and a
 driver for a script. Both were run live on 24 December 2026 with Codex CLI 0.177.4 on Windows, and both
-have their tests against stand-ins (82 tests).*
+have their tests against stand-ins (83 tests).*
 
 ## The two roads
 
@@ -93,17 +93,21 @@ A settings file that is not valid JSON is named in the tool's log and the defaul
   the tool reads the last size from the end of the session's own record, once. If that file cannot be read,
   the size is known after the model's next request.
 - **No ceiling.** Codex does not say where it compacts by itself, so the percentages are of the model's window.
-- **Windows is where it ran live.** On Linux the tool's tests pass, among them three that start a stand-in for
-  Codex's proxy as a real program and take a session the whole road through it. A real Codex was not run there,
-  and macOS was not tried.
+- **Not in a temporary conversation.** Codex keeps no record of one on disk, so no second client can join
+  it. The tool says so in one sentence.
+- **Windows is where it ran with a model.** On Linux the tool's tests pass, among them three that start a
+  stand-in for Codex's proxy as a real program and take a session the whole road through it. A real Codex
+  (0.180.0) installed the plugin there and started the tool in a new session; no request went to a model.
+  macOS was not tried.
 - **The protocol is young.** Joining a session, adding a line and the list of held sessions belong to the
   app server's experimental side and may change between releases of Codex.
 
 ## What was seen live
 
-All of it on 24 December 2026, with Codex CLI 0.177.4 on Windows and the model `gpt-6-luna`, in sessions of
-about 13,000 tokens. `node bench/codex-smoke.mjs` runs it again; its first lines say what a run costs and
-what it leaves behind. The figures are in `docs/EVIDENCE.md`, section 6.
+All of it on 24 December 2026, on Windows, with the model `gpt-6-luna`: the scripted runs with Codex CLI
+0.177.4 in sessions of about 13,000 tokens, the real conversation with 0.180.0. `node bench/codex-smoke.mjs`
+runs the scripted ones again; its first lines say what a run costs and what it leaves behind. The figures
+are in `docs/evidence/codex.md`.
 
 - **Install.** Codex took the plugin from this repository, kept its own copy, started the tool server from
   that copy and listed its one tool. It made no hook of Claude Code's hook file.
@@ -121,9 +125,12 @@ what it leaves behind. The figures are in `docs/EVIDENCE.md`, section 6.
   minutes later.
 - **The shared background server.** The same road ran once on the machine's real shared server (Codex
   0.180.0 there), with the tool finding that server by itself.
+- **A real conversation.** Installed in the author's own Codex and used at Codex's own screen, in a
+  conversation eleven days old: the request was taken at 46 percent of the window, the compaction started
+  3 seconds after the turn ended and took 51 seconds, and the wake-up started the next turn.
 
-Not seen live: a person at Codex's own interactive screen (a client of the app server stood in the person's
-place), a long conversation, Codex's automatic compaction, a compaction that fails, and any system but Windows.
+Not seen live: daily use, what a Codex summary keeps, Codex's automatic compaction, a compaction that
+fails, and a model on any system but Windows.
 
 ## The driver
 

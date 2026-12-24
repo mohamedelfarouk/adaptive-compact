@@ -1,12 +1,13 @@
 """What one real Claude Code session's own record says about each compaction the add-on was asked for.
 
-Usage: python bench/lib/live.py <session record .jsonl> [more records ...]
+Usage: python bench/lib/live.py [--since 2026-12-24T17:12:00Z] <session record .jsonl> [more records ...]
 
 For each request to the adacompact tool it prints, as JSON: when it was asked, how long the two texts
 were, the tool's answer, when the turn ended, the compaction (size before, how long it took), how long
 the summary is, the size of the first request after the compaction, when the wake-up entered and its
 first line, and the size of the first request after the wake-up.
 It copies no text of the conversation: only times, sizes, and the tool's own fixed sentences.
+With --since, only the requests asked at or after that moment are listed.
 A session record is the .jsonl file Claude Code keeps under ~/.claude/projects/<folder>/.
 """
 import json
@@ -125,5 +126,14 @@ def runs_of(path):
 
 
 if __name__ == '__main__':
-    out = [{'record': index + 1, 'runs': runs_of(path)} for index, path in enumerate(sys.argv[1:])]
+    paths = sys.argv[1:]
+    since = None
+    if '--since' in paths:
+        at = paths.index('--since')
+        since = when(paths[at + 1])
+        del paths[at:at + 2]
+    out = []
+    for index, path in enumerate(paths):
+        runs = [run for run in runs_of(path) if since is None or when(run['askedAt']) >= since]
+        out.append({'record': index + 1, 'runs': runs})
     print(json.dumps(out, indent=1))

@@ -1,0 +1,43 @@
+{
+  "claude": "2.1.357 (Claude Code)",
+  "platform": "linux",
+  "source": "this folder",
+  "results": [
+    {
+      "name": "install",
+      "at": "2026-12-24T21:26:27.411Z",
+      "checks": [
+        {
+          "what": "Claude Code is here",
+          "ok": true,
+          "detail": "2.1.357 (Claude Code)"
+        },
+        {
+          "what": "the install line of the README runs",
+          "ok": true,
+          "detail": "Successfully installed plugin: adacompact@adacompact (scope: user)"
+        },
+        {
+          "what": "the add-on is listed as installed and enabled, in this version",
+          "ok": true,
+          "detail": "adacompact@adacompact Version: 0.2.0 Read from: <home>/adacompact-linux/repo3/plugins/adacompact Scope: user Status: ✔ enabled"
+        },
+        {
+          "what": "the installed copy is this folder's add-on, file for file",
+          "ok": true,
+          "detail": "30 files"
+        },
+        {
+          "what": "Claude Code's checker passes on the installed copy",
+          "ok": true,
+          "detail": "Validation passed"
+        },
+        {
+          "what": "the add-on's kit tests pass on the installed copy",
+          "ok": true,
+          "detail": "9 pass"
+        }
+      ]
+    }
+  ]
+}

@@ -6,9 +6,9 @@
 
 **Real use.** Three Claude Code sessions of one person, on one machine, from 28 November to 24 December 2026: two long-running sessions on version 0.1, and the session in which version 0.2.0 was built. In them the agent asked for a compaction 59 times. 55 requests were taken and 53 compactions ran (two requests were replaced by a second one in the same turn); 4 were refused by version 0.1's own rules. All 53 were followed by a wake-up and by a reply. The figures are in `bench/results-2026-12-24/live/real-use.json`, made by `bench/lib/realuse.py`, which reads times, sizes and the tool's own answers and no text of a conversation. The session records themselves are private and are not in this repository.
 
-**The tests.** 210 requests by Claude Haiku 5.5 and Claude Sonnet 5.6 in throwaway sessions (`docs/EVIDENCE.md`, counted by `bench/lib/asked.py`).
+**The tests.** 210 requests by Claude Haiku 5.5 and Claude Sonnet 5.6 in throwaway sessions (`docs/evidence/measurements.md`, counted by `bench/lib/asked.py`).
 
-**What this evidence is not.** It is one person's work, on a model with a window of 1,000,000 tokens and a ceiling of 967,000 (the size at which the session compacts by itself), in Claude Code. Where the page says "at the default ceiling", it reads the same real sizes against Claude Code's default of 367,000; nothing was run at that ceiling for a month. There is no real use on Codex yet.
+**What this evidence is not.** It is one person's work, on a model with a window of 1,000,000 tokens and a ceiling of 967,000 (the size at which the session compacts by itself), in Claude Code. Where the page says "at the default ceiling", it reads the same real sizes against Claude Code's default of 367,000; nothing was run at that ceiling for a month. It holds no use on Codex: the one real Codex conversation that was compacted came after the count (`docs/evidence/real-use.md`).
 
 ## The rule for a limit
 
@@ -86,11 +86,11 @@ Nothing in our data tests this value from below: the check never fired in real u
 - The new caps are the round values over the longest text that worked in real use. The host's own calls carried those lengths there, and one headless session carried 11,603 and 4,812 characters from the request to the wake-up (`node bench/smoke.mjs long`).
 - At four characters a token, the longest texts allowed come to about 4,250 tokens together, against 78,800 or more in the context right after a compaction.
 
-Both texts stay optional. In the test of `docs/EVIDENCE.md` section 4.1 the agent carried on without either, and the codes that had been said in the conversation survived every time. Whether a long text does more than a short one, our data does not say: real use had long ones and worked, the tests had short ones or none and worked.
+Both texts stay optional. In the first test of `docs/evidence/measurements.md` the agent carried on without either, and the codes that had been said in the conversation survived every time. Whether a long text does more than a short one, our data does not say: real use had long ones and worked, the tests had short ones or none and worked.
 
 ## The heads-up lines
 
-**`headsUp` = on (measured).** Version 0.1 had no lines, and in real use the agent read the context itself 276 times for 53 compactions, about five readings for each. A line tells it the same thing at three moments and costs a sentence. In the tests the lines changed nothing by themselves: the agent asked after 1 of 15 last lines, and after all 15 once its instructions said to (`docs/EVIDENCE.md` section 4.3).
+**`headsUp` = on (measured).** Version 0.1 had no lines, and in real use the agent read the context itself 276 times for 53 compactions, about five readings for each. A line tells it the same thing at three moments and costs a sentence. In the tests the lines changed nothing by themselves: the agent asked after 1 of 15 last lines, and after all 15 once its instructions said to (`docs/evidence/measurements.md`, the third question).
 
 **`rangeLow` = 40, `rangeHigh` = 60, `lastCall` = 90 (chosen, then checked against real use).** "Compact somewhere between 40 and 60 percent" is a rule of thumb of practitioners. We found no paper that measures it. A month of real use put the agents' own compactions here, in percent of the ceiling (48 of the 53 ran with version 0.1, which told the agent no line at all; the 5 with version 0.2.0, whose lines were on, fell between 24 and 50 percent): a quarter before 38.7, half before 52.2, three quarters before 67.9, the last at 89.9. Counted by the marks: 16 at or under 40 percent, 14 between 40 and 60, 23 between 60 and 90, none above 90.
 
@@ -124,7 +124,7 @@ What this does not show: that these marks are better than others. The tests foun
 - `resumeMaxWaitHours` = 6 (derived, with a chosen margin): the five-hour limit resets at most five hours after a stop; six covers a reset that is reported a little late. It leaves out the weekly limit on purpose: its reset can be days away.
 - `resumeDelaySeconds` = 90 (chosen): how long after the reported reset the line is sent. We have nothing to measure it with: the option has not yet met a real stop.
 
-What real use does show is the need: in the two long sessions, after two of the three stops by the five-hour limit the session stood still for about 9 and 11 hours past the reset, until the person typed (`docs/EVIDENCE.md`, section 5).
+What real use does show is the need: in the two long sessions, after two of the three stops by the five-hour limit the session stood still for about 9 and 11 hours past the reset, until the person typed (`docs/evidence/real-use.md`).
 
 ## The choices that are not numbers
 

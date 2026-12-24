@@ -38,11 +38,14 @@ program, with a protocol in words beside it (`docs/PROTOCOL.md`) and one thin ad
 - **Two systems.** The tests and the planted faults run on Windows and on Linux. Three tests start a stand-in for
   Codex's proxy as a real program on the system they run on. On Linux they found that a Codex program that is not
   on the path ended the tool; it now says so in a sentence. On Windows a path with a space in it is put in quotes
-  for the shell. Every live run was on Windows.
+  for the shell. Every live session with a model was on Windows. On Linux both programs install the plugin, and
+  Codex starts its tool in a new session.
 - **The live checks** ran on Claude Haiku 5.5 and on Claude Opus 5.6, and `npm run check:plugin` runs in a fresh clone.
 - **The install lines are checked by a script.** `node scripts/check-install.mjs` runs Claude Code's install line in a
   throwaway settings folder, from this folder or from GitHub, and the Codex install scenario takes its source the
   same way. Both passed from GitHub after the first push.
+- **The evidence is one short page** (`docs/EVIDENCE.md`): a table that answers six questions, a small table for
+  each part, and what was not checked. The full figures are behind it in `docs/evidence/`, one page a part.
 - The kept raw results carry no figure of the account the tests ran on, in the events' fields or in the words of
   the tool's own usage reading (`bench/lib/scrub.mjs`).
 - The settings are the person's (`userConfig`), 15 of them, checked when loaded.
