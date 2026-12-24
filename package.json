@@ -2,12 +2,13 @@
   "name": "adaptive-compact",
   "version": "0.2.0-dev",
   "private": true,
-  "type": "module",
   "description": "Adaptive Compaction (adacompact): a coding agent asks for its own compaction at a stopping point it chooses, and is woken afterwards.",
   "license": "Apache-2.0",
   "scripts": {
     "build": "tsc -p .",
-    "test": "tsc -p . && node --test build/test/"
+    "test": "tsc -p . && node --test \"build/test/**/*.test.js\"",
+    "check:plugin": "claude plugin validate plugins/adacompact && claude plugin test plugins/adacompact",
+    "mutations": "node test/mutations.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
