@@ -6,7 +6,7 @@ abstract: "An add-on for coding agents: the agent asks for a compaction of its o
 authors:
   - family-names: "ElFarouk"
     given-names: "Mohamed"
-repository-code: "https://github.com/mohamedelfarouk/adacompact"
+repository-code: "https://github.com/mohamedelfarouk/adaptive-compact"
 license: Apache-2.0
 version: "0.2.0"
 keywords:

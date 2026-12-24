@@ -10,7 +10,8 @@
 - it adds a short line to the end of the conversation at most three times between two compactions;
 - it keeps one small record with the conversation (the request in hand, times, counts, a journal of 40 lines).
 
-It opens no network connection, reads and writes no file of the project, and runs no command. The Codex driver
+It opens no network connection, reads and writes no file of the project, and starts no program. In a headless
+session it submits Claude Code's own `/compact` command to the session, because the direct call is refused there. The Codex driver
 (`adapters/codex/`) starts one program, `codex app-server`, and keeps its record in a folder you name.
 
 The texts the agent passes (`keep`, `note`) are the agent's own words. The note is given back to the same agent

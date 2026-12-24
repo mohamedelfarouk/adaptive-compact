@@ -26,6 +26,7 @@
      "name": "adacompact"
     },
     "wakeUpFirstLine": "[adacompact] The compact you asked for has run (number 1 by this mod). Before: 442565 tokens, 44% of the window. After: 25339 tokens.",
+    "firstRequestAfterCompactionTokens": 81601,
     "firstReplyAt": "2026-12-24T01:29:56.464Z",
     "firstRequestTokens": 81601,
     "secondsFromTurnEndToCompactionStart": 1.52,
@@ -57,6 +58,7 @@
      "name": "adacompact"
     },
     "wakeUpFirstLine": "[adacompact] The compaction you asked for has run. Before: 489,233 tokens. After: 26,944 tokens.",
+    "firstRequestAfterCompactionTokens": 84742,
     "firstReplyAt": "2026-12-24T02:27:36.577Z",
     "firstRequestTokens": 84742,
     "secondsFromTurnEndToCompactionStart": 2.05,
@@ -88,6 +90,7 @@
      "name": "adacompact"
     },
     "wakeUpFirstLine": "[adacompact] The compaction you asked for has run. Before: 329,414 tokens. After: 26,666 tokens.",
+    "firstRequestAfterCompactionTokens": 84777,
     "firstReplyAt": "2026-12-24T02:54:47.500Z",
     "firstRequestTokens": 84777,
     "secondsFromTurnEndToCompactionStart": 2.06,
@@ -113,6 +116,7 @@
      "ms": 139035
     },
     "summaryChars": 41405,
+    "firstRequestAfterCompactionTokens": 86234,
     "wokenAt": "2026-12-24T03:35:53.758Z",
     "wakeUpSentBy": {
      "kind": "plugin",
@@ -125,6 +129,38 @@
     "secondsFromRequestToWakeUp": 1249.49,
     "secondsFromCompactionEndToWakeUp": 1108.03,
     "secondsFromWakeUpToFirstReply": 2.62
+   },
+   {
+    "askedAt": "2026-12-24T03:38:34.664Z",
+    "tool": "adacompact",
+    "textChars": {
+     "keep": 626,
+     "note": 756
+    },
+    "force": null,
+    "answer": "adacompact: noted, at 24 percent (241,370 tokens). This turn ends now. The compaction follows, and then you are woken with your note.",
+    "taken": true,
+    "turnEndedAt": "2026-12-24T03:38:35.028Z",
+    "compactedAt": "2026-12-24T03:40:29.731Z",
+    "compaction": {
+     "trigger": "manual",
+     "tokensBefore": 242475,
+     "ms": 112654
+    },
+    "summaryChars": 36303,
+    "wokenAt": "2026-12-24T03:40:30.030Z",
+    "wakeUpSentBy": {
+     "kind": "plugin",
+     "name": "adacompact"
+    },
+    "wakeUpFirstLine": "[adacompact] The compaction you asked for has run. Before: 242,475 tokens. After: 26,218 tokens.",
+    "firstRequestAfterCompactionTokens": 83680,
+    "firstReplyAt": "2026-12-24T03:40:32.120Z",
+    "firstRequestTokens": 83680,
+    "secondsFromTurnEndToCompactionStart": 2.05,
+    "secondsFromRequestToWakeUp": 115.37,
+    "secondsFromCompactionEndToWakeUp": 0.3,
+    "secondsFromWakeUpToFirstReply": 2.09
    }
   ]
  }

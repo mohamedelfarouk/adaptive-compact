@@ -14,14 +14,14 @@ program, with a protocol in words beside it (`docs/PROTOCOL.md`) and one thin ad
 - **A person's message always comes first.** A request that has not started is dropped when a person types, and the
   agent is told. A turn that is not a person's (a background task reporting) and begins before the compaction has
   started is waited out, up to five times.
-- **The heads-up:** up to three calm lines between two compactions tell the agent how full the context is. They
+- **The heads-up:** up to three short lines between two compactions tell the agent how full the context is. They
   tell and do not act.
 - **Two options that are off unless turned on:** a net that compacts above a hard mark when the agent never asked,
   and one line that tells the agent to carry on after a usage limit has reset.
 - **Headless sessions** (`claude -p` with stream-json input, the SDK) are supported through the `/compact` command,
   because Claude Code refuses the add-on's direct compaction call there.
-- **Where the session compacts by itself is read where it is used:** before each answer of the tool and at least
-  once a minute. Claude Code settles that point some seconds into a session.
+- **Where the session compacts by itself is read where it is used:** before each answer of the tool, at every
+  reading in a session's first two minutes, and once a minute after that. Claude Code settles that point some seconds into a session.
 - **A first Codex driver** (`adapters/codex/`), around `codex app-server`, with one small live trial. Codex's
   compaction takes no instructions, so a request with `keep` is refused there and the `note` carries what must survive.
 - The settings are the person's (`userConfig`), 15 of them, checked when loaded.

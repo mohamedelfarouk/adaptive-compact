@@ -12,7 +12,7 @@ into calls on it.
 
 ## How to run it
 
-From the repository root, after `npm run build`:
+From the repository root, after `npm install` and `npm run build`:
 
 ```
 node build/adapters/codex/src/cli.js --model <model> --json

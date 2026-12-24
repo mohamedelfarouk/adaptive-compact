@@ -4,7 +4,8 @@ Usage: python bench/lib/live.py <session record .jsonl> [more records ...]
 
 For each request to the adacompact tool it prints, as JSON: when it was asked, how long the two texts
 were, the tool's answer, when the turn ended, the compaction (size before, how long it took), how long
-the summary is, when the wake-up entered and its first line, and the size of the first request after.
+the summary is, the size of the first request after the compaction, when the wake-up entered and its
+first line, and the size of the first request after the wake-up.
 It copies no text of the conversation: only times, sizes, and the tool's own fixed sentences.
 A session record is the .jsonl file Claude Code keeps under ~/.claude/projects/<folder>/.
 """
@@ -36,6 +37,11 @@ def result_text(part):
 
 def seconds(later, earlier):
     return None if later is None or earlier is None else round((later - earlier).total_seconds(), 2)
+
+
+def request_tokens(row):
+    usage = (row.get('message') or {}).get('usage') or {}
+    return (usage.get('input_tokens') or 0) + (usage.get('cache_read_input_tokens') or 0) + (usage.get('cache_creation_input_tokens') or 0)
 
 
 def runs_of(path):
@@ -73,6 +79,10 @@ def runs_of(path):
             for later in rows[index + 1:]:
                 kind = later.get('type')
                 inner = (later.get('message') or {}).get('content') if isinstance(later.get('message'), dict) else None
+                if kind == 'assistant' and compacted is not None and 'firstRequestAfterCompactionTokens' not in run:
+                    # The first request after the compaction, whoever started that turn: the wake-up, or a
+                    # message the host had queued before it.
+                    run['firstRequestAfterCompactionTokens'] = request_tokens(later)
                 if kind == 'user' and isinstance(inner, list) and 'answer' not in run:
                     for block in inner:
                         if isinstance(block, dict) and block.get('type') == 'tool_result' and block.get('tool_use_id') == part.get('id'):
@@ -95,9 +105,8 @@ def runs_of(path):
                     words = text_of(later.get('message') or {})
                     run['wakeUpFirstLine'] = words[WAKE.search(words).start():].split('\n')[0][:240]
                 elif kind == 'assistant' and woken is not None:
-                    usage = (later.get('message') or {}).get('usage') or {}
                     run['firstReplyAt'] = later.get('timestamp')
-                    run['firstRequestTokens'] = (usage.get('input_tokens') or 0) + (usage.get('cache_read_input_tokens') or 0) + (usage.get('cache_creation_input_tokens') or 0)
+                    run['firstRequestTokens'] = request_tokens(later)
                     break
                 elif kind == 'assistant' and isinstance(inner, list) and compacted is None and woken is None and ended is not None:
                     # A reply before any compaction: the request did not lead to one.
