@@ -1,0 +1,54 @@
+{
+  "codex": "codex-cli 0.177.4 ",
+  "platform": "win32",
+  "model": "the default",
+  "results": [
+    {
+      "name": "install",
+      "at": "2026-12-24T16:36:45.808Z",
+      "settings": {},
+      "checks": [
+        {
+          "what": "Codex is here",
+          "ok": true,
+          "detail": "codex-cli 0.177.4 "
+        },
+        {
+          "what": "the repository is taken as a marketplace",
+          "ok": true,
+          "detail": "Added marketplace `adacompact` from \\\\?\\<repo>. Installed marketplace root: <repo> "
+        },
+        {
+          "what": "the plugin installs from it",
+          "ok": true,
+          "detail": "Added plugin `adacompact` from marketplace `adacompact`. Installed plugin root: <home>\\AppData\\Local\\Temp\\adc-Ya6mkX\\home\\plugins\\cache\\adacompact\\adacompact\\0.2.0 "
+        },
+        {
+          "what": "Codex keeps its own copy, with the tool server's files in it",
+          "ok": true,
+          "detail": "version 0.2.0"
+        },
+        {
+          "what": "a new session has the tool server, started from the installed copy",
+          "ok": true,
+          "detail": "connected, adacompact@adacompact, version 0.2.0"
+        },
+        {
+          "what": "its one tool is listed, with the hints that say what a call does",
+          "ok": true,
+          "detail": "adacompact"
+        },
+        {
+          "what": "Codex makes no hook of Claude Code's hook file, and warns of nothing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "what": "the plugin is removed again",
+          "ok": true,
+          "detail": "Removed plugin `adacompact` from marketplace `adacompact`. "
+        }
+      ]
+    }
+  ]
+}

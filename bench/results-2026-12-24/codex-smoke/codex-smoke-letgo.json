@@ -5,13 +5,13 @@
   "results": [
     {
       "name": "letgo",
-      "at": "2026-12-24T15:40:39.233Z",
+      "at": "2026-12-24T16:46:18.050Z",
       "settings": {},
       "checks": [
         {
           "what": "the tool was called and joined the session",
           "ok": true,
-          "detail": "context: 13,030 tokens 5 percent of the model's window (258,400 tokens) compactions by adacompact in the last hour: 0 of at most 3 a request would be refused now (too-early)"
+          "detail": "context: 13,108 tokens 5 percent of the model's window (258,400 tokens) compactions by adacompact in the last hour: 0 of at most 3 a request would be refused now (too-early)"
         },
         {
           "what": "the server holds the session",

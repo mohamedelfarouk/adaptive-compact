@@ -34,7 +34,7 @@ What it does not show: it is one person's work, on one machine, in Claude Code, 
 
 Two wake-ups of the 53 came late, by 361 seconds with the first version and by 1,108 seconds with version 0.2.0 (run 4 below): each time a background job's report had been queued during the compaction and started a turn first. Version 0.2.0 does not remove that case, because an add-on cannot go ahead of a message Claude Code has already queued. The two replaced requests happened because the agent did not end its turn as told; in 0.2.0 the tool's answer ends the turn.
 
-**One day with version 0.2.0.** Version 0.2.0 has been in real use since 24 December 2026, in the session that built it: eight compactions up to the evening of that day, each asked by the agent and each followed by a wake-up and a reply, with nobody typing. Runs 2 to 6 are the five that the table above counts; runs 7 to 9 came after its cut. The first row is the last run of the first version in that session, for comparison. `bench/results-2026-12-24/live/build-session.json` holds the times, made by `bench/lib/live.py`.
+**One day with version 0.2.0.** Version 0.2.0 has been in real use since 24 December 2026, in the session that built it: nine compactions up to the evening of that day, each asked by the agent and each followed by a wake-up and a reply, with nobody typing. Runs 2 to 6 are the five that the table above counts; runs 7 to 10 came after its cut. The first row is the last run of the first version in that session, for comparison. `bench/results-2026-12-24/live/build-session.json` holds the times, made by `bench/lib/live.py`.
 
 | Run | Build | Size before, tokens (and the share the tool named) | Keep / note, characters | Turn ended after | Compaction | Wake-up after its end | First request after the compaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -47,10 +47,13 @@ Two wake-ups of the 53 came late, by 361 seconds with the first version and by 1
 | 7 | 0.2.0 | 395,277 (40 percent) | 1,059 / 943 | 0.7 s (by the tool's answer) | 138.7 s | 0.67 s | 86,927 |
 | 8 | 0.2.0 | 403,051 (41 percent) | 1,125 / 835 | 0.4 s (by the tool's answer) | 157.1 s | 0.28 s | 89,025 |
 | 9 | 0.2.0 | 409,084 (42 percent) | 1,324 / 943 | 0.4 s (by the tool's answer) | 142.5 s | 0.33 s | 88,130 |
+| 10 | 0.2.0 | 467,626 (48 percent) | 1,493 / 941 | 0.5 s (by the tool's answer) | 150.4 s | 0.43 s | 89,044 |
 
 In the first version the agent had to end its own turn, which took 5.9 seconds there; in 0.2.0 the tool's answer ends it, in about half a second.
 
 Runs 3 and 4 were asked while a background job was still running, which the tool's description tells the agent not to do. In run 3 nothing came of it. In run 4 the job's report arrived during the compaction and Claude Code queued it. It started a turn 0.03 seconds before the add-on submitted the wake-up, which was 0.27 seconds after the compaction's end. So the agent was woken by the report and worked from the summary and its state file, and the wake-up with the note waited in Claude Code's queue until that turn ended, 18 minutes later, and then started the next turn by itself. Nothing was lost and nothing was sent twice. The later runs were asked with nothing running in the background.
+
+Before run 10 the tool refused one request: its keep text was 1,556 characters, over the cap of 1,500 that the build loaded in that session still had (the cap is 12,000 now; `docs/DEFAULTS.md` gives the ground). The agent shortened the text and asked again nine seconds later, and that request is run 10. The file holds the refused request too.
 
 ## 2. The rules, tested without any agent
 
@@ -175,7 +178,7 @@ It is off unless turned on, and it is tested on a mocked clock only: 13 of the 2
 
 **The tests.** 82 tests run the two roads against stand-ins of Codex (`adapters/codex/test/`): 44 for the plugin's tool server, 18 for the connection underneath it, 17 for the driver, and 3 that run the tool server as a program of its own (below). `npm run mutations` plants 28 faults in the Codex files and all 28 are caught. Among them are the rules that bind the tool as a guest in a person's session: it never answers a question put to the person, it joins only a session the server already holds and a call came from, it refuses a call that names no session, and it lets go of a quiet session. 7 more tests (`scripts/package.test.mjs`) hold the shipped plugin together: the compiled files Codex runs equal a fresh build of the sources, the tool server starts as its own server file says, and the files of the two agent programs agree.
 
-**Live, with a real model.** `node bench/codex-smoke.mjs` drives throwaway Codex sessions and checks what happened from the app server's own messages. Each scenario starts an app server of its own, opens a session the way a person's screen does, and lets Codex start the tool server from the plugin folder as the plugin's server file says. On 24 December 2026, with Codex CLI 0.177.4 on Windows and the model `gpt-6-luna` (a window of 258,400 tokens), 28 of 28 checks passed in the five quick scenarios, and 4 of 4 in the sixth, which waits about six minutes. The checks are in `bench/results-2026-12-24/codex-smoke/`; the raw messages hold the account's usage figures and are not kept.
+**Live, with a real model.** `node bench/codex-smoke.mjs` drives throwaway Codex sessions and checks what happened from the app server's own messages. Each scenario starts an app server of its own, opens a session the way a person's screen does, and lets Codex start the tool server from the plugin folder as the plugin's server file says. On 24 December 2026, with Codex CLI 0.177.4 on Windows and the model `gpt-6-luna` (a window of 258,400 tokens), 28 of 28 checks passed in the five quick scenarios, and 4 of 4 in the sixth, which waits about six minutes. The `install` scenario was run once more after the icon was added to the plugin's files (8 of 8, `codex-smoke-install.json`). The checks are in `bench/results-2026-12-24/codex-smoke/`; the raw messages hold the account's usage figures and are not kept.
 
 | Scenario | What it showed |
 | --- | --- |

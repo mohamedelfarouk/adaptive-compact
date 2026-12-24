@@ -88,6 +88,9 @@ def runs_of(path):
                         if isinstance(block, dict) and block.get('type') == 'tool_result' and block.get('tool_use_id') == part.get('id'):
                             run['answer'] = result_text(block)[:240]
                             run['taken'] = block.get('is_error') is not True and 'noted' in run['answer']
+                    if run.get('taken') is False:
+                        # A refused request leads to no compaction: what follows belongs to a later request.
+                        break
                 elif kind == 'system' and later.get('subtype') == 'turn_duration' and ended is None:
                     ended = when(later.get('timestamp'))
                     run['turnEndedAt'] = later.get('timestamp')

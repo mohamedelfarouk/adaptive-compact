@@ -289,6 +289,52 @@
     "secondsFromRequestToWakeUp": 145.33,
     "secondsFromCompactionEndToWakeUp": 0.33,
     "secondsFromWakeUpToFirstReply": 3.76
+   },
+   {
+    "askedAt": "2026-12-24T16:38:15.352Z",
+    "tool": "adacompact",
+    "textChars": {
+     "keep": 1556,
+     "note": 948
+    },
+    "force": null,
+    "answer": "adacompact: \"keep\" is 1,556 characters, over the cap of 1,500. Nothing is queued. Shorten it and ask again; details belong in a file that the note points to.",
+    "taken": false,
+    "secondsFromRequestToWakeUp": null,
+    "secondsFromCompactionEndToWakeUp": null,
+    "secondsFromWakeUpToFirstReply": null
+   },
+   {
+    "askedAt": "2026-12-24T16:38:23.935Z",
+    "tool": "adacompact",
+    "textChars": {
+     "keep": 1493,
+     "note": 941
+    },
+    "force": null,
+    "answer": "adacompact: noted, at 48 percent (465,927 tokens). This turn ends now. The compaction follows, and then you are woken with your note.",
+    "taken": true,
+    "turnEndedAt": "2026-12-24T16:38:24.468Z",
+    "compactedAt": "2026-12-24T16:40:56.979Z",
+    "compaction": {
+     "trigger": "manual",
+     "tokensBefore": 467626,
+     "ms": 150421
+    },
+    "summaryChars": 47747,
+    "wokenAt": "2026-12-24T16:40:57.414Z",
+    "wakeUpSentBy": {
+     "kind": "plugin",
+     "name": "adacompact"
+    },
+    "wakeUpFirstLine": "[adacompact] The compaction you asked for has run. Before: 467,626 tokens. After: 29,333 tokens.",
+    "firstRequestAfterCompactionTokens": 89044,
+    "firstReplyAt": "2026-12-24T16:41:01.177Z",
+    "firstRequestTokens": 89044,
+    "secondsFromTurnEndToCompactionStart": 2.09,
+    "secondsFromRequestToWakeUp": 153.48,
+    "secondsFromCompactionEndToWakeUp": 0.43,
+    "secondsFromWakeUpToFirstReply": 3.76
    }
   ]
  }
