@@ -34,7 +34,7 @@ What it does not show: it is one person's work, on one machine, in Claude Code, 
 
 Two wake-ups of the 53 came late, by 361 seconds with the first version and by 1,108 seconds with version 0.2.0 (run 4 below): each time a background job's report had been queued during the compaction and started a turn first. Version 0.2.0 does not remove that case, because an add-on cannot go ahead of a message Claude Code has already queued. The two replaced requests happened because the agent did not end its turn as told; in 0.2.0 the tool's answer ends the turn.
 
-**One day with version 0.2.0.** Version 0.2.0 has been in real use since 24 December 2026, in the session that built it: nine compactions up to the evening of that day, each asked by the agent and each followed by a wake-up and a reply, with nobody typing. Runs 2 to 6 are the five that the table above counts; runs 7 to 10 came after its cut. The first row is the last run of the first version in that session, for comparison. `bench/results-2026-12-24/live/build-session.json` holds the times, made by `bench/lib/live.py`.
+**One day with version 0.2.0.** Version 0.2.0 has been in real use since 24 December 2026, in the session that built it: ten compactions up to the evening of that day, each asked by the agent and each followed by a wake-up and a reply, with nobody typing. Runs 2 to 6 are the five that the table above counts; runs 7 to 11 came after its cut. The first row is the last run of the first version in that session, for comparison. `bench/results-2026-12-24/live/build-session.json` holds the times, made by `bench/lib/live.py`.
 
 | Run | Build | Size before, tokens (and the share the tool named) | Keep / note, characters | Turn ended after | Compaction | Wake-up after its end | First request after the compaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,12 +48,15 @@ Two wake-ups of the 53 came late, by 361 seconds with the first version and by 1
 | 8 | 0.2.0 | 403,051 (41 percent) | 1,125 / 835 | 0.4 s (by the tool's answer) | 157.1 s | 0.28 s | 89,025 |
 | 9 | 0.2.0 | 409,084 (42 percent) | 1,324 / 943 | 0.4 s (by the tool's answer) | 142.5 s | 0.33 s | 88,130 |
 | 10 | 0.2.0 | 467,626 (48 percent) | 1,493 / 941 | 0.5 s (by the tool's answer) | 150.4 s | 0.43 s | 89,044 |
+| 11 | 0.2.0 | 397,781 (40 percent) | 3,491 / 995 | 0.7 s (by the tool's answer) | 145.3 s | 0.62 s | 88,705 |
 
 In the first version the agent had to end its own turn, which took 5.9 seconds there; in 0.2.0 the tool's answer ends it, in about half a second.
 
 Runs 3 and 4 were asked while a background job was still running, which the tool's description tells the agent not to do. In run 3 nothing came of it. In run 4 the job's report arrived during the compaction and Claude Code queued it. It started a turn 0.03 seconds before the add-on submitted the wake-up, which was 0.27 seconds after the compaction's end. So the agent was woken by the report and worked from the summary and its state file, and the wake-up with the note waited in Claude Code's queue until that turn ended, 18 minutes later, and then started the next turn by itself. Nothing was lost and nothing was sent twice. The later runs were asked with nothing running in the background.
 
 Before run 10 the tool refused one request: its keep text was 1,556 characters, over the cap of 1,500 that the build loaded in that session still had (the cap is 12,000 now; `docs/DEFAULTS.md` gives the ground). The agent shortened the text and asked again nine seconds later, and that request is run 10. The file holds the refused request too.
+
+Run 11 was the first after that session had loaded the build with the caps of 12,000 and 5,000 characters. Its keep text was 3,491 characters, which the build before it would have refused.
 
 ## 2. The rules, tested without any agent
 
